@@ -144,7 +144,7 @@ xxx.3mf                                    ← ZIP 归档（OPC 包，启用 ZIP
     ├── model_settings.config              ← 对象/零件/盘索引，XML（必选）
     ├── slice_info.config                  ← 摘要位，当前空壳（必选，去留待定）
     ├── plate_N.png 等缩略图族              ← 按盘出现
-    ├── plate_N.json                       ← 盘面布局摘要（2.4.0 起，条件出现）
+    ├── plate_N.json                       ← 首层信息摘要（盘被有效切片后写出，见 6.5）
     ├── *_settings_N.config                ← 内嵌预设（条件出现）
     └── 条件性工程数据文件                   ← 见 6.5
 ```
@@ -409,7 +409,7 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 | `brim_ear_points.txt` | 文本 | 使用鼠耳裙边时。首行 `brim_points_format_version=0`；每对象一行 `object_id=N\|x y z radius ...`（对象顺序号） |
 | `custom_gcode_per_layer.xml` | XML | 定义逐层事件（0 换色 / 1 暂停 / 2 换工具 / 3 模板 / 4 自定义）时；按**原盘号**记录 `top_z/type/extruder/color/extra/gcode` |
 | `cut_information.xml` | XML | 执行过切割操作时；切割 ID、校验值、连接件数与体积索引 |
-| `plate_N.json` | JSON | 2.4.0 起按盘出现。盘面布局摘要（bbox、床型、喷嘴等，自带 `version:2`）；与 `slice_info.config` / plate 节职责重叠（生成代码与字段全集待定位，待定）。字段约定同 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 6.6 |
+| `plate_N.json` | JSON | 盘被有效切片后随盘写出（盘号从 1 起，与软件版本无关——并非 2.4.0 新增）。首层信息摘要：总/对象级首层包围盒与面积（含 brim 与 wipe tower）、床型、喷嘴直径、首挤出器、耗材 id/颜色、`is_seq_print`，自带 `version:2`（恒 2）。与 `slice_info.config`（用量/时间摘要）、plate 节（布局簿记，经 `pattern_bbox_file` 属性引用本文件）职责互补——本文件是三者中唯一携带首层几何的，供打印机端首层检测/校准。字段约定同 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 6.6 |
 
 各文件 `object_id` 的含义不相同（真实对象编号 vs 对象顺序号），读取时以各文件自身的格式头为准。
 
