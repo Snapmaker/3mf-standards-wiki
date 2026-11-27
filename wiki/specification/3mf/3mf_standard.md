@@ -622,7 +622,7 @@ CLI 语境下 `project_settings.config` 是唯一来源（内嵌预设不参与�
 
 `project_settings.config` 的完整键值以配置字段字典为准（源码静态定义 787 项 × 实测落盘 584 项对账，含类型、默认值状态、落盘观测、别名与六类归属）。逐项清单见仓库根 [index/field_dictionary.json](../../../index/field_dictionary.json)（源数据 [field_dictionary.csv](../../../tools/kb_index/field_dictionary.csv)，生成脚本 `tools/kb_index/build_field_dictionary.py`）。内嵌预设 `*_settings_N.config` 的预设系统内部字段另见[打印配置文件命名与继承规范](../../preset/configuration_files.md)。切片参数的逐键讲解见[设置参数文档](../../settings/printer/printer_overview.md)（printer / filament / process 三目录）。
 
-**字典状态**：`sample_observed` 只表示样本中出现，不等于批准写入。当前 584 项白名单候选的 `approval` 均为 `pending`（待维护者确认批准写入与适用版本）；17 项定论 `rejected`（2026-11-27：10 项 GUI 内部键按 Q2 逐项定论，7 项凭据键按 Q11 定论为安全强制禁入）；其余（216 项）为 `banned_draft`。只有 `approved` 项可作为写入白名单依据。
+**字典状态**：`sample_observed` 只表示样本中出现，不等于批准写入。**584 项白名单候选已于 2026-11-27 由维护者整体批准**（`approval=approved`；适用版本 2.3.6;2.4.0，flow-variant 8 键按引入链路实证为 2.4.0）——**冻结为 v1 基线前须先通过"带用户预设工程重开"回归**（见下文准入条款；冻结后走增量准入流程）；17 项定论 `rejected`（10 项 GUI 内部键按 Q2 逐项定论，7 项凭据键按 Q11 定论为安全强制禁入）；其余（216 项）为 `banned_draft`。只有 `approved` 项可作为写入白名单依据。
 
 **白名单初始集合**：554 项"源码定义且样本落盘" + 30 项"落盘但未静态定义"，分两组（2026-11-27 与切片团队定论，勿混）：**18 项 filament_ 前缀覆盖键**（如 `filament_retraction_length` ↔ `retraction_length`——由 PrintConfigDef 构造期克隆循环以 `filament_` 前缀派生自同名源键，Nullable 类型、nil 回退源键值；非序列化层别名表）+ **12 项 MachineEnvelopeConfig 直接成员**（`machine_max_{acceleration,jerk,speed}_{x,y,z,e}`——配置定义经类宏注册、静态默认由默认值循环提供；非别名，落盘名 = 定义名）。`project_schema_version` 原计入未静态定义组，2026-11-27 经源码核实更正——其 ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检）。
 
