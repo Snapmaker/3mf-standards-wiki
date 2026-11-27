@@ -145,6 +145,9 @@ LOGICAL_TYPES = frozenset(TYPE_BASE.values()) | frozenset(TYPE_LIST.values())
 # 2.4.0 sample additions (docs/01 section 3.3). project_schema_version was
 # reclassified 2026-11-27 (Q6): it has a static PrintConfig.cpp def added via
 # the registry variable, which the literal-only extractor missed.
+# Origin (Q10): one batch born on feature_high_flow_merge (96ba7938df,
+# 2026-08-18), reaching main via the PR #807 squash flow-back; 2.3.6 predates
+# the batch, v2.4.0 carries all eight.
 V204_FIELDS = frozenset({
     'filament_flow_step_size',
     'filament_flow_support',

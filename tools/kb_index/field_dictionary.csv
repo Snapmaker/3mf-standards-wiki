@@ -190,9 +190,9 @@ filament_diameter,,,project_settings.config,Float list,static,1.75,whitelist_can
 filament_end_gcode,,,project_settings.config,Text list,static, ,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 filament_extruder_id,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
 filament_flow_ratio,,,project_settings.config,Float list,static,1,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
-filament_flow_step_size,,,project_settings.config,Integer list,static,1,whitelist_candidate,落盘字段,true,true,static,2.4.0,,pending,批准写入与适用版本待维护者确认,2.4.0 样本新增；适用版本待确认
-filament_flow_support,,,project_settings.config,Text list,static,FLOW_MODE_STANDARD,whitelist_candidate,落盘字段,true,true,static,2.4.0,,pending,批准写入与适用版本待维护者确认,2.4.0 样本新增；适用版本待确认
-filament_grouping_mode,,,project_settings.config,Text,static,FILAMENT_GROUPING_STANDARD,whitelist_candidate,落盘字段,true,true,static,2.4.0,,pending,批准写入与适用版本待维护者确认,2.4.0 样本新增；适用版本待确认
+filament_flow_step_size,,,project_settings.config,Integer list,static,1,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,pending,批准写入与适用版本待维护者确认,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all
+filament_flow_support,,,project_settings.config,Text list,static,FLOW_MODE_STANDARD,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,pending,批准写入与适用版本待维护者确认,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all
+filament_grouping_mode,,,project_settings.config,Text,static,FILAMENT_GROUPING_STANDARD,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,pending,批准写入与适用版本待维护者确认,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all
 filament_ids,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 filament_is_high_temperature,,,project_settings.config,Boolean list,static,false,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 filament_is_support,,,project_settings.config,Boolean list,static,false,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
@@ -233,7 +233,7 @@ filament_type,,,project_settings.config,Text list,static,PLA,whitelist_candidate
 filament_unloading_speed,,,project_settings.config,Float list,static,90,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 filament_unloading_speed_start,,,project_settings.config,Float list,static,100,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 filament_vendor,,,project_settings.config,Text list,static,(Undefined),whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
-filament_volume_type,,,project_settings.config,Choice list,static,fvtStandard,whitelist_candidate,落盘字段,true,true,static,2.4.0,,pending,批准写入与适用版本待维护者确认,2.4.0 样本新增；适用版本待确认
+filament_volume_type,,,project_settings.config,Choice list,static,fvtStandard,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,pending,批准写入与适用版本待维护者确认,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all
 filament_wipe,wipe,legacy_prefix,project_settings.config,Boolean list,static,false,whitelist_candidate,落盘字段,true,false,derived,,,pending,批准写入与适用版本待维护者确认,2026-11-27 Q8 定论：filament_ 前缀克隆循环派生（PrintConfig.cpp:6722），Nullable 覆盖层——nil 回退源键值，消费端在配置合成层（PrintApply.cpp:238）不在序列化层；映射经克隆循环逐键核实
 filament_wipe_distance,wipe_distance,legacy_prefix,project_settings.config,Float list,static,1,whitelist_candidate,落盘字段,true,false,derived,,,pending,批准写入与适用版本待维护者确认,2026-11-27 Q8 定论：filament_ 前缀克隆循环派生（PrintConfig.cpp:6722），Nullable 覆盖层——nil 回退源键值，消费端在配置合成层（PrintApply.cpp:238）不在序列化层；映射经克隆循环逐键核实
 filament_z_hop,z_hop,legacy_prefix,project_settings.config,Float list,static,0.4,whitelist_candidate,落盘字段,true,false,derived,,,pending,批准写入与适用版本待维护者确认,2026-11-27 Q8 定论：filament_ 前缀克隆循环派生（PrintConfig.cpp:6722），Nullable 覆盖层——nil 回退源键值，消费端在配置合成层（PrintApply.cpp:238）不在序列化层；映射经克隆循环逐键核实
@@ -461,7 +461,7 @@ nozzle_temperature_range_high,,,project_settings.config,Integer list,static,240,
 nozzle_temperature_range_low,,,project_settings.config,Integer list,static,190,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 nozzle_type,,,project_settings.config,Choice,static,ntUndefine,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 nozzle_volume,,,project_settings.config,Float,static,0.0,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
-nozzle_volume_type,,,project_settings.config,Choice list,static,fvtStandard,whitelist_candidate,落盘字段,true,true,static,2.4.0,,pending,批准写入与适用版本待维护者确认,2.4.0 样本新增；适用版本待确认
+nozzle_volume_type,,,project_settings.config,Choice list,static,fvtStandard,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,pending,批准写入与适用版本待维护者确认,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all
 num_extruders,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
 num_instances,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
 num_objects,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
@@ -534,7 +534,7 @@ print_settings_id,,,project_settings.config,Text,empty,,whitelist_candidate,落�
 print_time,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
 printable_area,,,project_settings.config,Point list,static,"0×0, 200×0, 200×200, 0×200",whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 printable_height,,,project_settings.config,Float,static,100.0,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
-printer_flow_support,,,project_settings.config,Text list,static,FLOW_MODE_STANDARD,whitelist_candidate,落盘字段,true,true,static,2.4.0,,pending,批准写入与适用版本待维护者确认,2.4.0 样本新增；适用版本待确认
+printer_flow_support,,,project_settings.config,Text list,static,FLOW_MODE_STANDARD,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,pending,批准写入与适用版本待维护者确认,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all
 printer_model,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 printer_notes,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 printer_preset,,,project_settings.config,Text,none,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
@@ -551,8 +551,8 @@ printhost_ssl_ignore_revoke,,,project_settings.config,Boolean,static,false,white
 printhost_user,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,banned_draft,凭据类字段，安全禁入,
 printing_by_object_gcode,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 printing_filament_types,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-process_flow_support,,,project_settings.config,Text list,static,FLOW_MODE_STANDARD,whitelist_candidate,落盘字段,true,true,static,2.4.0,,pending,批准写入与适用版本待维护者确认,2.4.0 样本新增；适用版本待确认
-project_schema_version,,,project_settings.config,Integer,static,1,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,pending,批准写入待维护者确认；适用版本已按 Q6 定论填 2.4.0,"2026-11-27 Q6 定论：ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检，原误判""无静态定义""）；默认=注册表 current（1）；写入方式为配置传播非盖章（GUI 起底 defaults 恒带 / CLI 随源传播）；2.4.0 起落盘（2026-09-01 flowback 87f34b9a63 引入）；缺失按 legacy 解读（当前 current=legacy=1）；递增规则=破坏性/需迁移变更才 +1，不对齐软件版本"
+process_flow_support,,,project_settings.config,Text list,static,FLOW_MODE_STANDARD,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,pending,批准写入与适用版本待维护者确认,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all
+project_schema_version,,,project_settings.config,Integer,static,1,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,pending,批准写入待维护者确认；适用版本已按 Q6 定论填 2.4.0,"2026-11-27 Q6 定论：ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检，原误判""无静态定义""）；默认=注册表 current（1）；写入方式为配置传播非盖章（GUI 起底 defaults 恒带 / CLI 随源传播）；2.4.0 起落盘（2026-09-01 flowback 87f34b9a63 引入）；缺失按 legacy 解读（当前 current=legacy=1）；递增规则=破坏性/需迁移变更才 +1，不对齐软件版本；Q10 链路：与其余 7 键同批同源（96ba7938df，flow-variant 功能闭环成员）"
 purge_in_prime_tower,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 raft_contact_distance,,,project_settings.config,Float,static,0.1,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 raft_expansion,,,project_settings.config,Float,static,1.5,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
