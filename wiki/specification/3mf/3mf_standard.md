@@ -341,7 +341,7 @@ config
 - 读取端现状为 **part > object > project**（零件 > 对象 > 全局）；该规则只存在于读取代码逻辑中，文件本身无任何声明（实测同一键在对象层与零件层并存：`wall_loops` 对象层 ×47、零件层 ×10）。**规范性状态待定**：在团队确认例外场景前，本规范不将其写成“应”要求。
 - 覆盖键集合 = `project_settings.config` 键的子集（实测对象层 32 种、零件层 17 种，如 `layer_height`、`wall_loops`、`extruder`、`support_*`、`ironing_*`）。对象层 `extruder` 实测必现——料槽分配机制总会把它写进对象配置；它属差异键而非恒写键（代码上对象层无任何恒写 metadata 键，见 6.1.1）。
 - **键空间警示**：结构键（`name`、`matrix`、`source_*` 等）与参数覆盖键共用同一 `metadata key` 命名空间，仅靠所在位置区分语义；新增配置键**不应**与既有结构键撞名（撞名清单维护见附录 D）。
-- 本版不为局部配置时间戳留位（语义未明，待定）。
+- 本版**不为局部配置时间戳留位**（2026-11-27 与切片团队定论，明确排除）：对象级配置在内存中携带进程内全局内容版本计数器（ModelConfig timestamp，非时钟），仅用于增量切片的细粒度失效与会话内 Undo/Redo 快照去重；**不写入 3mf 也不应写入**——值依赖各进程自身的计数器基准（跨会话不可比），恢复旧值会破坏全局单调性。跨会话的"内容是否变更"判定由 7.1 的版本号体系承担。
 
 ### 6.3 全量配置快照：`Metadata/project_settings.config`
 
@@ -367,7 +367,7 @@ JSON，必选。头部元字段：
 | 空字符串 / 空数组 | `""`、`[]` | 与 `"nil"` 是两种"空" |
 | 元素内嵌换行 | `["0,0", "\n0.2,0.4444"]` | 解析前先 trim |
 
-**写入范围**：现状为全量 `FullPrintConfig` 键集落盘、无准入控制（序列化点见 `src/libslic3r/Format/bbs_3mf.cpp`），新增软件参数自动进包。本规范将允许写入的键集定义为**字段白名单**（初始集合 584 键 = 源码定义且落盘 554 + 落盘但未静态定义 30，后者为 18 个遗留前缀别名与 12 个头文件宏声明键，逐项见附录 D），六类字段一律禁入（SLA 树脂 / CLI 动作参数 / 运行时派生状态 / GUI 废弃候选 / 预设系统内部 / 打印主机连接），新增配置键须先登记字段字典再落盘——准入流程待定（集合与分类见附录 D）。
+**写入范围**：现状为全量 `FullPrintConfig` 键集落盘、无准入控制（序列化点见 `src/libslic3r/Format/bbs_3mf.cpp`），新增软件参数自动进包。本规范将允许写入的键集定义为**字段白名单**（初始集合 584 键 = 源码定义且落盘 554 + 落盘但未静态定义 30，后者为 18 个 filament_ 前缀覆盖键与 12 个 MachineEnvelopeConfig 宏声明键，逐项见附录 D），六类字段一律禁入（SLA 树脂 / CLI 动作参数 / 运行时派生状态 / GUI 废弃候选 / 预设系统内部 / 打印主机连接），新增配置键须先登记字段字典再落盘——准入流程待定（集合与分类见附录 D）。
 
 **强制禁入项（安全）**：凭据类字段（`print_host`、`print_host_webui`、`printhost_apikey`、`printhost_password`、`printhost_user`、`printhost_port`、`printhost_cafile` 共 7 项）**不应**随包分发——现状 `machine_settings_N.config` 结构性写入这些键（当前样本值为空，用户一旦配置即泄漏），序列化前**应**剔除（待定）。
 
@@ -395,7 +395,7 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 约定：
 
 - 内嵌预设与 `project_settings.config` 数据约 95% 重复（双写），不一致时谁生效现状未定义（待定）。恢复工程时按各自用途读取，**不应**把包内最后一个配置文件当作最终配置。
-- 预设 `version`（如 2.5.0.66）与软件 `version`、`project_schema_version` 是**三套互不相干的版本号**（语义待定，见 7.1）。
+- 预设 `version`（如 2.5.0.66，= 所属 vendor bundle 版本）与软件 `version`、`project_schema_version` 是**三套互不相干的版本号**——三方独立递增，比较只发生在各自消费点，不存在换算关系（见 7.1）。
 - 以官方预设解析继承链可完整解释嵌入字段（实测 embedded-only = 0），“嵌入预设 − 官方链 = 用户真实修改量”。
 
 ### 6.5 条件性工程数据文件
@@ -437,7 +437,7 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 | 2 | 生成器（应用）版本 | `<metadata name="Application">Snapmaker_Orca-x.y.z` | 随构建 | 同族判别；旧版热床迁移门槛（<1.5.9） |
 | 3 | 配置 schema 版本 | `project_settings.config` 内 `project_schema_version` | 1 | 新版文件升级提示（提示不拦截）；递增规则见 [版本管理细则](3mf_version_management.md) §5 |
 | 4 | 子格式版本头 | 各内嵌文件首行 / 字段（`layer_heights_profile_format_version=2`、`brim_points_format_version=0`、`plate_N.json` 的 `version:2` 等） | 2 / 0 / 2 不等 | 对应解析器分支 |
-| 5 | 预设版本 | 内嵌预设 JSON `version`；vendor profile `version` | Semver | 预设系统门控（语义待定） |
+| 5 | 预设版本 | 内嵌预设 JSON `version`；vendor profile `version` | 4 段（BBS 扩展，解析器接受 2–4 段） | 预设数据集版本；准入硬门与更新判定 |
 
 另有 `slice_info.config` 的调试头 `X-SM-Client-*`（全宽版本格式），仅诊断用。
 
@@ -603,7 +603,9 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 
 **字典状态**：`sample_observed` 只表示样本中出现，不等于批准写入。当前 584 项白名单候选的 `approval` 均为 `pending`（待维护者确认批准写入与适用版本）；10 项 GUI 内部键为 `rejected`（2026-11-27 按切片团队 Q2 回复逐项定论：死代码与 GUI 显示层键）；其余五类（223 项）为 `banned_draft`。只有 `approved` 项可作为写入白名单依据。
 
-**白名单初始集合**：554 项"源码定义且样本落盘" + 30 项"落盘但未静态定义" = 18 项遗留前缀别名（`filament_*` 落盘名 ↔ 无前缀源码定义，如 `filament_retraction_length` ↔ `retraction_length`）+ 12 项头文件宏声明、由 PrintConfig.cpp 循环生成配置定义的键（`machine_max_{acceleration,jerk,speed}_{x,y,z,e}`，静态默认见字段字典）。`project_schema_version` 原计入未静态定义组，2026-11-27 经源码核实更正——其 ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检）。别名映射的维护机制与新增参数的统一别名规则待定。
+**白名单初始集合**：554 项"源码定义且样本落盘" + 30 项"落盘但未静态定义"，分两组（2026-11-27 与切片团队定论，勿混）：**18 项 filament_ 前缀覆盖键**（如 `filament_retraction_length` ↔ `retraction_length`——由 PrintConfigDef 构造期克隆循环以 `filament_` 前缀派生自同名源键，Nullable 类型、nil 回退源键值；非序列化层别名表）+ **12 项 MachineEnvelopeConfig 直接成员**（`machine_max_{acceleration,jerk,speed}_{x,y,z,e}`——配置定义经类宏注册、静态默认由默认值循环提供；非别名，落盘名 = 定义名）。`project_schema_version` 原计入未静态定义组，2026-11-27 经源码核实更正——其 ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检）。
+
+**覆盖与别名机制现状**（2026-11-27 与切片团队定论）：无统一机制，四套并存——`ConfigOptionDef::aliases` 正统加载期别名（全库仅 1 处）、filament_ 前缀克隆循环（18 键专用）、handle_legacy 键名迁移链、flow-variant 值分段列表。新增 retract 覆盖参数需手工同步约 5 处（克隆循环 + 键集列表 + 预设白名单 + UI 两份列表），无编译期一致性保障。新增真别名**宜**走 `def->aliases`（唯一有加载期反查支持的机制）；迁移链与分段列表为独立的"改名 / 分段"机制，与本 30 键登记互斥。
 
 **六类禁入**（源码定义但不允许进项目文件）：
 

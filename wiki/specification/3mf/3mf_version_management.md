@@ -57,7 +57,7 @@
 | 生成器版本 | `Application` 元数据中的软件版本，用于同族判别与旧版迁移门槛 |
 | schema 版本 | `project_settings.config` 内的 `project_schema_version`，标识配置键集的兼容世代 |
 | 子格式版本头 | 条件性文本 / JSON 文件首行或字段中的版本号，供对应解析器分支 |
-| 预设版本 | 内嵌预设 JSON 的 `version`，Semver 语义 |
+| 预设版本 | 内嵌预设 JSON 的 `version`；预设数据集（vendor bundle）版本，BBS 扩展格式（2–4 段，写入端恒 4 段），非严格 SemVer |
 | 同族文件 | `Application` 前缀为 `Snapmaker_Orca-` / `BambuStudio-` 的 3mf |
 | legacy | 无版本头或旧命名空间的历史文件 / 键，按兼容规则解释 |
 
@@ -69,9 +69,9 @@
 | 2 | 生成器（应用）版本 | `<metadata name="Application">Snapmaker_Orca-x.y.z` | 随构建 | 同族判别；旧版热床迁移门槛（<1.5.9） |
 | 3 | 配置 schema 版本 | `project_settings.config` 内 `project_schema_version` | 1 | 新版文件升级提示（提示不拦截）；递增规则见 §5 |
 | 4 | 子格式版本头 | 各内嵌文件首行 / 字段 | 2 / 0 / 2 不等 | 对应解析器分支 |
-| 5 | 预设版本 | 内嵌预设 JSON `version`；vendor profile `version` | Semver | 预设系统门控 |
+| 5 | 预设版本 | 内嵌预设 JSON `version`；vendor profile `version` | 4 段（解析器接受 2–4 段） | 预设数据集版本；预设准入硬门与安装 / OTA 更新判定 |
 
-五层互不相干，读取时不应互相推断。
+五层互不相干，读取时不应互相推断。其中 `project_settings.config` 同时携带三个版本号：JSON 根 `version`（App 版本）回答"谁写的"，内嵌预设 `version`（vendor bundle 版本）回答"预设数据是哪个版本"，`project_schema_version` 回答"配置结构是否有不兼容变更"——三者由三方独立递增，比较只发生在各自消费点，不存在换算关系（2026-11-27 与切片团队定论）。
 
 ## 4 包内版本载体
 
@@ -96,7 +96,7 @@
 2. 写 `Application` = `Snapmaker_Orca-<软件版本>`，不借用其他软件前缀，避免被当作同族工程。
 3. 剥除 `BambuStudio:` / `bamboo_slicer:` 前缀的元数据键；读取端仍按三键等价兼容历史文件。
 4. 隐私键（`DesignerUserId`、`CreationDate`、`ModificationDate`）恒置空。
-5. `project_settings.config` 的 `version` 写软件版本；`project_schema_version` 写**写入端支持的 schema 版本**（当前 1）；内嵌预设写 Semver `version`。写入方式注意：现状为配置传播而非导出时盖章——GUI 全量导出以默认全量配置起底故恒带该键；CLI 导出未应用默认值，键随源文件传播（可能带高于写入端的值）。写入端应以自身支持的版本落盘，不保留传播高值。
+5. `project_settings.config` 的 `version` 写软件版本；`project_schema_version` 写**写入端支持的 schema 版本**（当前 1）；内嵌预设写预设版本号 `version`（值 = 所属 vendor bundle 版本，写入端恒 4 段；该键对用户数据目录 / 云端 / 手工生成的预设**不可省略**——加载端遇缺失或非法值即拒载该预设）。写入方式注意：现状为配置传播而非导出时盖章——GUI 全量导出以默认全量配置起底故恒带该键；CLI 导出未应用默认值，键随源文件传播（可能带高于写入端的值）。写入端应以自身支持的版本落盘，不保留传播高值。
 6. 条件性文本文件带首行版本头；格式演进走版本头，不隐式变更。
 
 **schema 版本递增规则**（2026-11-27 与切片团队定论）：独立整数递增，**不对齐软件 SemVer**——schema 版本标识"配置结构的不兼容点"，演进频率与软件版本天然不同步，绑定 SemVer 会制造"版本差 ≠ 结构差"的噪音。破坏性或需迁移的变更才 +1（键删除、语义反转、结构重排）；纯新增键不递增——读取端对未知键的容忍与键级兼容由既有机制承担。变更记录宜随源码的版本注册表维护（每版本一行：递增提交、动机、影响键集）。
