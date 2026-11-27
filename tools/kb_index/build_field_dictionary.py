@@ -142,8 +142,9 @@ TYPE_LIST = {
 }
 LOGICAL_TYPES = frozenset(TYPE_BASE.values()) | frozenset(TYPE_LIST.values())
 
-# 2.4.0 sample additions (docs/01 section 3.3); project_schema_version is one
-# of the eight and is also the only runtime schema field in the 31.
+# 2.4.0 sample additions (docs/01 section 3.3). project_schema_version was
+# reclassified 2026-11-27 (Q6): it has a static PrintConfig.cpp def added via
+# the registry variable, which the literal-only extractor missed.
 V204_FIELDS = frozenset({
     'filament_flow_step_size',
     'filament_flow_support',
@@ -524,7 +525,7 @@ def build_artifact(records: list[FieldRecord], pages: dict[str, str]) -> dict:
         'status': 'draft',
         'scope': (
             'project_settings.config 的写入字段字典：白名单候选、六类禁入、'
-            '别名与 schema 字段'
+            '与别名'
         ),
         'source_snapshot': SOURCE_SNAPSHOT,
         'sample_versions': list(SAMPLE_VERSIONS),

@@ -4,7 +4,7 @@
   "source": "tools/kb_index/field_dictionary.csv",
   "language": "zh-CN",
   "status": "draft",
-  "scope": "project_settings.config 的写入字段字典：白名单候选、六类禁入、别名与 schema 字段",
+  "scope": "project_settings.config 的写入字段字典：白名单候选、六类禁入、与别名",
   "source_snapshot": "v0 field-dictionary reconciliation (786 static definitions x 584 observed keys)",
   "sample_versions": [
     "2.3.6",
@@ -50,8 +50,8 @@
     "whitelist_approved": 0,
     "banned_total": 233,
     "banned_pending_review": 0,
-    "source_defined_and_observed": 553,
-    "observed_without_source_definition": 31,
+    "source_defined_and_observed": 554,
+    "observed_without_source_definition": 30,
     "by_category": {
       "whitelist_candidate": 584,
       "banned_sla": 79,
@@ -69,16 +69,16 @@
       "rejected": 10
     },
     "by_definition_source": {
-      "static": 786,
+      "static": 787,
       "derived": 18,
       "macro": 12,
-      "runtime": 1,
+      "runtime": 0,
       "unknown": 0
     },
     "by_alias_kind": {
       "legacy_prefix": 18,
       "macro_declared": 12,
-      "schema_version": 1
+      "schema_version": 0
     },
     "observed_versions": {
       "2.4.0": 8
@@ -10688,23 +10688,25 @@
     {
       "key": "project_schema_version",
       "alias_of": null,
-      "alias_kind": "schema_version",
+      "alias_kind": null,
       "file": "project_settings.config",
       "type": "Integer",
-      "default_status": "none",
-      "default_value": null,
+      "default_status": "static",
+      "default_value": "1",
       "category": "whitelist_candidate",
       "sample_observed": true,
-      "source_defined": false,
-      "definition_source": "runtime",
+      "source_defined": true,
+      "definition_source": "static",
       "observed_versions": [
         "2.4.0"
       ],
-      "applicable_versions": [],
+      "applicable_versions": [
+        "2.4.0"
+      ],
       "approval": "pending",
       "page": null,
-      "approval_note": "批准写入与适用版本待维护者确认",
-      "note": "2.4.0 起落盘；写入端固定写 1；缺失按 legacy 处理"
+      "approval_note": "批准写入待维护者确认；适用版本已按 Q6 定论填 2.4.0",
+      "note": "2026-11-27 Q6 定论：ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检，原误判\"无静态定义\"）；默认=注册表 current（1）；写入方式为配置传播非盖章（GUI 起底 defaults 恒带 / CLI 随源传播）；2.4.0 起落盘（2026-09-01 flowback 87f34b9a63 引入）；缺失按 legacy 解读（当前 current=legacy=1）；递增规则=破坏性/需迁移变更才 +1，不对齐软件版本"
     },
     {
       "key": "purge_in_prime_tower",

@@ -154,9 +154,9 @@
 | `version` | 软件版本（如 `"2.4.0"`） | 生成器版本，非格式版本 |
 | `name` | `"project_settings"` | 固定 |
 | `from` | `"project"` | 固定 |
-| `project_schema_version` | `"1"` | 配置 schema 版本；2.4.0 起落盘，缺失视为 legacy（维护规则待定） |
+| `project_schema_version` | `"1"` | 配置 schema 版本（随 flow-variant 批次于 2.4.0 引入）；写入方式与递增规则见 [3mf_version_management](3mf_version_management.md) §5 |
 
-四字段无条件必写：前三者由序列化器固定写出；`project_schema_version` 以配置默认值（恒为 1）随全量键落盘，无任何运行时改写点。它是格式演进的预留机制，由源码的版本注册表维护（当前 current_version = 1）；读取端遇高于自身支持的版本时仅提示升级、不拦截；递增规则待定。
+四字段必写（GUI 全量导出路径）：前三者由序列化器固定写出；`project_schema_version` 以配置默认值（= 注册表 current，当前 1）随全量键落盘，无任何运行时改写点。**写入方式是配置传播，不是导出时盖章**（2026-11-27 与切片团队定论）：GUI 全量导出以默认全量配置起底，该键必然在；CLI 导出未应用默认值——键是否存在、取何值随源文件传播（含高于写入端版本的值）。它是格式演进的预留机制，由源码的版本注册表维护（当前 current = 1）；读取端遇高于自身支持的版本时仅提示升级、不拦截；缺失按 legacy 解释（读侧 API 约定——当前 current = legacy = 1，两条路径等价，属前向占位）。递增规则见 [3mf_version_management](3mf_version_management.md) §5。
 
 ### 5.2 预设标识键（无条件）
 

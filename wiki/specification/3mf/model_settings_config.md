@@ -214,7 +214,7 @@ project_settings.config     全局默认（约 580 键，全量）
 2. `<plate>` 元素本身没有 id 属性，盘号记录于 `plater_id` 元数据。
 3. `identify_id` 是不透明标识，不应按数组下标解释；`filament_maps` 现状恒写全 `1`。
 4. 同一对象跨盘 = 实例分属不同 plate 节，并非几何复制。
-5. `<assemble>` 节（装配视图）条件写入，实测 9 个样本 0 次出现，常规文件中不会出现。
+5. `<assemble>` 节标签恒写、`<assemble_item>` 逐实例条件写出——CLI 切片导出产物恒为空节，GUI 导入模型后保存则每实例带 item（详见 [3mf 工程文件规范](3mf_standard.md) 6.1.1）；空节是常态，不应视为异常。
 6. **代码的 volume = 文件的 part**：读源码按 `ModelVolume` 查找、读文件按 `<part>` 查找，二者为同一实体；`source_volume_id` 等键名沿用代码侧命名。
 
 ## 附录（资料性）深入阅读

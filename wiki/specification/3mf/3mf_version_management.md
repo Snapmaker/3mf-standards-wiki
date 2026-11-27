@@ -67,7 +67,7 @@
 |---|---|---|---|---|
 | 1 | 文件格式版本 | `3dmodel.model` 内 `<metadata name="Snapmaker_Orca:3mfVersion">` | 1（兼容上限 2） | 子模型格式识别；超限检查已禁用 |
 | 2 | 生成器（应用）版本 | `<metadata name="Application">Snapmaker_Orca-x.y.z` | 随构建 | 同族判别；旧版热床迁移门槛（<1.5.9） |
-| 3 | 配置 schema 版本 | `project_settings.config` 内 `project_schema_version` | 1 | 新版文件升级提示（提示不拦截；递增规则待定） |
+| 3 | 配置 schema 版本 | `project_settings.config` 内 `project_schema_version` | 1 | 新版文件升级提示（提示不拦截）；递增规则见 §5 |
 | 4 | 子格式版本头 | 各内嵌文件首行 / 字段 | 2 / 0 / 2 不等 | 对应解析器分支 |
 | 5 | 预设版本 | 内嵌预设 JSON `version`；vendor profile `version` | Semver | 预设系统门控 |
 
@@ -96,8 +96,10 @@
 2. 写 `Application` = `Snapmaker_Orca-<软件版本>`，不借用其他软件前缀，避免被当作同族工程。
 3. 剥除 `BambuStudio:` / `bamboo_slicer:` 前缀的元数据键；读取端仍按三键等价兼容历史文件。
 4. 隐私键（`DesignerUserId`、`CreationDate`、`ModificationDate`）恒置空。
-5. `project_settings.config` 的 `version` 写软件版本，`project_schema_version` 写 1；内嵌预设写 Semver `version`。
+5. `project_settings.config` 的 `version` 写软件版本；`project_schema_version` 写**写入端支持的 schema 版本**（当前 1）；内嵌预设写 Semver `version`。写入方式注意：现状为配置传播而非导出时盖章——GUI 全量导出以默认全量配置起底故恒带该键；CLI 导出未应用默认值，键随源文件传播（可能带高于写入端的值）。写入端应以自身支持的版本落盘，不保留传播高值。
 6. 条件性文本文件带首行版本头；格式演进走版本头，不隐式变更。
+
+**schema 版本递增规则**（2026-11-27 与切片团队定论）：独立整数递增，**不对齐软件 SemVer**——schema 版本标识"配置结构的不兼容点"，演进频率与软件版本天然不同步，绑定 SemVer 会制造"版本差 ≠ 结构差"的噪音。破坏性或需迁移的变更才 +1（键删除、语义反转、结构重排）；纯新增键不递增——读取端对未知键的容忍与键级兼容由既有机制承担。变更记录宜随源码的版本注册表维护（每版本一行：递增提交、动机、影响键集）。
 
 ## 6 读取端行为
 

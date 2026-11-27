@@ -281,8 +281,8 @@ config
 │   ├── metadata key="plater_id" …              ← 键表见 6.1.2
 │   └── model_instance                          ← 每实例一节
 │       └── metadata key="object_id" / "instance_id" / "identify_id"
-└── assemble                                    ← 标签恒写；内含 item 条件出现（待定）
-    └── assemble_item object_id=… instanceid=… transform=… offset=…
+└── assemble                                    ← 标签恒写；item 逐实例条件写出（CLI 产物恒空）
+    └── assemble_item object_id=… instance_id=… transform=… offset=…
 ```
 
 #### 6.1.1 对象层与零件层键（按写入行为分类）
@@ -295,7 +295,7 @@ config
 |---|---|---|---|
 | object | `id`（属性） | 对象编号 | 与 `3dmodel.model` 一致 |
 | part | `id` / `subtype`（属性） | 零件编号 / 零件类型 | subtype 值域：`normal_part`（普通件）、`negative_part`（负体积）、`modifier_part`（参数修改器）、`support_enforcer` / `support_blocker`（支撑强制 / 禁区） |
-| part | `matrix` | 零件局部变换（4×4，16 值空格分隔） | 与 `3dmodel.model` 的 3×4 `transform` 是两种矩阵形态，**不应**混用 |
+| part | `matrix` | 零件局部变换（4×4，16 值空格分隔） | 与 `3dmodel.model` 的 `transform`（12 数，4×3 行主序）是两种矩阵形态，**不应**混用 |
 | part | `mesh_stat` | 网格修复统计，5 属性恒写：`edges_fixed` / `degenerate_facets` / `facets_removed` / `facets_reversed` / `backwards_edges` | 诊断信息，不影响几何本体 |
 
 对象层没有任何恒写的 metadata 键——连 `name` 都是空名不写。
@@ -326,7 +326,7 @@ config
 | `gcode_file` | 条件 | 盘 G-code 的包内路径 | 仅嵌 G-code 的形态写出（工程直接保存 / 通用导出无此键） |
 | `thumbnail_file` / `thumbnail_no_light_file` / `top_file` / `pick_file` / `pattern_bbox_file` | 条件 | 盘级资源路径 | 对应缩略图 / 顶视 / 拾取 / 图案包围盒文件存在才写，按实际存在性读取 |
 
-盘节内的 `<model_instance>`（非 SkipModel 导出且盘非空时逐实例写出，三键恒写）登记该盘包含的实例：`object_id`（对象编号，与 5.2 一一对应）、`instance_id`（对象内实例序号）、`identify_id`（不透明实例标识，写侧取实例运行时对象 ID，**不应**按数组下标解释，与 `slice_info.config` 的标识域不同）。`<assemble>` 节标签恒写，内含 `<assemble_item>`（属性 `object_id` / `instanceid` / `transform` 3×4 / `offset`）仅在装配模式初始化且变换合法时写出——实测 7 样本 + 2 对照样本均 0 次出现（待定）。
+盘节内的 `<model_instance>`（非 SkipModel 导出且盘非空时逐实例写出，三键恒写）登记该盘包含的实例：`object_id`（对象编号，与 5.2 一一对应）、`instance_id`（对象内实例序号）、`identify_id`（不透明实例标识，写侧取实例运行时对象 ID，**不应**按数组下标解释，与 `slice_info.config` 的标识域不同）。`<assemble>` 节标签恒写，内含 `<assemble_item>` 逐实例条件写出（属性 `object_id` / `instance_id` / `transform` / `offset`）——实例已初始化装配态且数值 sane（矩阵与偏移双检查，损坏数据静默跳过、等价于未初始化，下次加载自愈）。`transform` 为 12 数，与 `3dmodel.model` 的 transform 属性同布局（4×3 行主序，第 4 行为平移）；`offset` 为 3 数爆炸偏移。语义：装配视图（产品内上线的 Assembly View 功能）记录零件在装配体中的原始位姿，与打印摆盘变换解耦。产出方差异：CLI 切片导出恒为空节（空节是常态，解析器应容忍）；GUI 导入模型后保存则每实例带 item——**不应**以 CLI 产物的空节反推功能未用。
 
 ### 6.2 三层参数覆盖
 
@@ -352,7 +352,7 @@ JSON，必选。头部元字段：
 | `version` | 软件版本（如 `"2.4.0"`） | 生成器版本，非格式版本 |
 | `name` | `"project_settings"` | 固定 |
 | `from` | `"project"` | 固定 |
-| `project_schema_version` | `"1"` | 配置 schema 版本；2.4.0 起落盘，缺失视为 legacy（维护规则待定） |
+| `project_schema_version` | `"1"` | 配置 schema 版本（随 flow-variant 批次于 2.4.0 引入）；写入方式与递增规则见 [3mf_version_management](3mf_version_management.md) §5 |
 
 其后为切片时全部生效参数的扁平键值（实测 500～600 键，按字典序）。**取值形态**（所有标量与数组元素均为字符串，无原生 JSON number / bool / null）：
 
@@ -367,7 +367,7 @@ JSON，必选。头部元字段：
 | 空字符串 / 空数组 | `""`、`[]` | 与 `"nil"` 是两种"空" |
 | 元素内嵌换行 | `["0,0", "\n0.2,0.4444"]` | 解析前先 trim |
 
-**写入范围**：现状为全量 `FullPrintConfig` 键集落盘、无准入控制（序列化点见 `src/libslic3r/Format/bbs_3mf.cpp`），新增软件参数自动进包。本规范将允许写入的键集定义为**字段白名单**（初始集合 584 键 = 源码定义且落盘 553 + 落盘但 PrintConfig.cpp 未静态定义 31；后者含 18 个遗留前缀别名、12 个头文件宏声明且由 PrintConfig.cpp 循环生成配置定义的键与 1 个 schema 版本字段，逐项见附录 D），六类字段一律禁入（SLA 树脂 / CLI 动作参数 / 运行时派生状态 / GUI 废弃候选 / 预设系统内部 / 打印主机连接），新增配置键须先登记字段字典再落盘——准入流程待定（集合与分类见附录 D）。
+**写入范围**：现状为全量 `FullPrintConfig` 键集落盘、无准入控制（序列化点见 `src/libslic3r/Format/bbs_3mf.cpp`），新增软件参数自动进包。本规范将允许写入的键集定义为**字段白名单**（初始集合 584 键 = 源码定义且落盘 554 + 落盘但未静态定义 30，后者为 18 个遗留前缀别名与 12 个头文件宏声明键，逐项见附录 D），六类字段一律禁入（SLA 树脂 / CLI 动作参数 / 运行时派生状态 / GUI 废弃候选 / 预设系统内部 / 打印主机连接），新增配置键须先登记字段字典再落盘——准入流程待定（集合与分类见附录 D）。
 
 **强制禁入项（安全）**：凭据类字段（`print_host`、`print_host_webui`、`printhost_apikey`、`printhost_password`、`printhost_user`、`printhost_port`、`printhost_cafile` 共 7 项）**不应**随包分发——现状 `machine_settings_N.config` 结构性写入这些键（当前样本值为空，用户一旦配置即泄漏），序列化前**应**剔除（待定）。
 
@@ -435,7 +435,7 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 |---|---|---|---|---|
 | 1 | 文件格式版本 | `3dmodel.model` 内 `<metadata name="Snapmaker_Orca:3mfVersion">` | 1（兼容上限 2） | 子模型格式识别；超限检查已禁用 |
 | 2 | 生成器（应用）版本 | `<metadata name="Application">Snapmaker_Orca-x.y.z` | 随构建 | 同族判别；旧版热床迁移门槛（<1.5.9） |
-| 3 | 配置 schema 版本 | `project_settings.config` 内 `project_schema_version` | 1 | 新版文件升级提示（提示不拦截；递增规则待定） |
+| 3 | 配置 schema 版本 | `project_settings.config` 内 `project_schema_version` | 1 | 新版文件升级提示（提示不拦截）；递增规则见 [版本管理细则](3mf_version_management.md) §5 |
 | 4 | 子格式版本头 | 各内嵌文件首行 / 字段（`layer_heights_profile_format_version=2`、`brim_points_format_version=0`、`plate_N.json` 的 `version:2` 等） | 2 / 0 / 2 不等 | 对应解析器分支 |
 | 5 | 预设版本 | 内嵌预设 JSON `version`；vendor profile `version` | Semver | 预设系统门控（语义待定） |
 
@@ -599,11 +599,11 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 
 ## 附录 D（规范性）字段字典与写入白名单
 
-`project_settings.config` 的完整键值以配置字段字典为准（源码静态定义 786 项 × 实测落盘 584 项对账，含类型、默认值状态、落盘观测、别名与六类归属）。逐项清单见仓库根 [index/field_dictionary.json](../../../index/field_dictionary.json)（源数据 [field_dictionary.csv](../../../tools/kb_index/field_dictionary.csv)，生成脚本 `tools/kb_index/build_field_dictionary.py`）。内嵌预设 `*_settings_N.config` 的预设系统内部字段另见[打印配置文件命名与继承规范](../../preset/configuration_files.md)。切片参数的逐键讲解见[设置参数文档](../../settings/printer/printer_overview.md)（printer / filament / process 三目录）。
+`project_settings.config` 的完整键值以配置字段字典为准（源码静态定义 787 项 × 实测落盘 584 项对账，含类型、默认值状态、落盘观测、别名与六类归属）。逐项清单见仓库根 [index/field_dictionary.json](../../../index/field_dictionary.json)（源数据 [field_dictionary.csv](../../../tools/kb_index/field_dictionary.csv)，生成脚本 `tools/kb_index/build_field_dictionary.py`）。内嵌预设 `*_settings_N.config` 的预设系统内部字段另见[打印配置文件命名与继承规范](../../preset/configuration_files.md)。切片参数的逐键讲解见[设置参数文档](../../settings/printer/printer_overview.md)（printer / filament / process 三目录）。
 
 **字典状态**：`sample_observed` 只表示样本中出现，不等于批准写入。当前 584 项白名单候选的 `approval` 均为 `pending`（待维护者确认批准写入与适用版本）；10 项 GUI 内部键为 `rejected`（2026-11-27 按切片团队 Q2 回复逐项定论：死代码与 GUI 显示层键）；其余五类（223 项）为 `banned_draft`。只有 `approved` 项可作为写入白名单依据。
 
-**白名单初始集合**：553 项"源码定义且样本落盘" + 31 项"落盘但 PrintConfig.cpp 未静态定义" = 18 项遗留前缀别名（`filament_*` 落盘名 ↔ 无前缀源码定义，如 `filament_retraction_length` ↔ `retraction_length`）+ 12 项头文件宏声明、由 PrintConfig.cpp 循环生成配置定义的键（`machine_max_{acceleration,jerk,speed}_{x,y,z,e}`，静态默认见字段字典）+ 1 项 schema 版本字段（`project_schema_version`）。别名映射的维护机制与新增参数的统一别名规则待定。
+**白名单初始集合**：554 项"源码定义且样本落盘" + 30 项"落盘但未静态定义" = 18 项遗留前缀别名（`filament_*` 落盘名 ↔ 无前缀源码定义，如 `filament_retraction_length` ↔ `retraction_length`）+ 12 项头文件宏声明、由 PrintConfig.cpp 循环生成配置定义的键（`machine_max_{acceleration,jerk,speed}_{x,y,z,e}`，静态默认见字段字典）。`project_schema_version` 原计入未静态定义组，2026-11-27 经源码核实更正——其 ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检）。别名映射的维护机制与新增参数的统一别名规则待定。
 
 **六类禁入**（源码定义但不允许进项目文件）：
 
@@ -619,7 +619,7 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 
 计数以 [index/field_dictionary.json](../../../index/field_dictionary.json) 的 `stats.by_category` 为准（2026-11-27：79 / 64 / 54 / 10 / 19 / 7 = 233；其中 15 项按切片团队 Q2 回复自 GUI 类更正至 CLI 12 / SLA 1 / 运行时 2，Q2 逐项定论见内部问题清单附表 A）。
 
-**准入流程**（待确认）：新增工艺参数**应**先登记字段字典（含类型、默认值、覆盖层允许性、与结构键撞名检查），登记后方可进入落盘白名单；与切片团队"新增一个工艺配置需要做哪些事"检查单合并维护。字典未收录的键按 6.3 的形态约定处理；2.4.0 新增的 8 个字段已在字典中登记（`observed_versions: 2.4.0`），其定义位置与适用版本仍待确认（待定）。
+**准入流程**（待确认）：新增工艺参数**应**先登记字段字典（含类型、默认值、覆盖层允许性、与结构键撞名检查），登记后方可进入落盘白名单；与切片团队"新增一个工艺配置需要做哪些事"检查单合并维护。字典未收录的键按 6.3 的形态约定处理；2.4.0 新增的 8 个字段已在字典中登记（`observed_versions: 2.4.0`），定义位置已核实（main 分支 2026-09-01 flowback 提交，flow-variant 批次，PrintConfig.hpp / PrintConfig.cpp 均有定义）；适用版本待维护者确认。
 
 ## 附录 E（资料性）与 gcode.3mf 规范的分工
 
