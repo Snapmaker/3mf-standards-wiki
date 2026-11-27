@@ -268,7 +268,7 @@ XML，必选。对象/零件/盘/实例的概念图解与对照示例见 [model_
 config
 ├── object id="对象编号"                        ← 每对象一节
 │   ├── metadata key="name"                     ← 对象名（用户可见）
-│   ├── metadata key="module"                   ← 条件出现（源码支持，实测 0 次，待定）
+│   ├── metadata key="module"                   ← 条件出现（上游装配名透传：本 fork 不产生，仅读回→写回往返；实测 0 次）
 │   ├── metadata key=<对象级参数覆盖>            ← project_settings 键子集，按需
 │   └── part id="部件编号" subtype="零件类型"
 │       ├── metadata key="name"
@@ -305,7 +305,7 @@ config
 | 层 | 键 | 写入条件 | 含义 |
 |---|---|---|---|
 | object | `name` | 对象名非空 | 对象名，显示用，可为非 ASCII |
-| object | `module` | 模块名非空 | 语义待定 |
+| object | `module` | 对象的 module_name 非空 | 上游装配（assemble）功能的子装配名（GUI 对象表格 assemble_name 列）；本 fork 无产生方（GUI 赋值已注释、CLI 零写入），仅读回外部文件后原样写回——兼容性透传 key，往返**不应**丢失 |
 | part | `name` | 零件名非空 | 零件名，显示用 |
 | part | `source_file` / `source_object_id` / `source_volume_id` / `source_offset_x\|y\|z` | 来源文件非空时**整组写出** | 导入来源追溯；`source_file` 默认仅存文件名不含路径 |
 | part | `source_in_inches` / `source_in_meters` | 来源件做过单位转换 | 单位转换标记，二者互斥 |
