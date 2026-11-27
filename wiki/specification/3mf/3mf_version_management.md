@@ -105,7 +105,7 @@
 
 ### 6.1 双管线与同族判别
 
-主管线负责本产品 3mf 的全部读写，并兼容读取同族文件；Prusa 管线只嗅探、只读 PrusaSlicer 3mf（只读几何，不加载配置）。判据：包内存在 `3D/_rels/3dmodel.model.rels` → 不是 Prusa；`Application` 含 `PrusaSlicer` → 是 Prusa。
+主管线负责本产品 3mf 的全部读写，并兼容读取同族文件；**BBS 路径为唯一规范通道**（2026-11-27 与切片团队定论）。Prusa 管线是挂在 GUI 工程打开单一入口上的历史旁路：判据 = 包内**无** `3D/_rels/3dmodel.model.rels` **且** `Application` 含 `PrusaSlicer`（两条件同时满足才走 Prusa 分支——GUI 入口可经 `Slic3r_PE.config` 导入配置但不承诺保真；带 rels 的 Prusa 文件落 BBS 管线第三方分支仅导网格）；CLI 与校准入口无 Prusa 分支、一律仅几何。写侧 `Slic3r_PE.config` 从不写出（唯一写出点条件恒不满足，携带配置的保存全走 BBS 管线）。**不为 Prusa 侧新增字段映射**（handle_legacy 的 Prusa 专属迁移条目冻结、本体保留——BBS 自身加载同样经过该键名迁移层）。
 
 同族判别只看 `Application` 前缀（`Snapmaker_Orca-` / `BambuStudio-`）；版本键命中不再置该标志。通用 Core 文件（`From_Other`）只加载几何并触发多实例拆分。
 
@@ -113,7 +113,7 @@
 
 当前没有任何"版本过新即拒载"的硬门槛——格式版本超限、生成器主版本、未识别键弹窗等检查均已注释或禁用。仍在岗的只有三处：
 
-- Prusa 文件只读几何；
+- Prusa 判别（历史旁路，GUI 窄分支可导入配置；见 6.1）；
 - 生成器版本 `<1.5.9` 时做热床尺寸迁移；
 - `project_schema_version` 高于自身支持时提示升级（提示，不拦截）。
 
@@ -142,7 +142,7 @@
 | schema 升版 → 旧程序（≥2.4.0） | ⚠️ 提示后继续 | `handle_newer_3mf_schema`；≤2.3.x 无感知 |
 | Bambu Studio 3mf → 本程序 | ✅ 完整加载 | `Application` 前缀判别；`nil` 已容忍 |
 | 本程序 3mf → Bambu Studio | ✅ 按外来项目处理 | `Application` 不再写 `BambuStudio-` |
-| PrusaSlicer 3mf → 本程序 | ✅ 仅几何 | Prusa 分支重置配置 |
+| PrusaSlicer 3mf → 本程序 | ✅ 几何（GUI 窄分支可导入配置，不承诺保真） | 历史读入旁路；BBS 路径唯一（6.1） |
 | 通用 3MF Core → 本程序 | ✅ 仅几何 | `From_Other`；多实例拆分 |
 | 本程序 → PrusaSlicer / 通用查看器 | ✅ 几何可读 | Core 兼容几何层 |
 
