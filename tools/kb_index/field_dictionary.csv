@@ -99,7 +99,7 @@ deretraction_speed,,,project_settings.config,Float list,static,0,whitelist_candi
 detect_narrow_internal_solid_infill,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 detect_overhang_wall,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 detect_thin_wall,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
-different_settings_to_system,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,,pending,规范 6.3 固定系统字段；批准待定,规范 6.3 固定系统字段（条件写入）
+different_settings_to_system,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,,pending,规范 6.3 固定系统字段；批准待定,"2026-11-27 Q13/B13 定论：有意注入的 BBS 预设同步持久化载体（full_fff_config 注入点 :2777-2779），非泄漏——读回链路依赖（预设拆回/validate_presets 兜底/CLI 升级同步保留用户改动）；保留白名单候选。能否禁写待产品对""重开工程→预设校验/升级""交互去留的裁决（Q25）"
 disable_m73,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 display_height,,,project_settings.config,Float,static,68,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
 display_mirror_x,,,project_settings.config,Boolean,static,true,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
@@ -307,7 +307,7 @@ infill_shift_step,,,project_settings.config,Float,static,0.4,whitelist_candidate
 infill_wall_overlap,,,project_settings.config,Percentage,static,15,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 info,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
 inherits,,,project_settings.config,Text,empty,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-inherits_group,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,,pending,规范 6.3 固定系统字段；批准待定,规范 6.3 固定系统字段（条件写入）
+inherits_group,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,,pending,规范 6.3 固定系统字段；批准待定,"2026-11-27 Q13/B13 定论：有意注入的 BBS 预设同步持久化载体（full_fff_config 注入点 :2777-2779），非泄漏——读回链路依赖（预设拆回/validate_presets 兜底/CLI 升级同步保留用户改动）；保留白名单候选。能否禁写待产品对""重开工程→预设校验/升级""交互去留的裁决（Q25）"
 initial_exposure_time,,,project_settings.config,Float,static,15,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
 initial_extruder,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
 initial_filament_type,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
@@ -525,8 +525,8 @@ print_bed_min,,,project_settings.config,Float list,none,,banned_runtime,运行�
 print_bed_size,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
 print_compatible_printers,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 print_flow_ratio,,,project_settings.config,Float,static,1,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
-print_host,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,banned_draft,凭据类字段，安全禁入,
-print_host_webui,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,banned_draft,凭据类字段，安全禁入,凭据类字段
+print_host,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,rejected,凭据类字段，安全禁入,2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行
+print_host_webui,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,rejected,凭据类字段，安全禁入,2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行
 print_order,,,project_settings.config,Choice,static,PrintOrder::Default,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 print_preset,,,project_settings.config,Text,none,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
 print_sequence,,,project_settings.config,Choice,static,PrintSequence::ByLayer,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
@@ -542,13 +542,13 @@ printer_settings_id,,,project_settings.config,Text,empty,,whitelist_candidate,�
 printer_structure,,,project_settings.config,Choice,static,psUndefine,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 printer_technology,,,project_settings.config,Choice,static,ptFFF,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 printer_variant,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
-printhost_apikey,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,banned_draft,凭据类字段，安全禁入,
-printhost_authorization_type,,,project_settings.config,Choice,static,atKeyPassword,whitelist_candidate,落盘字段,true,true,static,,,pending,非凭据类主机连接设置；批准待定,非凭据类主机连接设置
-printhost_cafile,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,banned_draft,凭据类字段，安全禁入,
-printhost_password,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,banned_draft,凭据类字段，安全禁入,
-printhost_port,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,banned_draft,凭据类字段，安全禁入,
-printhost_ssl_ignore_revoke,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,,pending,非凭据类主机连接设置；批准待定,非凭据类主机连接设置
-printhost_user,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,banned_draft,凭据类字段，安全禁入,
+printhost_apikey,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,rejected,凭据类字段，安全禁入,2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行
+printhost_authorization_type,,,project_settings.config,Choice,static,atKeyPassword,whitelist_candidate,落盘字段,true,true,static,,,pending,非凭据类主机连接设置；批准待定,2026-11-27 Q11/B9 定论：非敏感枚举/开关，允许结构性存在（白名单候选维持）；与凭据族 7 键相区分
+printhost_cafile,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,rejected,凭据类字段，安全禁入,2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行
+printhost_password,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,rejected,凭据类字段，安全禁入,2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行
+printhost_port,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,rejected,凭据类字段，安全禁入,2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行
+printhost_ssl_ignore_revoke,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,,pending,非凭据类主机连接设置；批准待定,2026-11-27 Q11/B9 定论：非敏感枚举/开关，允许结构性存在（白名单候选维持）；与凭据族 7 键相区分
+printhost_user,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,rejected,凭据类字段，安全禁入,2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行
 printing_by_object_gcode,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,,pending,批准写入与适用版本待维护者确认,
 printing_filament_types,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
 process_flow_support,,,project_settings.config,Text list,static,FLOW_MODE_STANDARD,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,pending,批准写入与适用版本待维护者确认,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all

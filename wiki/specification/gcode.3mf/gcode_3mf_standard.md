@@ -262,7 +262,7 @@ XML，有 G-code 时必选。按 OPC 惯例，部件自身的关系统一放在�
 
 ### 6.4 切片结果摘要：`Metadata/slice_info.config`
 
-XML，必选。根 `<config>`，含一个 `<header>` 与每个**切片有效**盘一个 `<plate>`（只列有效盘，列出的范围与 `model_settings.config` 不同）：
+XML，必选。根 `<config>`，含一个 `<header>` 与每个**切片有效**盘一个 `<plate>`（只列有效盘，列出的范围与 `model_settings.config` 不同）。本文件是切片结果统计摘要的**权威载体**：统计类字段（用量、耗时、重量、警告、逐耗材信息）以本文件为权威——与 `plate_N.json`（6.6）重叠的同名字段仅服务几何消费者，允许冗余但不得当作权威源（2026-11-27 与切片团队定论；本地往返已激活，重开已切片 3mf 不需重切即可恢复各盘摘要；本文件亦在打印机侧文件契约内——设备回传的工程文件集合包含它）：
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -297,7 +297,7 @@ XML，必选。根 `<config>`，含一个 `<header>` 与每个**切片有效**�
 | `<filament>@used_m` / `used_g` | 逐耗材用量（米 / 克） | 固定两位小数 |
 | `<warning>@level` | 0 提示 / 1 警告 / 2 错误 | `msg` 是枚举串，不是本地化文案；`level=2` 时消费者宜阻止启动 |
 
-`<header>` 键固定为 `X-SM-Client-*` 写法（`Type` 固定 `slicer`，`Version` 写完整版本串）。
+`<header>` 键固定为 `X-SM-Client-*` 写法（`Type` 固定 `slicer`，`Version` 写完整版本串）。header 恒写、属纯调试标记（写入侧注释自述 "save slice header for debug"，本地无解析方）；工程 `.3mf` 未切片保存时本文件仅剩此 header（空壳 = 未切片快照，属合法状态，见工程规范 6.5）。
 
 ### 6.5 G-code 部件与完整性校验
 

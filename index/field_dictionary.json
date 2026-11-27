@@ -64,9 +64,9 @@
     "by_approval": {
       "pending": 584,
       "pending_review": 0,
-      "banned_draft": 223,
+      "banned_draft": 216,
       "approved": 0,
-      "rejected": 10
+      "rejected": 17
     },
     "by_definition_source": {
       "static": 787,
@@ -2492,7 +2492,7 @@
       "approval": "pending",
       "page": null,
       "approval_note": "规范 6.3 固定系统字段；批准待定",
-      "note": "规范 6.3 固定系统字段（条件写入）"
+      "note": "2026-11-27 Q13/B13 定论：有意注入的 BBS 预设同步持久化载体（full_fff_config 注入点 :2777-2779），非泄漏——读回链路依赖（预设拆回/validate_presets 兜底/CLI 升级同步保留用户改动）；保留白名单候选。能否禁写待产品对\"重开工程→预设校验/升级\"交互去留的裁决（Q25）"
     },
     {
       "key": "disable_m73",
@@ -6275,7 +6275,7 @@
       "approval": "pending",
       "page": null,
       "approval_note": "规范 6.3 固定系统字段；批准待定",
-      "note": "规范 6.3 固定系统字段（条件写入）"
+      "note": "2026-11-27 Q13/B13 定论：有意注入的 BBS 预设同步持久化载体（full_fff_config 注入点 :2777-2779），非泄漏——读回链路依赖（预设拆回/validate_presets 兜底/CLI 升级同步保留用户改动）；保留白名单候选。能否禁写待产品对\"重开工程→预设校验/升级\"交互去留的裁决（Q25）"
     },
     {
       "key": "initial_exposure_time",
@@ -10214,9 +10214,10 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "凭据类字段，安全禁入"
+      "approval_note": "凭据类字段，安全禁入",
+      "note": "2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行"
     },
     {
       "key": "print_host_webui",
@@ -10232,10 +10233,10 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
       "approval_note": "凭据类字段，安全禁入",
-      "note": "凭据类字段"
+      "note": "2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行"
     },
     {
       "key": "print_order",
@@ -10526,9 +10527,10 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "凭据类字段，安全禁入"
+      "approval_note": "凭据类字段，安全禁入",
+      "note": "2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行"
     },
     {
       "key": "printhost_authorization_type",
@@ -10547,7 +10549,7 @@
       "approval": "pending",
       "page": null,
       "approval_note": "非凭据类主机连接设置；批准待定",
-      "note": "非凭据类主机连接设置"
+      "note": "2026-11-27 Q11/B9 定论：非敏感枚举/开关，允许结构性存在（白名单候选维持）；与凭据族 7 键相区分"
     },
     {
       "key": "printhost_cafile",
@@ -10563,9 +10565,10 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "凭据类字段，安全禁入"
+      "approval_note": "凭据类字段，安全禁入",
+      "note": "2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行"
     },
     {
       "key": "printhost_password",
@@ -10581,9 +10584,10 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "凭据类字段，安全禁入"
+      "approval_note": "凭据类字段，安全禁入",
+      "note": "2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行"
     },
     {
       "key": "printhost_port",
@@ -10599,9 +10603,10 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "凭据类字段，安全禁入"
+      "approval_note": "凭据类字段，安全禁入",
+      "note": "2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行"
     },
     {
       "key": "printhost_ssl_ignore_revoke",
@@ -10620,7 +10625,7 @@
       "approval": "pending",
       "page": null,
       "approval_note": "非凭据类主机连接设置；批准待定",
-      "note": "非凭据类主机连接设置"
+      "note": "2026-11-27 Q11/B9 定论：非敏感枚举/开关，允许结构性存在（白名单候选维持）；与凭据族 7 键相区分"
     },
     {
       "key": "printhost_user",
@@ -10636,9 +10641,10 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "凭据类字段，安全禁入"
+      "approval_note": "凭据类字段，安全禁入",
+      "note": "2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行"
     },
     {
       "key": "printing_by_object_gcode",

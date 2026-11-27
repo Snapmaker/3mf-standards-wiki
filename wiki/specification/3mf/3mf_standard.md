@@ -142,7 +142,7 @@ xxx.3mf                                    ← ZIP 归档（OPC 包，启用 ZIP
 └── Metadata/                              ← 配置层（必选）
     ├── project_settings.config            ← 全量配置快照，JSON（必选）
     ├── model_settings.config              ← 对象/零件/盘索引，XML（必选）
-    ├── slice_info.config                  ← 摘要位，当前空壳（必选，去留待定）
+    ├── slice_info.config                  ← 切片结果统计摘要（header 恒写；plate 段按已切片门控，空壳 = 未切片快照）
     ├── plate_N.png 等缩略图族              ← 按盘出现
     ├── plate_N.json                       ← 首层信息摘要（盘被有效切片后写出，见 6.5）
     ├── *_settings_N.config                ← 内嵌预设（条件出现）
@@ -321,7 +321,7 @@ config
 | `plater_id` | 恒写 | 原始盘号 N（1 起，写侧 = 盘序 + 1） | 与缩略图等 `plate_N` 命名的 N 一致 |
 | `plater_name` / `locked` | 恒写 | 盘名 / 编辑器锁定状态 | 展示用 |
 | `filament_map_mode` | 恒写 | 耗材映射模式 | 当前硬编码 `Auto For Flush`（处置待定） |
-| `filament_maps` | 恒写 | 耗材映射 | 当前硬编码全 `1`，**不应作为真实物理喷头 / 料槽映射使用** |
+| `filament_maps` | 恒写 | 耗材映射 | 当前硬编码全 `1`，**不应作为真实物理喷头 / 料槽映射使用**；`slice_info.config` 逐盘另有同值双写点，两处同步维持常量（2026-11-27 Q16 确认） |
 | `curr_bed_type` / `print_sequence` / `first_layer_print_sequence` / `other_layers_print_sequence` / `other_layers_print_sequence_nums` / `spiral_mode` | 条件 | 盘级打印选项 | 盘级配置存在该 option 才写（触发条件逐项确认中，待定） |
 | `gcode_file` | 条件 | 盘 G-code 的包内路径 | 仅嵌 G-code 的形态写出（工程直接保存 / 通用导出无此键） |
 | `thumbnail_file` / `thumbnail_no_light_file` / `top_file` / `pick_file` / `pattern_bbox_file` | 条件 | 盘级资源路径 | 对应缩略图 / 顶视 / 拾取 / 图案包围盒文件存在才写，按实际存在性读取 |
@@ -369,9 +369,11 @@ JSON，必选。头部元字段：
 
 **写入范围**：现状为全量 `FullPrintConfig` 键集落盘、无准入控制（序列化点见 `src/libslic3r/Format/bbs_3mf.cpp`），新增软件参数自动进包。本规范将允许写入的键集定义为**字段白名单**（初始集合 584 键 = 源码定义且落盘 554 + 落盘但未静态定义 30，后者为 18 个 filament_ 前缀覆盖键与 12 个 MachineEnvelopeConfig 宏声明键，逐项见附录 D），六类字段一律禁入（SLA 树脂 / CLI 动作参数 / 运行时派生状态 / GUI 废弃候选 / 预设系统内部 / 打印主机连接），新增配置键须先登记字段字典再落盘——准入流程待定（集合与分类见附录 D）。
 
-**强制禁入项（安全）**：凭据类字段（`print_host`、`print_host_webui`、`printhost_apikey`、`printhost_password`、`printhost_user`、`printhost_port`、`printhost_cafile` 共 7 项）**不应**随包分发——现状 `machine_settings_N.config` 结构性写入这些键（当前样本值为空，用户一旦配置即泄漏），序列化前**应**剔除（待定）。
+**强制禁入项（安全）**：凭据类字段（`print_host`、`print_host_webui`、`printhost_apikey`、`printhost_password`、`printhost_user`、`printhost_port`、`printhost_cafile` 共 7 项，即源码 `full_config_secure()` 的剔除清单）**不应**随包分发，且**应**在**任何 3mf 序列化通道**（主配置、内嵌预设、备份）落盘前剔除——把"任何通道"写死，防止再次旁路。现状定性为 bug（2026-11-27 与切片团队定论）：2018 年设计红线（凭据禁入随包分发）在主配置通道生效（导出取值时经 `full_config_secure()` 剔除），但内嵌预设通道（`machine_settings_N.config`）对打印机预设直接序列化、零剔除——用户一旦配置打印主机，凭据即随 3mf 分发；当前样本值恒空仅因出厂预设不带这些键。`host_type`、`printhost_authorization_type`、`printhost_ssl_ignore_revoke`、`bbl_use_printhost` 为非敏感枚举 / 开关，允许结构性存在。读取端对旧文件中的凭据键无害读回（可作统计 / 告警点）；根治方案（凭据移出打印机预设、独立承载）为长期项。
 
-预设状态字段（`different_settings_to_system`、`inherits_group`）为条件触发写入的固定系统字段：前者在至少一个所选预设存在相对父系统预设的修改键时写出，后者在至少一个所选预设为带继承父的副本时写出，未触发时整键不出现。回读时 `inherits_group` 逐槽指定覆盖基准预设，`different_settings_to_system` 承担用户修改的标脏保全（清单外键接受预设值覆盖，清单内键保留工程值并标脏，详解见 [project_settings.config](project_settings_config.md) 5.3）。
+**保护项（禁止清洗）**：功能匹配键——预设 `name` / `*_settings_id`（重开 3mf 按名恢复预设选择、内嵌预设按名去重）、`printer_model` / `printer_variant`（设备身份与匹配：床模型查找、配置向导过滤、机型特性门、校准历史分类、发送设备匹配）、`inherits`（预设继承链回溯）**不应**在导出 / 清洗时改名或归一化。其值可能包含用户命名（用户以项目名命名的预设透传，或加载端对不上匹配时自动生成的"原名(3mf 文件名)"预设名——两种来源并存）或第三方设备名（多厂商 profile 池的正常产物），属预期行为、具备溯源价值（2026-11-27 与切片团队定论，Q15 修正补充拼接路径）。凭据禁入（上文）、本保护项与其余字段默认透传不做变形，共同构成序列化字段的**三分类分界**：禁入仅限安全敏感字段，清洗仅作用于禁入类——功能匹配键与溯源值不属清洗对象。
+
+预设状态字段（`different_settings_to_system`、`inherits_group`）为条件触发写入的固定系统字段：前者在至少一个所选预设存在相对父系统预设的修改键时写出，后者在至少一个所选预设为带继承父的副本时写出，未触发时整键不出现。回读时 `inherits_group` 逐槽指定覆盖基准预设，`different_settings_to_system` 承担用户修改的标脏保全（清单外键接受预设值覆盖，清单内键保留工程值并标脏，详解见 [project_settings.config](project_settings_config.md) 5.3）。定性（2026-11-27 与切片团队定论）：**有意注入而非泄漏**——由配置拼装层主动注入的 BBS 预设同步持久化载体，读回链路（预设拆回、校验兜底、升级同步保留用户改动）依赖这两个键；能否在序列化层禁写取决于产品对"重开工程→预设校验 / 升级"交互的去留（内部问题清单 Q25）。
 
 用途：参数回读、复切、问题排查。18 个遗留前缀别名使落盘名 ≠ 源码定义名；另有 12 个宏声明键与 1 个 schema 版本字段。解析工具按落盘名理解（登记见附录 D）。
 
@@ -394,7 +396,17 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 
 约定：
 
-- 内嵌预设与 `project_settings.config` 数据约 95% 重复（双写），不一致时谁生效现状未定义（待定）。恢复工程时按各自用途读取，**不应**把包内最后一个配置文件当作最终配置。
+- **双写与生效值**（2026-11-27 与切片团队定论）：内嵌预设与 `project_settings.config` 数据约 95% 重复（双写）——**冲突时 `project_settings.config` 胜出**（后写覆盖）；内嵌预设定位为"预设回溯基底"（提供继承链、名字与非用户改动键的本机升级基准），**不承担最终值**。GUI 恢复工程的逐键生效值：
+
+| 情形 | 最终值来源 |
+|---|---|
+| 键在 `different_settings_to_system` 列表（用户改动键） | `project_settings.config` |
+| 键不在该列表（预设可对上本机） | 本机系统预设当前值（预设升级语义：新默认值替换文件里的旧默认值） |
+| `project_settings.config` 缺失 | 内嵌预设值（整体生效） |
+| 两份都缺、本机有同名系统预设 | 本机系统预设 |
+| 都对不上 | 新建用户预设，名 = 原名(3mf 文件名) |
+
+CLI 语境下 `project_settings.config` 是唯一来源（内嵌预设不参与合并）。双写不一致现状无任何检测与告警（一致静默复用、不一致静默覆盖）——导出端一致性校验与加载端告警为改进项。恢复工程时按各自用途读取，**不应**把包内最后一个配置文件当作最终配置。
 - 预设 `version`（如 2.5.0.66，= 所属 vendor bundle 版本）与软件 `version`、`project_schema_version` 是**三套互不相干的版本号**——三方独立递增，比较只发生在各自消费点，不存在换算关系（见 7.1）。
 - 以官方预设解析继承链可完整解释嵌入字段（实测 embedded-only = 0），“嵌入预设 − 官方链 = 用户真实修改量”。
 
@@ -409,7 +421,7 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 | `brim_ear_points.txt` | 文本 | 使用鼠耳裙边时。首行 `brim_points_format_version=0`；每对象一行 `object_id=N\|x y z radius ...`（对象顺序号） |
 | `custom_gcode_per_layer.xml` | XML | 定义逐层事件（0 换色 / 1 暂停 / 2 换工具 / 3 模板 / 4 自定义）时；按**原盘号**记录 `top_z/type/extruder/color/extra/gcode` |
 | `cut_information.xml` | XML | 执行过切割操作时；切割 ID、校验值、连接件数与体积索引 |
-| `plate_N.json` | JSON | 盘被有效切片后随盘写出（盘号从 1 起，与软件版本无关——并非 2.4.0 新增）。首层信息摘要：总/对象级首层包围盒与面积（含 brim 与 wipe tower）、床型、喷嘴直径、首挤出器、耗材 id/颜色、`is_seq_print`，自带 `version:2`（恒 2）。与 `slice_info.config`（用量/时间摘要）、plate 节（布局簿记，经 `pattern_bbox_file` 属性引用本文件）职责互补——本文件是三者中唯一携带首层几何的，供打印机端首层检测/校准。字段约定同 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 6.6 |
+| `plate_N.json` | JSON | 盘被有效切片后随盘写出（盘号从 1 起，与软件版本无关——并非 2.4.0 新增）。首层信息摘要：总/对象级首层包围盒与面积（含 brim 与 wipe tower）、床型、喷嘴直径、首挤出器、耗材 id/颜色、`is_seq_print`，自带 `version:2`（恒 2）。与 `slice_info.config`（用量/时间摘要）、plate 节（布局簿记，经 `pattern_bbox_file` 属性引用本文件）职责互补——本文件是三者中唯一携带首层几何的，供打印机端首层检测/校准。与 `slice_info.config` 重叠的字段（耗材 id/颜色、喷嘴、对象名）属非规范化冗余：统计类以 `slice_info.config` 为权威，本文件同名字段仅服务几何消费者、不得当作权威源（2026-11-27 与切片团队定论）。字段约定同 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 6.6 |
 
 各文件 `object_id` 的含义不相同（真实对象编号 vs 对象顺序号），读取时以各文件自身的格式头为准。
 
@@ -417,11 +429,13 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 
 盘级缩略图族（`plate_N.png` / `plate_N_small.png` / `plate_no_light_N.png` / `top_N.png` / `pick_N.png`）与包级封面（`Auxiliaries/.thumbnails/thumbnail_3mf.png` 等）的约定与 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 6.7、7.4 一致：实际尺寸以 PNG IHDR 为准；缺失降级为默认图，不影响工程恢复。
 
-`Auxiliaries/` 目录（可选）承载包级封面、模型展示图、作者图片与用户附加资源。现状对用户图片**无数量与大小上限**（实测单包 12 张用户照片、单缩略图 >600KB；约束方向待定）。消费者对未知内容应"允许存在、按需取用、未知则忽略"。
+`Auxiliaries/` 目录（可选）承载包级封面、模型展示图、作者图片与用户附加资源。现状全链无约束：导入端仅按类型过滤（图片 / 文档若干格式）后原样拷贝，无数量与大小校验；写入端递归打包全部文件且图片类以存储（不压缩）方式进包；读取端全量提取——导入端校验可被"载入旧 / 第三方 3MF → 重新保存"旁路（实测单包 12 张用户照片；>600KB 缩略图经查为**生成端质量问题**：封面 240×240 / 小图 252×188 / 中图 680×680 无损 PNG，照片源时中图轻松超限）。
+
+**约束条款**（2026-11-27 与切片团队定论，双层）：**写入端为契约点**——`Auxiliaries` 总量设硬上限，超限时**应**阻止保存并明确报错（列出超限文件；具体数值待产品定夺，建议 ~20MB 量级）——导入端可被绕过，写入端是唯一不可绕过的关卡，消费者（机器 / 云 / 第三方）**可**依赖该上限承诺。导入端为主治理点：数量上限、图片超阈**宜**自动降采样而非拒绝（降采样逻辑已有现成参照）、文档类超限拒绝——实现层推荐条款。缩略图生成端单张上限独立约束（与用户附件限制分开）。读取端不设限。机器侧不消费本目录（FetchModel 仅取模型与配置文件），膨胀主要影响保存 / 备份 / 云上传链路。消费者对未知内容应"允许存在、按需取用、未知则忽略"。
 
 ### 6.7 通用导出的配置层
 
-通用导出的菜单语义是"去掉 3mf 私有扩展、便于第三方软件读取"，但现状清洗只发生在 3D 几何层（去生产扩展 / UUID / 外拆网格）；`Metadata/` 全套配置（`project_settings.config` 数百字段、`model_settings.config`、盘缩略图）**字节级原样带出**（对照实测见附录 C）。第三方拿到"通用"文件即拿到完整切片工程配置，包括 6.3 所列泄漏面（凭据键、预设痕迹、预设元数据污染——后者待定）。
+通用导出的菜单语义是"去掉 3mf 私有扩展、便于第三方软件读取"，但现状清洗只发生在 3D 几何层（去生产扩展 / UUID / 外拆网格）；`Metadata/` 全套配置（`project_settings.config` 数百字段、`model_settings.config`、盘缩略图）**字节级原样带出**（对照实测见附录 C）。第三方拿到"通用"文件即拿到完整切片工程配置，包括 6.3 所列的凭据泄漏面（凭据键，已定为强制禁入）与预设系统痕迹（`different_settings_to_system` / `inherits_group`——有意注入的预设同步载体、非泄漏；能否禁写待产品裁决，见 6.3）。预设名内嵌的用户命名与 `printer_model` 的第三方设备值**不属泄漏**——为预期溯源行为（见 6.3 保护项，2026-11-27 定论）。
 
 本规范立场：通用导出**宜**剥离 `Metadata/` 配置层，或仅保留几何引用必需项；剥离范围待定。
 
@@ -594,14 +608,14 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 - `model_settings.config`：对象 130 个、零件 515 个、盘 42 个；`assemble_item` 0 次；
 - 对象层覆盖键 32 种（`wall_loops`×47）、零件层 17 种（`extruder`×396）——三层覆盖实证见 6.2；
 - `project_settings.config`：584 键（553 定义且落盘 + 31 落盘无静态定义），同版本样本间差异仅 2 个偶发痕迹字段；
-- `slice_info.config`：仅 HTTP 风格 header，无实质内容；
+- `slice_info.config`：仅 HTTP 风格 header，无实质内容（未切片保存的合法状态——空壳 = 未切片快照，见 6.5 / Q16 定论）；
 - 条件性文件覆盖：`custom_gcode_per_layer.xml`×2、`layer_heights_profile.txt`×1、`brim_ear_points.txt`×1、`Auxiliaries/` 用户图片×2、`plate_N.json`（2.4.0 样本）。
 
 ## 附录 D（规范性）字段字典与写入白名单
 
 `project_settings.config` 的完整键值以配置字段字典为准（源码静态定义 787 项 × 实测落盘 584 项对账，含类型、默认值状态、落盘观测、别名与六类归属）。逐项清单见仓库根 [index/field_dictionary.json](../../../index/field_dictionary.json)（源数据 [field_dictionary.csv](../../../tools/kb_index/field_dictionary.csv)，生成脚本 `tools/kb_index/build_field_dictionary.py`）。内嵌预设 `*_settings_N.config` 的预设系统内部字段另见[打印配置文件命名与继承规范](../../preset/configuration_files.md)。切片参数的逐键讲解见[设置参数文档](../../settings/printer/printer_overview.md)（printer / filament / process 三目录）。
 
-**字典状态**：`sample_observed` 只表示样本中出现，不等于批准写入。当前 584 项白名单候选的 `approval` 均为 `pending`（待维护者确认批准写入与适用版本）；10 项 GUI 内部键为 `rejected`（2026-11-27 按切片团队 Q2 回复逐项定论：死代码与 GUI 显示层键）；其余五类（223 项）为 `banned_draft`。只有 `approved` 项可作为写入白名单依据。
+**字典状态**：`sample_observed` 只表示样本中出现，不等于批准写入。当前 584 项白名单候选的 `approval` 均为 `pending`（待维护者确认批准写入与适用版本）；17 项定论 `rejected`（2026-11-27：10 项 GUI 内部键按 Q2 逐项定论，7 项凭据键按 Q11 定论为安全强制禁入）；其余（216 项）为 `banned_draft`。只有 `approved` 项可作为写入白名单依据。
 
 **白名单初始集合**：554 项"源码定义且样本落盘" + 30 项"落盘但未静态定义"，分两组（2026-11-27 与切片团队定论，勿混）：**18 项 filament_ 前缀覆盖键**（如 `filament_retraction_length` ↔ `retraction_length`——由 PrintConfigDef 构造期克隆循环以 `filament_` 前缀派生自同名源键，Nullable 类型、nil 回退源键值；非序列化层别名表）+ **12 项 MachineEnvelopeConfig 直接成员**（`machine_max_{acceleration,jerk,speed}_{x,y,z,e}`——配置定义经类宏注册、静态默认由默认值循环提供；非别名，落盘名 = 定义名）。`project_schema_version` 原计入未静态定义组，2026-11-27 经源码核实更正——其 ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检）。
 
