@@ -241,7 +241,7 @@ xxx.3mf                                    ← ZIP 归档（OPC 包，启用 ZIP
 | `Title` / `Origin` / `Designer` / `DesignerCover` / `Description` / `Copyright` / `License` | 可选 | 模型级信息，可为空 |
 | `DesignerUserId` / `CreationDate` / `ModificationDate` | 可选 | **隐私键，恒写空串**（生产者刻意不落盘用户身份与时间信息） |
 | `model_id` / `Region` | 条件 | 平台分发元数据（如 MakerWorld 导入件），按存在性读取 |
-| `MakerLab` / `MakerLabVersion` | 条件 | 上游遗留键（归入废弃候选，待定） |
+| `MakerLab` / `MakerLabVersion` | 条件 | CLI 参数 `makerlab_name` / `makerlab_version` 非空时写入（CLI → 3mf 元数据链路）；仅写，读取端不消费 |
 
 **历史品牌键剥除**：重新保存时，生产者剥除所有 `BambuStudio:` / `bamboo_slicer:` 前缀的元数据键（见 [3mf_version_management](3mf_version_management.md) §5）。消费者对残留的历史键按存在性读取、未知则忽略。
 
@@ -601,7 +601,7 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 
 `project_settings.config` 的完整键值以配置字段字典为准（源码静态定义 786 项 × 实测落盘 584 项对账，含类型、默认值状态、落盘观测、别名与六类归属）。逐项清单见仓库根 [index/field_dictionary.json](../../../index/field_dictionary.json)（源数据 [field_dictionary.csv](../../../tools/kb_index/field_dictionary.csv)，生成脚本 `tools/kb_index/build_field_dictionary.py`）。内嵌预设 `*_settings_N.config` 的预设系统内部字段另见[打印配置文件命名与继承规范](../../preset/configuration_files.md)。切片参数的逐键讲解见[设置参数文档](../../settings/printer/printer_overview.md)（printer / filament / process 三目录）。
 
-**字典状态**：`sample_observed` 只表示样本中出现，不等于批准写入。当前 584 项白名单候选的 `approval` 均为 `pending`（待维护者确认批准写入与适用版本）；25 项 GUI / 废弃候选为 `pending_review`；其余五类（208 项）为 `banned_draft`。只有 `approved` 项可作为写入白名单依据。
+**字典状态**：`sample_observed` 只表示样本中出现，不等于批准写入。当前 584 项白名单候选的 `approval` 均为 `pending`（待维护者确认批准写入与适用版本）；10 项 GUI 内部键为 `rejected`（2026-11-27 按切片团队 Q2 回复逐项定论：死代码与 GUI 显示层键）；其余五类（223 项）为 `banned_draft`。只有 `approved` 项可作为写入白名单依据。
 
 **白名单初始集合**：553 项"源码定义且样本落盘" + 31 项"落盘但 PrintConfig.cpp 未静态定义" = 18 项遗留前缀别名（`filament_*` 落盘名 ↔ 无前缀源码定义，如 `filament_retraction_length` ↔ `retraction_length`）+ 12 项头文件宏声明、由 PrintConfig.cpp 循环生成配置定义的键（`machine_max_{acceleration,jerk,speed}_{x,y,z,e}`，静态默认见字段字典）+ 1 项 schema 版本字段（`project_schema_version`）。别名映射的维护机制与新增参数的统一别名规则待定。
 
@@ -609,15 +609,15 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 
 | 类别 | 数量 | 例 |
 |---|---|---|
-| SLA 树脂流程专用 | 78 | `pad_*`、`hollowing_*`、曝光 / 校正类 |
-| CLI 动作参数 | 52 | `load_*`、`export_*`、`cut_*`、`rotate/scale/split` |
-| 运行时派生状态 | 52 | `print_time`、`total_*`、`extruded_*`（结果非设置） |
-| GUI 内部 / 废弃候选 | 25 | `zhop`、`brim_ears`、`adaptive_layer_height`（待逐项定论） |
+| SLA 树脂流程专用 | 79 | `pad_*`、`hollowing_*`、曝光 / 校正类 |
+| CLI 动作参数 | 64 | `load_*`、`export_*`、`cut_*`、`rotate/scale/split`、`makerlab_name` 等 |
+| 运行时派生状态 | 54 | `print_time`、`total_*`、`extruded_*`（结果非设置） |
+| GUI 内部 / 废弃候选 | 10 | `adaptive_layer_height`、`thumb0`、`tree_support_with_infill`（死代码确认）与 GUI 显示层键（`first_layer_sequence_choice`） |
 | 预设系统内部 | 19 | `compatible_*`、`inherits`、`uptodate_*` |
 | 打印主机连接（凭据） | 7 | `print_host`、`print_host_webui`、`printhost_apikey` 等 7 项（安全禁入） |
 | **合计** | **233** | 源码定义但样本未落盘 |
 
-计数以 [index/field_dictionary.json](../../../index/field_dictionary.json) 的 `stats.by_category` 为准（2026-11-24：78 / 52 / 52 / 25 / 19 / 7 = 233）。
+计数以 [index/field_dictionary.json](../../../index/field_dictionary.json) 的 `stats.by_category` 为准（2026-11-27：79 / 64 / 54 / 10 / 19 / 7 = 233；其中 15 项按切片团队 Q2 回复自 GUI 类更正至 CLI 12 / SLA 1 / 运行时 2，Q2 逐项定论见内部问题清单附表 A）。
 
 **准入流程**（待确认）：新增工艺参数**应**先登记字段字典（含类型、默认值、覆盖层允许性、与结构键撞名检查），登记后方可进入落盘白名单；与切片团队"新增一个工艺配置需要做哪些事"检查单合并维护。字典未收录的键按 6.3 的形态约定处理；2.4.0 新增的 8 个字段已在字典中登记（`observed_versions: 2.4.0`），其定义位置与适用版本仍待确认（待定）。
 

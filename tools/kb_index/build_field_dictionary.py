@@ -321,9 +321,9 @@ def validate_records(records: list[FieldRecord]) -> None:
                 raise DictionaryError(
                     f'{where}: whitelist_candidate approval must be pending/approved')
         elif r.category == 'banned_gui_deprecated':
-            if r.approval != 'pending_review':
+            if r.approval not in ('pending_review', 'rejected'):
                 raise DictionaryError(
-                    f'{where}: banned_gui_deprecated approval must be pending_review')
+                    f'{where}: banned_gui_deprecated approval must be pending_review/rejected')
         elif r.approval not in ('banned_draft', 'rejected'):
             raise DictionaryError(
                 f'{where}: banned category approval must be banned_draft/rejected')

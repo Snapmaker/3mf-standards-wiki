@@ -49,24 +49,24 @@
     "whitelist_candidates": 584,
     "whitelist_approved": 0,
     "banned_total": 233,
-    "banned_pending_review": 25,
+    "banned_pending_review": 0,
     "source_defined_and_observed": 553,
     "observed_without_source_definition": 31,
     "by_category": {
       "whitelist_candidate": 584,
-      "banned_sla": 78,
-      "banned_cli": 52,
-      "banned_runtime": 52,
-      "banned_gui_deprecated": 25,
+      "banned_sla": 79,
+      "banned_cli": 64,
+      "banned_runtime": 54,
+      "banned_gui_deprecated": 10,
       "banned_preset_internal": 19,
       "banned_host_credentials": 7
     },
     "by_approval": {
       "pending": 584,
-      "pending_review": 25,
-      "banned_draft": 208,
+      "pending_review": 0,
+      "banned_draft": 223,
       "approved": 0,
-      "rejected": 0
+      "rejected": 10
     },
     "by_definition_source": {
       "static": 786,
@@ -797,9 +797,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "死代码定论（2026-11-27 Q2）：def 注释（PrintConfig.cpp:2967）；在 handle_legacy ignore 列表，加载即丢；Profiles 子模块 JSON 残留"
     },
     {
       "key": "adaptive_pressure_advance",
@@ -935,15 +935,15 @@
       "type": "Boolean",
       "default_status": "static",
       "default_value": "true",
-      "category": "banned_gui_deprecated",
+      "category": "banned_cli",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
     },
     {
       "key": "allow_newer_file",
@@ -953,15 +953,15 @@
       "type": "Boolean",
       "default_status": "static",
       "default_value": "false",
-      "category": "banned_gui_deprecated",
+      "category": "banned_cli",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
     },
     {
       "key": "allow_rotations",
@@ -971,15 +971,15 @@
       "type": "Boolean",
       "default_status": "static",
       "default_value": "true",
-      "category": "banned_gui_deprecated",
+      "category": "banned_cli",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
     },
     {
       "key": "alternate_extra_wall",
@@ -1067,9 +1067,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "死代码定论（2026-11-27 Q2）：def 整段注释（:8943-8947），GUI_Init.cpp:57 同注释"
     },
     {
       "key": "auxiliary_fan",
@@ -1097,15 +1097,15 @@
       "type": "Boolean",
       "default_status": "static",
       "default_value": "false",
-      "category": "banned_gui_deprecated",
+      "category": "banned_cli",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
     },
     {
       "key": "bbl_calib_mark_logo",
@@ -1553,9 +1553,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "双身份：brim_type 枚举值 \"brim_ears\"=btEar 活（Mouse ear 裙边随 brim_type 落盘）；独立 coBool def（:1442）全库零读写——键本身按死 def 排除（2026-11-27 Q2 定论）"
     },
     {
       "key": "brim_ears_detection_length",
@@ -3186,15 +3186,15 @@
       "type": "Boolean",
       "default_status": "static",
       "default_value": "false",
-      "category": "banned_gui_deprecated",
+      "category": "banned_cli",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
     },
     {
       "key": "enforce_support_layers",
@@ -3258,15 +3258,15 @@
       "type": "Boolean",
       "default_status": "static",
       "default_value": "false",
-      "category": "banned_gui_deprecated",
+      "category": "banned_cli",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
     },
     {
       "key": "ensure_vertical_shell_thickness",
@@ -5166,9 +5166,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "GUI 显示层活键：Tab.cpp:3461 以本键替换 first_layer_print_sequence 显示（Auto/Customize），落盘仍为 print_sequence 族（2026-11-27 Q2 定论）"
     },
     {
       "key": "flush_into_infill",
@@ -5598,9 +5598,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "死代码定论（2026-11-27 Q2）：def 注释（:8633）；AppConfig 的 header_gcodeviewer 为无关函数名"
     },
     {
       "key": "graphic_effect_plate_temp",
@@ -5664,15 +5664,15 @@
       "type": "Boolean",
       "default_status": "none",
       "default_value": null,
-      "category": "banned_gui_deprecated",
+      "category": "banned_runtime",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：SlicingStatesConfigDef 占位符变量，非用户设置；不落盘"
     },
     {
       "key": "has_wipe_tower",
@@ -6349,15 +6349,15 @@
       "type": "Float",
       "default_status": "static",
       "default_value": "0.3",
-      "category": "banned_gui_deprecated",
+      "category": "banned_sla",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：SLAMaterialConfig 成员（SLA 域）；FFF 走 initial_layer_print_height"
     },
     {
       "key": "initial_layer_infill_speed",
@@ -7873,15 +7873,15 @@
       "type": "Text",
       "default_status": "empty",
       "default_value": "",
-      "category": "banned_gui_deprecated",
+      "category": "banned_cli",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
     },
     {
       "key": "makerlab_version",
@@ -7891,15 +7891,15 @@
       "type": "Text",
       "default_status": "empty",
       "default_value": "",
-      "category": "banned_gui_deprecated",
+      "category": "banned_cli",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
     },
     {
       "key": "manual_filament_change",
@@ -8773,15 +8773,15 @@
       "type": "Integer",
       "default_status": "static",
       "default_value": "300",
-      "category": "banned_gui_deprecated",
+      "category": "banned_cli",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
     },
     {
       "key": "mtcpp",
@@ -8791,15 +8791,15 @@
       "type": "Integer",
       "default_status": "static",
       "default_value": "1000000",
-      "category": "banned_gui_deprecated",
+      "category": "banned_cli",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
     },
     {
       "key": "no_check",
@@ -9250,9 +9250,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "GUI 显示层活键：与 other_layers_print_sequence 同机制（Tab.cpp:3466 起）；本身不落盘（2026-11-27 Q2 定论）"
     },
     {
       "key": "outer_wall_acceleration",
@@ -11867,15 +11867,15 @@
       "type": "Boolean",
       "default_status": "static",
       "default_value": "false",
-      "category": "banned_gui_deprecated",
+      "category": "banned_cli",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
     },
     {
       "key": "skip_objects",
@@ -11885,15 +11885,15 @@
       "type": "Integer list",
       "default_status": "empty",
       "default_value": "",
-      "category": "banned_gui_deprecated",
+      "category": "banned_cli",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
     },
     {
       "key": "skirt_distance",
@@ -12341,9 +12341,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "死代码定论（2026-11-27 Q2）：def 注释（:3239）且在 ignore 列表；读取处 GCode.cpp:3289/3456 同注释；DeviceManager 的同名键属打印机 xcam 设备域"
     },
     {
       "key": "sparse_infill_acceleration",
@@ -13835,9 +13835,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "死代码定论（2026-11-27 Q2）：def 活（:2174）但全库零读零写，非 StaticPrintConfig 成员"
     },
     {
       "key": "thumb1",
@@ -13853,9 +13853,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "死代码定论（2026-11-27 Q2）：def 活（:2180）但全库零读零写，非 StaticPrintConfig 成员"
     },
     {
       "key": "thumbnails",
@@ -14627,9 +14627,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "死代码定论（2026-11-27 Q2）：def（:5999）与 ignore 列表（:7862）并存——加载即丢；19 个 profile JSON 残留"
     },
     {
       "key": "uptodate",
@@ -15431,15 +15431,15 @@
       "type": "Float",
       "default_status": "none",
       "default_value": null,
-      "category": "banned_gui_deprecated",
+      "category": "banned_runtime",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "pending_review",
+      "approval": "banned_draft",
       "page": null,
-      "approval_note": "废弃候选，逐项定论待切片团队确认"
+      "approval_note": "域归属更正（2026-11-27 Q2）：SlicingStatesConfigDef 占位符变量，非用户设置；不落盘"
     }
   ]
 }
