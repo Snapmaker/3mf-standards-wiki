@@ -322,9 +322,10 @@ config
 | `plater_name` / `locked` | 恒写 | 盘名 / 编辑器锁定状态 | 展示用 |
 | `filament_map_mode` | 恒写 | 耗材映射模式 | 当前硬编码 `Auto For Flush`（处置待定） |
 | `filament_maps` | 恒写 | 耗材映射 | 当前硬编码全 `1`，**不应作为真实物理喷头 / 料槽映射使用**；`slice_info.config` 逐盘另有同值双写点，两处同步维持常量（2026-11-27 Q16 确认） |
-| `curr_bed_type` / `print_sequence` / `first_layer_print_sequence` / `other_layers_print_sequence` / `other_layers_print_sequence_nums` / `spiral_mode` | 条件 | 盘级打印选项 | 盘级配置存在该 option 才写（触发条件逐项确认中，待定） |
-| `gcode_file` | 条件 | 盘 G-code 的包内路径 | 仅嵌 G-code 的形态写出（工程直接保存 / 通用导出无此键） |
-| `thumbnail_file` / `thumbnail_no_light_file` / `top_file` / `pick_file` / `pattern_bbox_file` | 条件 | 盘级资源路径 | 对应缩略图 / 顶视 / 拾取 / 图案包围盒文件存在才写，按实际存在性读取 |
+| `curr_bed_type` / `print_sequence` / `first_layer_print_sequence` / `other_layers_print_sequence` / `other_layers_print_sequence_nums` / `spiral_mode` | 条件 | 盘级打印选项 | **盘级覆盖才写**（2026-11-27 与切片团队定论，三档语义之 b 档）：用户对该盘**显式选了非"跟随全局"值**时 setter 写入 `m_config`、选"跟随全局"时 erase——key 的存在本身就是"覆盖"语义，缺 key = 跟随全局（属值语义而非泄漏）。`spiral_mode` 不是"检测到花瓶模式才写"：盘级覆盖 Enable 写 true / Disable 写 false / Same as Global 时 erase，**只要做过盘级覆盖、之后每次保存都带这个 key（哪怕值是 false）** |
+| `gcode_file` | 条件 | 盘 G-code 的包内路径 | **导出形态 + 切片状态才写**（三档语义之 c 档，归入 6.7 的切片形态）：`SaveStrategy::WithGcode` 策略位开着即写（未切片 / 不在导出范围内的盘写出空值），值非空须同时满足切片有效且盘号在导出选择内；保存工程和通用导出不带此键 |
+| `thumbnail_file` / `thumbnail_no_light_file` / `top_file` / `pick_file` | 条件 | 盘级资源路径 | 对应缩略图文件存在才写，按实际存在性读取 |
+| `pattern_bbox_file` | 条件 | 盘级图案包围盒文件引用 | **导出形态 + 切片状态才写**（c 档）：切片有效 + `cali_bboxes_data.is_valid()`（首层打印包围盒，切片后生成）+ 盘号在导出选择内；值映射为 `Metadata/plate_N_pattern.config` 引用；普通工程保存永不出现——只存在于切片文件 / 校准类导出 |
 
 盘节内的 `<model_instance>`（非 SkipModel 导出且盘非空时逐实例写出，三键恒写）登记该盘包含的实例：`object_id`（对象编号，与 5.2 一一对应）、`instance_id`（对象内实例序号）、`identify_id`（不透明实例标识，写侧取实例运行时对象 ID，**不应**按数组下标解释，与 `slice_info.config` 的标识域不同）。`<assemble>` 节标签恒写，内含 `<assemble_item>` 逐实例条件写出（属性 `object_id` / `instance_id` / `transform` / `offset`）——实例已初始化装配态且数值 sane（矩阵与偏移双检查，损坏数据静默跳过、等价于未初始化，下次加载自愈）。`transform` 为 12 数，与 `3dmodel.model` 的 transform 属性同布局（4×3 行主序，第 4 行为平移）；`offset` 为 3 数爆炸偏移。语义：装配视图（产品内上线的 Assembly View 功能）记录零件在装配体中的原始位姿，与打印摆盘变换解耦。产出方差异：CLI 切片导出恒为空节（空节是常态，解析器应容忍）；GUI 导入模型后保存则每实例带 item——**不应**以 CLI 产物的空节反推功能未用。
 
