@@ -146,7 +146,7 @@
   <plate>
     <metadata key="plater_id" value="1"/>        ← 盘号，与 plate_1.png 的 1 对应
     <metadata key="plater_name" value="第一板"/>
-    <metadata key="filament_maps" value="1;1"/>  ← 现状恒写全 1，不应作为真实映射使用
+    <metadata key="filament_maps" value="1 1"/>  ← 现状恒写全 1（空格分隔，元素数 = 全局耗材数），固定值兼容字段、不应作为真实映射使用
     <metadata key="thumbnail_file" value="Metadata/plate_1.png"/>
 
     <!-- ── 实例节：登记该板包含的对象实例 ── -->
@@ -205,14 +205,15 @@ project_settings.config     全局默认（约 580 键，全量）
         ▲ 覆盖②（只写差异键，更内层）
 <part> 节的 metadata    "该参数仅在该零件上被修改"（例：嘴单独更换耗材槽）
 
-生效值 = part > object > project（零件 > 对象 > 全局）
+生效值 = layer_config_ranges（区间内）> part > object > project（五层栈，见规范 6.2）
+——合成发生在切片端生效配置解析（非 3mf 读取端，文件内同 key 并存互不覆盖）
 ```
 
 ## 7 易混淆要点速查
 
 1. **几何侧 `<object>` 个数 ≠ 属性侧 `<object>` 个数**——每个零件网格在 3dmodel.model 中也是一个 object（如上例 id=2/3），但属性侧仅为"可整体操作的对象"开设 object 节，零件信息均记录于 part 节。
 2. `<plate>` 元素本身没有 id 属性，盘号记录于 `plater_id` 元数据。
-3. `identify_id` 是不透明标识，不应按数组下标解释；`filament_maps` 现状恒写全 `1`。
+3. `identify_id` 是不透明标识，不应按数组下标解释；`filament_map_mode` / `filament_maps` 为**固定值兼容字段（冻结占位）**——恒写常量（`"Auto For Flush"` / 全 `"1"` 空格分隔），读侧零消费、不应据此推断物理喷头 / 料槽映射（2026-11-27 与切片团队定论）。
 4. 同一对象跨盘 = 实例分属不同 plate 节，并非几何复制。
 5. `<assemble>` 节标签恒写、`<assemble_item>` 逐实例条件写出——CLI 切片导出产物恒为空节，GUI 导入模型后保存则每实例带 item（详见 [3mf 工程文件规范](3mf_standard.md) 6.1.1）；空节是常态，不应视为异常。
 6. **代码的 volume = 文件的 part**：读源码按 `ModelVolume` 查找、读文件按 `<part>` 查找，二者为同一实体；`source_volume_id` 等键名沿用代码侧命名。

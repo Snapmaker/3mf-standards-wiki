@@ -320,8 +320,8 @@ config
 |---|---|---|---|
 | `plater_id` | 恒写 | 原始盘号 N（1 起，写侧 = 盘序 + 1） | 与缩略图等 `plate_N` 命名的 N 一致 |
 | `plater_name` / `locked` | 恒写 | 盘名 / 编辑器锁定状态 | 展示用 |
-| `filament_map_mode` | 恒写 | 耗材映射模式 | 当前硬编码 `Auto For Flush`（处置待定） |
-| `filament_maps` | 恒写 | 耗材映射 | 当前硬编码全 `1`，**不应作为真实物理喷头 / 料槽映射使用**；`slice_info.config` 逐盘另有同值双写点，两处同步维持常量（2026-11-27 Q16 确认） |
+| `filament_map_mode` | 恒写 | 耗材映射模式 | **固定值兼容字段（冻结占位，2026-11-27 与切片团队定论）**：恒写 `"Auto For Flush"`（恰为枚举 fmmAutoForFlush 序列化值）；读侧零消费（导入即静默丢弃），内存机制全为死代码 |
+| `filament_maps` | 恒写 | 耗材映射 | **固定值兼容字段（冻结占位）**：恒写全 `1`，空格分隔、元素数 = 写出时全局耗材数；`slice_info.config` 逐盘另有同值双写点，两处同步维持常量（Q16 确认）。**不应**据此推断物理喷头 / 料槽映射或真实模式；命名错位佐证：文件 key 为 `filament_maps`（复数）、内存 key 为 `filament_map`（单数），非同一键的序列化 |
 | `curr_bed_type` / `print_sequence` / `first_layer_print_sequence` / `other_layers_print_sequence` / `other_layers_print_sequence_nums` / `spiral_mode` | 条件 | 盘级打印选项 | **盘级覆盖才写**（2026-11-27 与切片团队定论，三档语义之 b 档）：用户对该盘**显式选了非"跟随全局"值**时 setter 写入 `m_config`、选"跟随全局"时 erase——key 的存在本身就是"覆盖"语义，缺 key = 跟随全局（属值语义而非泄漏）。`spiral_mode` 不是"检测到花瓶模式才写"：盘级覆盖 Enable 写 true / Disable 写 false / Same as Global 时 erase，**只要做过盘级覆盖、之后每次保存都带这个 key（哪怕值是 false）** |
 | `gcode_file` | 条件 | 盘 G-code 的包内路径 | **导出形态 + 切片状态才写**（三档语义之 c 档，归入 6.7 的切片形态）：`SaveStrategy::WithGcode` 策略位开着即写（未切片 / 不在导出范围内的盘写出空值），值非空须同时满足切片有效且盘号在导出选择内；保存工程和通用导出不带此键 |
 | `thumbnail_file` / `thumbnail_no_light_file` / `top_file` / `pick_file` | 条件 | 盘级资源路径 | 对应缩略图文件存在才写，按实际存在性读取 |
@@ -329,20 +329,32 @@ config
 
 盘节内的 `<model_instance>`（非 SkipModel 导出且盘非空时逐实例写出，三键恒写）登记该盘包含的实例：`object_id`（对象编号，与 5.2 一一对应）、`instance_id`（对象内实例序号）、`identify_id`（不透明实例标识，写侧取实例运行时对象 ID，**不应**按数组下标解释，与 `slice_info.config` 的标识域不同）。`<assemble>` 节标签恒写，内含 `<assemble_item>` 逐实例条件写出（属性 `object_id` / `instance_id` / `transform` / `offset`）——实例已初始化装配态且数值 sane（矩阵与偏移双检查，损坏数据静默跳过、等价于未初始化，下次加载自愈）。`transform` 为 12 数，与 `3dmodel.model` 的 transform 属性同布局（4×3 行主序，第 4 行为平移）；`offset` 为 3 数爆炸偏移。语义：装配视图（产品内上线的 Assembly View 功能）记录零件在装配体中的原始位姿，与打印摆盘变换解耦。产出方差异：CLI 切片导出恒为空节（空节是常态，解析器应容忍）；GUI 导入模型后保存则每实例带 item——**不应**以 CLI 产物的空节反推功能未用。
 
-### 6.2 三层参数覆盖
+### 6.2 参数覆盖优先级（五层栈）
 
-同一参数键可出现在三层，生效值按覆盖优先级合成：
+同一参数键可出现在多层，生效值按覆盖优先级合成。**本规范将其显式化为区间条件五层栈**（2026-11-27 与切片团队定论，Blocker 3 闭环）：
 
-| 层 | 载体 | 语义 |
-|---|---|---|
-| project（全局） | `project_settings.config`（6.3） | 工程级基准值 |
-| object（对象覆盖） | `model_settings.config` 对象节 | 该对象全部实例生效 |
-| part（零件覆盖） | `model_settings.config` 零件节 | 仅该零件生效 |
+| 层 | 载体 | 键域 | 语义 |
+|---|---|---|---|
+| project（全局） | `project_settings.config`（6.3） | 全量 | 工程级基准值 |
+| object（对象覆盖） | `model_settings.config` 对象节 | PrintObjectConfig 键域 | 该对象全部实例生效 |
+| part（零件覆盖） | `model_settings.config` 零件节 | PrintRegionConfig 键域 | 仅该零件生效 |
+| material | volume 的 material_id → 预设 | — | **3MF 文件中不存在**（reader 从不设置 material_id，仅 AMF 历史链路可达） |
+| layer_config_ranges（区间） | `Metadata/layer_config_ranges.xml` | PrintRegionConfig 键域 | **区间内最高**——仅在声明的 Z 区间内生效 |
 
-- 读取端现状为 **part > object > project**（零件 > 对象 > 全局）；该规则只存在于读取代码逻辑中，文件本身无任何声明（实测同一键在对象层与零件层并存：`wall_loops` 对象层 ×47、零件层 ×10）。**规范性状态待定**：在团队确认例外场景前，本规范不将其写成“应”要求。
+**优先级声明**：生效值 = project → object → part → layer_config_ranges（区间内），逐层覆盖；同层内重复 key 以末次为准（last-wins）。合成发生在**切片端生效配置解析**而非 3mf 读取——读取端两层分开存放、文件内同 key 并存互不覆盖（对象层 `wall_loops` ×47 与零件层 ×10 实证并存）。
+
+**例外与边界（4 条真实边界，2026-11-27 核验）**：
+
+1. **高度范围修改器是第四层且区间内最高**：region 键域上 `layer_config_ranges > part`，仅在声明的 Z 区间内生效；持久化为独立文件 `Metadata/layer_config_ranges.xml`（6.5），不在 `model_settings.config` 三层体系内。规范只写三层会漏掉这层。
+2. **参数修改器（modifier_part）解析基座不同**：非 model_part 的 volume 不走 project → object → part 链，而是以父 region **已合成配置**为基座再叠自身 config，对象层不重复应用——同处零件层，按 subtype 分两种语义（normal_part 走链、modifier_part 走合成基座）。
+3. **键域过滤**：优先级只在各层键域内成立。零件层生效键域 = PrintRegionConfig（`extruder` 特殊映射到三个 `*_filament` 键，值 0 视为默认不覆盖）；零件层写非 region 键（如 `layer_height`）被静默丢弃。读取端校验**宜**对此类情况**告警而非报错**。
+4. **material 层休眠**：`volume.material_id` 仅在非空时参与合成；3mf reader 从不设置 material_id（全库零命中），仅 AMF 历史链路可达——**3mf 规范直接声明该层不存在**。
+
+**明确排除（非例外）**：锁定盘（`locked` 纯 GUI 编辑门禁，对配置合成零影响）；装配模式（`module_name` 仅作显示列；split 把 part 配置降维并入 object、merge 直接丢弃全部 volume 配置——不是读取期例外，但 **key 所在层可因 split / merge 变换**，规范标注往返语义注意）；盘级 `PartPlate::m_config` 是平行轴不属该体系（6.1.2 已另定义盘级覆盖语义）。
+
 - 覆盖键集合 = `project_settings.config` 键的子集（实测对象层 32 种、零件层 17 种，如 `layer_height`、`wall_loops`、`extruder`、`support_*`、`ironing_*`）。对象层 `extruder` 实测必现——料槽分配机制总会把它写进对象配置；它属差异键而非恒写键（代码上对象层无任何恒写 metadata 键，见 6.1.1）。
 - **键空间警示**：结构键（`name`、`matrix`、`source_*` 等）与参数覆盖键共用同一 `metadata key` 命名空间，仅靠所在位置区分语义；新增配置键**不应**与既有结构键撞名（撞名清单维护见附录 D）。
-- 本版**不为局部配置时间戳留位**（2026-11-27 与切片团队定论，明确排除）：对象级配置在内存中携带进程内全局内容版本计数器（ModelConfig timestamp，非时钟），仅用于增量切片的细粒度失效与会话内 Undo/Redo 快照去重；**不写入 3mf 也不应写入**——值依赖各进程自身的计数器基准（跨会话不可比），恢复旧值会破坏全局单调性。跨会话的"内容是否变更"判定由 7.1 的版本号体系承担。
+- 本版**不为局部配置时间戳留位**（2026-11-27 与切片团队定论，明确排除）：对象级配置在内存中携带进程内全局内容版本计数器（ModelConfig timestamp，非时钟），仅用于增量切片的细粒度失效与会话内 Undo/Redo 快照去重；**不写入 3mf 也不应写入**——值依赖各进程自身的计数器基准（跨会话不可比），恢复旧值会破坏全局单调性。跨会话的”内容是否变更”判定由 7.1 的版本号体系承担。
 
 ### 6.3 全量配置快照：`Metadata/project_settings.config`
 
