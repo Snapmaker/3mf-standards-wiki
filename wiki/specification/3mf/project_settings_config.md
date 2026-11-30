@@ -127,7 +127,7 @@
 
 三类键的逐键语义不在本文讲解，分别见[工艺参数文档](../../settings/process/process_overview.md)、[耗材参数文档](../../settings/filament/filament_overview.md)与[打印机参数文档](../../settings/printer/printer_overview.md)。
 
-读取注意：30 个键的落盘名与源码字面量定义位置不一致，读取时应按落盘名理解、不应按源码定义名查找（2026-11-27 与切片团队定论）：18 个 `filament_*` 覆盖键由 PrintConfigDef 构造期克隆循环以 `filament_` 前缀派生自同名源键（源键并非都叫 `retract_*`——含 `retraction_*` 4 个与裸名 `wipe` / `z_hop`），Nullable 类型、nil 回退源键值（消费端在配置合成层，不在序列化层）；12 个 `machine_max_*` 轴键是 MachineEnvelopeConfig 直接成员（非别名，落盘名 = 定义名，定义经类宏注册）。两组已由规范附录 D 分组登记；维护机制现状为无统一机制、四套并存（详见[附录 D](3mf_standard.md)）。
+读取注意：30 个键的落盘名与源码字面量定义位置不一致，读取时应按落盘名理解、不应按源码定义名查找（2026-11-27 与切片团队定论）：18 个 `filament_*` 覆盖键由 PrintConfigDef 构造期克隆循环以 `filament_` 前缀派生自同名源键（源键并非都叫 `retract_*`——含 `retraction_*` 4 个与裸名 `wipe` / `z_hop`），Nullable 类型、nil 回退源键值（消费端在配置合成层，不在序列化层）；12 个 `machine_max_*` 轴键是 MachineEnvelopeConfig 直接成员（非别名，落盘名 = 定义名；def 由 PrintConfig.cpp 的 AxisDefault 循环生成——键名运行时拼接，成员经类宏声明）。两组已由规范附录 D 分组登记；维护机制现状为无统一机制、四套并存（详见[附录 D](3mf_standard.md)）。
 
 ### 4.2 系统级固定键：分组一览
 

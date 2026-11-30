@@ -367,7 +367,7 @@ JSON，必选。头部元字段：
 | 空字符串 / 空数组 | `""`、`[]` | 与 `"nil"` 是两种"空" |
 | 元素内嵌换行 | `["0,0", "\n0.2,0.4444"]` | 解析前先 trim |
 
-**写入范围**：现状为全量 `FullPrintConfig` 键集落盘、无准入控制（序列化点见 `src/libslic3r/Format/bbs_3mf.cpp`），新增软件参数自动进包。本规范将允许写入的键集定义为**字段白名单**（初始集合 584 键 = 源码定义且落盘 554 + 落盘但未静态定义 30，后者为 18 个 filament_ 前缀覆盖键与 12 个 MachineEnvelopeConfig 宏声明键，逐项见附录 D），六类字段一律禁入（SLA 树脂 / CLI 动作参数 / 运行时派生状态 / GUI 废弃候选 / 预设系统内部 / 打印主机连接），新增配置键须先登记字段字典再落盘——准入为**登记制**，执行点在构建期完备性检查（源码定义键 ⊆ 字典收录，未登记即构建失败），运行期不做默认拒绝、仅日志兜底（2026-11-27 与切片团队定论，细则见附录 D）。
+**写入范围**：现状为全量 `FullPrintConfig` 键集落盘、无准入控制（序列化点见 `src/libslic3r/Format/bbs_3mf.cpp`），新增软件参数自动进包。本规范将允许写入的键集定义为**字段白名单**（初始集合 584 键 = 源码定义且落盘 554 + 落盘但未静态定义 30，后者为 18 个 filament_ 前缀覆盖键与 12 个 AxisDefault 循环生成的轴限键，逐项见附录 D），六类字段一律禁入（SLA 树脂 / CLI 动作参数 / 运行时派生状态 / GUI 废弃候选 / 预设系统内部 / 打印主机连接），新增配置键须先登记字段字典再落盘——准入为**登记制**，执行点在构建期完备性检查（源码定义键 ⊆ 字典收录，未登记即构建失败），运行期不做默认拒绝、仅日志兜底（2026-11-27 与切片团队定论，细则见附录 D）。
 
 **强制禁入项（安全）**：凭据类字段（`print_host`、`print_host_webui`、`printhost_apikey`、`printhost_password`、`printhost_user`、`printhost_port`、`printhost_cafile` 共 7 项，即源码 `full_config_secure()` 的剔除清单）**不应**随包分发，且**应**在**任何 3mf 序列化通道**（主配置、内嵌预设、备份）落盘前剔除——把"任何通道"写死，防止再次旁路。现状定性为 bug（2026-11-27 与切片团队定论）：2018 年设计红线（凭据禁入随包分发）在主配置通道生效（导出取值时经 `full_config_secure()` 剔除），但内嵌预设通道（`machine_settings_N.config`）对打印机预设直接序列化、零剔除——用户一旦配置打印主机，凭据即随 3mf 分发；当前样本值恒空仅因出厂预设不带这些键。`host_type`、`printhost_authorization_type`、`printhost_ssl_ignore_revoke`、`bbl_use_printhost` 为非敏感枚举 / 开关，允许结构性存在。读取端对旧文件中的凭据键无害读回（可作统计 / 告警点）；根治方案（凭据移出打印机预设、独立承载）为长期项。
 
@@ -622,9 +622,9 @@ CLI 语境下 `project_settings.config` 是唯一来源（内嵌预设不参与�
 
 `project_settings.config` 的完整键值以配置字段字典为准（源码静态定义 787 项 × 实测落盘 584 项对账，含类型、默认值状态、落盘观测、别名与六类归属）。逐项清单见仓库根 [index/field_dictionary.json](../../../index/field_dictionary.json)（源数据 [field_dictionary.csv](../../../tools/kb_index/field_dictionary.csv)，生成脚本 `tools/kb_index/build_field_dictionary.py`）。内嵌预设 `*_settings_N.config` 的预设系统内部字段另见[打印配置文件命名与继承规范](../../preset/configuration_files.md)。切片参数的逐键讲解见[设置参数文档](../../settings/printer/printer_overview.md)（printer / filament / process 三目录）。
 
-**字典状态**：`sample_observed` 只表示样本中出现，不等于批准写入。**584 项白名单候选已于 2026-11-27 由维护者整体批准**（`approval=approved`；适用版本 2.3.6;2.4.0，flow-variant 8 键按引入链路实证为 2.4.0）——**冻结为 v1 基线前须先通过"带用户预设工程重开"回归**（见下文准入条款；冻结后走增量准入流程）；17 项定论 `rejected`（10 项 GUI 内部键按 Q2 逐项定论，7 项凭据键按 Q11 定论为安全强制禁入）；其余（216 项）为 `banned_draft`。只有 `approved` 项可作为写入白名单依据。
+**字典状态**：`sample_observed` 只表示样本中出现，不等于批准写入。**584 项白名单候选已于 2026-11-27 由维护者整体批准**（`approval=approved`；适用版本经 tag 矩阵校准：576 键"全部"——存在于所有已知版本（2.3.6≡v2.3.5 零增量互验），8 键 `2.4.0`（flow-variant 批次 tag 精确集合））——**冻结为 v1 基线前须先通过"带用户预设工程重开"回归**（见下文准入条款；冻结后走增量准入流程）；17 项定论 `rejected`（10 项 GUI 内部键按 Q2 逐项定论，7 项凭据键按 Q11 定论为安全强制禁入）；其余（216 项）为 `banned_draft`。只有 `approved` 项可作为写入白名单依据。
 
-**白名单初始集合**：554 项"源码定义且样本落盘" + 30 项"落盘但未静态定义"，分两组（2026-11-27 与切片团队定论，勿混）：**18 项 filament_ 前缀覆盖键**（如 `filament_retraction_length` ↔ `retraction_length`——由 PrintConfigDef 构造期克隆循环以 `filament_` 前缀派生自同名源键，Nullable 类型、nil 回退源键值；非序列化层别名表）+ **12 项 MachineEnvelopeConfig 直接成员**（`machine_max_{acceleration,jerk,speed}_{x,y,z,e}`——配置定义经类宏注册、静态默认由默认值循环提供；非别名，落盘名 = 定义名）。`project_schema_version` 原计入未静态定义组，2026-11-27 经源码核实更正——其 ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检）。
+**白名单初始集合**：554 项"源码定义且样本落盘" + 30 项"落盘但未静态定义"，分两组（2026-11-27 与切片团队定论，勿混）：**18 项 filament_ 前缀覆盖键**（如 `filament_retraction_length` ↔ `retraction_length`——由 PrintConfigDef 构造期克隆循环以 `filament_` 前缀派生自同名源键，Nullable 类型、nil 回退源键值；非序列化层别名表）+ **12 项 machine_max 轴限键**（`machine_max_{acceleration,jerk,speed}_{x,y,z,e}`——def 由 AxisDefault 循环生成（键名运行时拼接）、C++ 成员经类宏声明；非别名，落盘名 = 定义名。静态默认为兜底，实际落盘值由 machine 预设提供且可与静态默认不同——双层结构，2026-11-27 B4 深化修订）。`project_schema_version` 原计入未静态定义组，2026-11-27 经源码核实更正——其 ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检）。
 
 **覆盖与别名机制现状**（2026-11-27 与切片团队定论）：无统一机制，四套并存——`ConfigOptionDef::aliases` 正统加载期别名（全库仅 1 处）、filament_ 前缀克隆循环（18 键专用）、handle_legacy 键名迁移链、flow-variant 值分段列表。新增 retract 覆盖参数需手工同步约 5 处（克隆循环 + 键集列表 + 预设白名单 + UI 两份列表），无编译期一致性保障。新增真别名**宜**走 `def->aliases`（唯一有加载期反查支持的机制）；迁移链与分段列表为独立的"改名 / 分段"机制，与本 30 键登记互斥。
 

@@ -161,6 +161,7 @@ V204_FIELDS = frozenset({
 
 KEY_RE = re.compile(r'^[A-Za-z0-9_]+$')
 VERSION_RE = re.compile(r'^\d+(?:\.\d+){1,3}$')
+VERSION_ALL = '全部'  # exists in all known versions (B2 deep-dive 2026-11-27)
 
 
 class DictionaryError(Exception):
@@ -215,6 +216,10 @@ def parse_versions(value: str, field: str, line: int) -> tuple[str, ...]:
     if any(not p for p in parts):
         raise DictionaryError(f'line {line}: {field} contains an empty version')
     for part in parts:
+        if part == VERSION_ALL:
+            if len(parts) != 1:
+                raise DictionaryError(f'line {line}: {field} "全部" cannot be combined with specific versions')
+            continue
         if not VERSION_RE.fullmatch(part):
             raise DictionaryError(f'line {line}: {field} has invalid version {part!r}')
     return tuple(dict.fromkeys(parts))
