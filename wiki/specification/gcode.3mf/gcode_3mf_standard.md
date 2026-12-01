@@ -415,7 +415,7 @@ JSON，条件出现：仅当 3mf 内对官方预设做了修改并保存为项�
 | `layer_heights_profile.txt` | 文本 | 启用可变层高时。首行 `layer_heights_profile_format_version=2`；其后每对象一行 `object_id=N\|z1;h1;z2;h2...`（z/h 单位 mm）。v2 的 N 是真实 3MF 对象 id；无版本头的 legacy 文件按对象顺序解释 |
 | `layer_config_ranges.xml` | XML | 按 Z 区间设置层高时。`<objects><object id><range min_z max_z><option opt_key>`。此处 `object@id` 是**对象顺序号**（从 1 起），与上一条含义不同 |
 | `brim_ear_points.txt` | 文本 | 使用鼠耳裙边时。首行 `brim_points_format_version=0`；每对象一行 `object_id=N\|x y z radius ...`（对象顺序号） |
-| `custom_gcode_per_layer.xml` | XML | 定义逐层事件（0 换色 / 1 暂停 / 2 换工具 / 3 模板 / 4 自定义）时；按**原盘号**记录 `top_z/type/extruder/color/extra/gcode` |
+| `custom_gcode_per_layer.xml` | XML | 存在逐层事件时写出（写入端无策略门控，`.gcode.3mf` 同样携带）。完整结构（根 `<custom_gcodes_per_layer>`、`<plate_info>` / `<layer>` 属性 / `<mode value>` 三值、旧版 `gcode` 回退推断）见 [3mf 工程文件规范](../3mf/3mf_standard.md) 6.5，不在此重复 |
 | `cut_information.xml` | XML | 执行过切割操作时；切割 ID、校验值、连接件数与体积索引 |
 
 各文件 `object_id` 的含义不相同（真实对象 id vs 对象顺序号），读取时以各文件自身的格式头为准。

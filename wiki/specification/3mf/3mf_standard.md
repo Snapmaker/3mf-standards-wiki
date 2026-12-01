@@ -432,11 +432,13 @@ CLI 语境下 `project_settings.config` 是唯一来源（内嵌预设不参与�
 | `layer_heights_profile.txt` | 文本 | 启用可变层高时。首行 `layer_heights_profile_format_version=2`；其后每对象一行 `object_id=N\|z1;h1;z2;h2...`（z/h 单位 mm）。v2 的 N 是真实 3MF 对象编号；无版本头的 legacy 文件按对象顺序解释 |
 | `layer_config_ranges.xml` | XML | 按 Z 区间设置层高时。`<objects><object id><range min_z max_z><option opt_key>`。此处 `object@id` 是**对象顺序号**（从 1 起），与上一条含义不同 |
 | `brim_ear_points.txt` | 文本 | 使用鼠耳裙边时。首行 `brim_points_format_version=0`；每对象一行 `object_id=N\|x y z radius ...`（对象顺序号） |
-| `custom_gcode_per_layer.xml` | XML | 定义逐层事件（0 换色 / 1 暂停 / 2 换工具 / 3 模板 / 4 自定义）时；按**原盘号**记录 `top_z/type/extruder/color/extra/gcode` |
+| `custom_gcode_per_layer.xml` | XML | 存在逐层事件（换色 / 暂停 / 换工具 / 模板 / 自定义）时写出，整包一份（任一盘有事件即写）。结构：根 `<custom_gcodes_per_layer>`，每盘一个 `<plate>`，内含 `<plate_info id="原盘号"/>`、若干 `<layer>` 与收尾 `<mode value="…"/>`。`<layer>` 属性：`top_z`（打印 Z 高度，mm）、`type`（0 换色 / 1 暂停 / 2 换工具 / 3 模板 / 4 自定义）、`extruder`、`color`、`extra`、`gcode`（写侧按类型解析：暂停 → `machine_pause_gcode` 配置值；模板 → `template_custom_gcode`；换工具 → 固定串 `tool_change`；其余 → `extra` 值）。`<mode value>` 为**整盘模式**：`SingleExtruder` / `MultiAsSingle` / `MultiExtruder` |
 | `cut_information.xml` | XML | 执行过切割操作时；切割 ID、校验值、连接件数与体积索引 |
 | `plate_N.json` | JSON | 盘被有效切片后随盘写出（盘号从 1 起，与软件版本无关——并非 2.4.0 新增）。首层信息摘要：总/对象级首层包围盒与面积（含 brim 与 wipe tower）、床型、喷嘴直径、首挤出器、耗材 id/颜色、`is_seq_print`，自带 `version:2`（恒 2）。与 `slice_info.config`（用量/时间摘要）、plate 节（布局簿记，经 `pattern_bbox_file` 属性引用本文件）职责互补——本文件是三者中唯一携带首层几何的，供打印机端首层检测/校准。与 `slice_info.config` 重叠的字段（耗材 id/颜色、喷嘴、对象名）属非规范化冗余：统计类以 `slice_info.config` 为权威，本文件同名字段仅服务几何消费者、不得当作权威源（2026-11-27 与切片团队定论）。字段约定同 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 6.6 |
 
 各文件 `object_id` 的含义不相同（真实对象编号 vs 对象顺序号），读取时以各文件自身的格式头为准。
+
+`custom_gcode_per_layer.xml` 补充约定（2026-12-01 按源码核实）：`plate_info@id` 与 `plate_N` 系列同一**原盘号域**（1 起）；写入端无策略门控——携带配置的保存与嵌入 G-code 的导出形态**均会写出**该文件（`.gcode.3mf` 同样携带，见 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 7.3）；旧版兼容——`type` 属性缺失（PrusaSlicer 2.2.0 及更早格式）时读取端按 `gcode` 回退推断（`M600` 换色 / `M601` 暂停 / `tool_change` 换工具 / 其他自定义），`extra` 同步回填（暂停取 `color`、自定义取 `gcode`）。
 
 ### 6.6 盘缩略图族与嵌入资源
 
