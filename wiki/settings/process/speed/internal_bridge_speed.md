@@ -1,7 +1,6 @@
 # internal_bridge_speed
 
 > Location: Process → Speed → Overhang speed → Internal
-> Status: placeholder — to be completed.
 
 ---
 
@@ -13,4 +12,6 @@
 [Range](../../../general_settings/option_type.md#range): `≥ 1`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--internal-bridge-speed=1`.  
 
-Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.
+Speed of internal bridges. It can be set in mm/s or as a percentage of the [external bridge speed](bridge_speed.md); the default value is 150%.
+
+It is usually recommended to increase the internal bridge speed to reduce print time, while keeping the external bridge speed low to improve print quality.

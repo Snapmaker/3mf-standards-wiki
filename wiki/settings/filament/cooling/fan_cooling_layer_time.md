@@ -13,4 +13,6 @@
 [Range](../../../general_settings/option_type.md#range): `[0, 1000]`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--fan-cooling-layer-time=1`.  
 
-These settings control the behavior of the part cooling fan during printing. Proper configuration of these parameters can significantly enhance print quality by optimizing cooling for different features and layer times.
+Layer time threshold for part cooling. Layers shorter than this value get extra part cooling: the fan speed is interpolated between [fan_min_speed](fan_min_speed.md) and [fan_max_speed](fan_max_speed.md) according to the layer time, and layers shorter than the [max fan speed threshold](slow_down_layer_time.md) get the maximum. Layers longer than this value run at the normal minimum fan speed, or with the fan off unless [Keep fan always on](reduce_fan_stop_start_freq.md) is enabled.
+
+The layer time is estimated like the Preview, including acceleration, cornering and the printer's motion limits; see [slow_down_layer_time](slow_down_layer_time.md) for the details of how it is measured.

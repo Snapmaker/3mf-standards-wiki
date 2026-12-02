@@ -1,7 +1,7 @@
 # overhang_4_4_speed
 
-> Location: Process → Speed → Overhang speed → Speed
-> Also in this section: `overhang_1_4_speed`, `overhang_2_4_speed`, `overhang_3_4_speed` (each documented on its own page).
+> Location: Process → Speed → Overhang speed → 75%
+> Also in this section: `overhang_1_4_speed`, `overhang_2_4_speed`, `overhang_3_4_speed`, `overhang_totally_speed` (each documented on its own page).
 
 ---
 
@@ -13,8 +13,9 @@
 [Range](../../../general_settings/option_type.md#range): `≥ 0`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--overhang-4-4-speed=1`.  
 
-This is the speed for various overhang degrees. Overhang degrees are expressed as a percentage of [line width](../../process/quality/line_width.md).  
-If expressed as a percentage, the speed is calculated from the [outer wall speed](../../process/speed/outer_wall_acceleration.md) for outer walls and from the [inner wall speed](../../process/speed/inner_wall_acceleration.md) for inner walls.
+This field sets the speed at 75% overhang; Snapmaker Orca blends linearly between it and the speeds at the neighbouring levels, including the 100% level ([overhang_totally_speed](overhang_totally_speed.md)). See [overhang_1_4_speed](overhang_1_4_speed.md) for the full explanation of how the overhang speeds are applied.
+
+Overhang degrees are expressed as a percentage of [line width](../../process/quality/line_width.md). If the value is expressed as a percentage, the speed is calculated from the [outer wall speed](outer_wall_speed.md) for outer walls and from the [inner wall speed](inner_wall_speed.md) for inner walls.
 
 > [!NOTE]
-> 0 speed means no slowing down for the overhang degree range and wall speed is used.
+> A speed of `0` keeps the wall speed at this level.

@@ -1,7 +1,6 @@
 # bridge_speed
 
 > Location: Process → Speed → Overhang speed → External
-> Status: placeholder — to be completed.
 
 ---
 
@@ -13,4 +12,6 @@
 [Range](../../../general_settings/option_type.md#range): `≥ 1`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--bridge-speed=1`.  
 
-Speed of the externally visible bridge extrusions.\n\nIn addition, if Slow down for curled perimeters is disabled or Classic overhang mode is enabled, it will be the print speed of overhang walls that are supported by less than 13%, whether they are part of a bridge or an overhang.
+Speed of the externally visible bridge extrusions. It is usually recommended to reduce the external bridge speed to improve print quality, while the [internal bridge speed](internal_bridge_speed.md) can be increased to reduce print time; the internal bridge speed can be set as a percentage of this value.
+
+The external bridge speed is also limited by the filament's [max volumetric speed](../../filament/filament/filament_max_volumetric_speed.md).
