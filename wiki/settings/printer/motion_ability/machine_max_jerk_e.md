@@ -1,3 +1,15 @@
 # machine_max_jerk_e
 
 > Location: Printer → Motion ability → Jerk limitation → E
+
+---
+
+[Mode](../../../general_settings/option_mode.md): `Simple`.  
+[Variable](../../../developer_reference/built_in_placeholders_variables.md): `machine_max_jerk_e`.  
+[Type](../../../general_settings/option_type.md#list-types): `Float list`.  
+[Default](../../../general_settings/option_type.md#default-value): `2.5, 2.5`.  
+[Unit](../../../general_settings/option_type.md#unit): `mm/s`.  
+[Range](../../../general_settings/option_type.md#range): `≥ 0`.  
+[CLI Example](../../../cli/cli_mode.md#setting-overrides): `--machine-max-jerk-e=1`.  
+
+Maximum jerk for the E axis (M205 E), written into the G-code machine envelope when the firmware flavor supports it and machine limits emission is enabled. On Marlin 2 classic jerk only applies when junction deviation is 0.

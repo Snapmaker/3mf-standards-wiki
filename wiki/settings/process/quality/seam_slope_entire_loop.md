@@ -13,28 +13,4 @@
 
 The scarf extends to the entire length of the wall.
 
-### Scarf joint seam
-
-[Mode](../../../general_settings/option_mode.md): `Advanced`.  
-[Variable](../../../developer_reference/built_in_placeholders_variables.md): `seam_slope_entire_loop`.  
-
-Adjusts the extrusion flow rate at seam points to create a smooth overlap between the start and end of each loop, minimizing visible defects.
-
-![scarf-joint-seam](../../../images/seam/scarf-joint-seam.png)
-
-Advantages:
-
-- Reduces visible z-seams
-- Improves cosmetic quality of curved surfaces
-- Can slightly improve part strength at seams by softening transitions
-
-Disadvantages:
-
-- May increase print time slightly
-- Less effective on sharp corners and overhangs
-- Requires tuning of parameters like length, speed, and flow for best results
-
-Scarf joints are never applied on the first layer, in [spiral vase](../../process/others/spiral_mode.md) mode, or on belt printers.
-
-> [!NOTE]
-> Read more here: [Better Seams - An OrcaSlicer Guide](https://www.printables.com/model/783313-better-seams-an-orca-slicer-guide-to-using-scarf-s).
+For the shared background on scarf joints, see [seam_slope_type.md](seam_slope_type.md#scarf-joint-seam).
