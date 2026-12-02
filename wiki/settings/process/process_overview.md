@@ -1,9 +1,11 @@
 # Process settings overview
 
-> Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-11-23).
-> One document per key; ✅ = content copied from the upstream OrcaSlicer wiki, 🚧 = placeholder to be completed, 🔗 = cross-reference.
+> Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-12-02).
+> One document per key; ✅ = content complete, 🚧 = placeholder to be completed, 🔗 = cross-reference.
 
 ## Quality (`quality/`)
+
+> Topic pages: [Wall generator reference](quality/wall_generator_reference.md) · [Seam and scarf reference](quality/seam_scarf_reference.md)
 
 - ✅ [`layer_height`](quality/layer_height.md) (Layer height)
 - ✅ [`initial_layer_print_height`](quality/initial_layer_print_height.md) (Layer height)
@@ -93,6 +95,8 @@
 
 ## Strength (`strength/`)
 
+> Topic page: [Infill patterns reference](strength/infill_patterns_reference.md)
+
 - ✅ [`wall_loops`](strength/wall_loops.md) (Walls)
 - ✅ [`alternate_extra_wall`](strength/alternate_extra_wall.md) (Walls)
 - ✅ [`detect_thin_wall`](strength/detect_thin_wall.md) (Walls)
@@ -142,6 +146,8 @@
 
 ## Speed (`speed/`)
 
+> Topic page: [Overhang speed reference](speed/overhang_speed_reference.md)
+
 - ✅ [`initial_layer_speed`](speed/initial_layer_speed.md) (Initial layer speed)
 - ✅ [`initial_layer_infill_speed`](speed/initial_layer_infill_speed.md) (Initial layer speed)
 - ✅ [`initial_layer_travel_speed`](speed/initial_layer_travel_speed.md) (Initial layer speed)
@@ -163,9 +169,9 @@
 - ✅ [`overhang_2_4_speed`](speed/overhang_2_4_speed.md) (Overhang speed)
 - ✅ [`overhang_3_4_speed`](speed/overhang_3_4_speed.md) (Overhang speed)
 - ✅ [`overhang_4_4_speed`](speed/overhang_4_4_speed.md) (Overhang speed)
-- 🚧 [`overhang_totally_speed`](speed/overhang_totally_speed.md) (Overhang speed)
-- 🚧 [`bridge_speed`](speed/bridge_speed.md) (Overhang speed)
-- 🚧 [`internal_bridge_speed`](speed/internal_bridge_speed.md) (Overhang speed)
+- ✅ [`overhang_totally_speed`](speed/overhang_totally_speed.md) (Overhang speed)
+- ✅ [`bridge_speed`](speed/bridge_speed.md) (Overhang speed)
+- ✅ [`internal_bridge_speed`](speed/internal_bridge_speed.md) (Overhang speed)
 - ✅ [`travel_speed`](speed/travel_speed.md) (Travel speed)
 - ✅ [`default_acceleration`](speed/default_acceleration.md) (Acceleration)
 - ✅ [`outer_wall_acceleration`](speed/outer_wall_acceleration.md) (Acceleration)

@@ -1,7 +1,7 @@
 # Filament settings overview
 
-> Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-11-24).
-> One document per key; ✅ = content copied from the upstream OrcaSlicer wiki, 🚧 = placeholder to be completed, 🔗 = cross-reference.
+> Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-12-02).
+> One document per key; ✅ = content complete, 🚧 = placeholder to be completed, 🔗 = cross-reference.
 
 ## Filament (`filament/`)
 
@@ -26,7 +26,7 @@
 - ✅ [`filament_adhesiveness_category`](filament/filament_adhesiveness_category.md) (Basic information)
 - 🚧 [`nozzle_temperature_range_low`](filament/nozzle_temperature_range_low.md) (Basic information)
 - 🚧 [`nozzle_temperature_range_high`](filament/nozzle_temperature_range_high.md) (Basic information)
-- 🚧 [`pellet_flow_coefficient`](filament/pellet_flow_coefficient.md) (Flow ratio and Pressure Advance)
+- ✅ [`pellet_flow_coefficient`](filament/pellet_flow_coefficient.md) (Flow ratio and Pressure Advance)
 - ✅ [`filament_flow_ratio`](filament/filament_flow_ratio.md) (Flow ratio and Pressure Advance)
 - ✅ [`enable_pressure_advance`](filament/enable_pressure_advance.md) (Flow ratio and Pressure Advance)
 - ✅ [`pressure_advance`](filament/pressure_advance.md) (Flow ratio and Pressure Advance)
@@ -55,6 +55,8 @@
 - ✅ [`filament_max_volumetric_speed`](filament/filament_max_volumetric_speed.md) (Volumetric speed limitation)
 
 ## Cooling (`cooling/`)
+
+> Topic page: [Cooling reference](cooling/cooling_reference.md)
 
 - ✅ [`close_fan_the_first_x_layers`](cooling/close_fan_the_first_x_layers.md) (Cooling for specific layer)
 - ✅ [`full_fan_speed_layer`](cooling/full_fan_speed_layer.md) (Cooling for specific layer)

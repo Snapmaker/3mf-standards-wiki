@@ -1,7 +1,7 @@
 # Printer settings overview
 
-> Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-11-23).
-> One document per key; ✅ = content copied from the upstream OrcaSlicer wiki, 🚧 = placeholder to be completed.
+> Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-12-02).
+> One document per key; ✅ = content complete, 🚧 = placeholder to be completed.
 
 ## Basic information (`basic_information/`)
 
@@ -39,6 +39,8 @@
 - ✅ [`support_air_filtration`](basic_information/support_air_filtration.md) (Accessory)
 
 ## Machine G-code (`machine_gcode/`)
+
+> Topic page: [Machine G-code reference](machine_gcode/machine_gcode_reference.md)
 
 - ✅ [`machine_start_gcode`](machine_gcode/machine_start_gcode.md) (Machine start G-code)
 - ✅ [`machine_end_gcode`](machine_gcode/machine_end_gcode.md) (Machine end G-code)
