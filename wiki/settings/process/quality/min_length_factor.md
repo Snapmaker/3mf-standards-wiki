@@ -12,7 +12,9 @@
 [Unit](../../../general_settings/option_type.md#unit): `mm`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--min-length-factor=1`.  
 
-Adjust this value to prevent short, unclosed walls from being printed, which could increase print time. Higher values remove more and longer walls.\n\nNOTE: Bottom and top surfaces will not be affected by this value to prevent visual gaps on the outside of the model. Adjust 'One wall threshold' in the Advanced settings below to adjust the sensitivity of what is considered a top-surface. 'One wall threshold' is only visible if this setting is set above the default value of 0.5, or if single-wall top surfaces is enabled.
+Adjust this value to prevent short, unclosed walls from being printed, which could increase print time. Higher values remove more and longer walls.
+
+NOTE: Bottom and top surfaces will not be affected by this value to prevent visual gaps on the outside of the model. Adjust 'One wall threshold' in the Advanced settings below to adjust the sensitivity of what is considered a top-surface. 'One wall threshold' is only visible if this setting is set above the default value of 0.5, or if single-wall top surfaces is enabled.
 
 ## Arachne
 

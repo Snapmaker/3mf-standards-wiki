@@ -11,4 +11,6 @@
 [Default](../../../general_settings/option_type.md#default-value): `false`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--dithering-local-z-whole-objects=1`.  
 
-Experimental. Apply Local-Z thinning across whole mixed-color regions instead of limiting the effect strictly to painted mixed masks.\n\nOnly available when Subdivide Mix Layer is enabled.
+Experimental. Apply Local-Z thinning across whole mixed-color regions instead of limiting the effect strictly to painted mixed masks.
+
+Only available when Subdivide Mix Layer is enabled.

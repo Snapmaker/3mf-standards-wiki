@@ -12,4 +12,4 @@
 [Range](../../../general_settings/option_type.md#range): `≥ 0`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--sparse-infill-acceleration=20%`.  
 
-Acceleration of [sparse infill](../../process/speed/sparse_infill_acceleration.md). If the value is expressed as a percentage (e.g. 100%), it will be calculated based on the default acceleration.
+Acceleration of [sparse infill](../speed/sparse_infill_speed.md). If the value is expressed as a percentage (e.g. 100%), it will be calculated based on the default acceleration.

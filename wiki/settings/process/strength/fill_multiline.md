@@ -11,17 +11,17 @@
 [Range](../../../general_settings/option_type.md#range): `[1, 5]`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--fill-multiline=1`.  
 
-This setting allows the selected [infill pattern](sparse_infill_pattern.md) to be generated using up to 10 parallel extrusion lines per path, while preserving both the defined [infill density](sparse_infill_density.md) and the overall material usage.
+This setting allows the selected [infill pattern](sparse_infill_pattern.md) to be generated using up to 5 parallel extrusion lines per path, while preserving both the defined [infill density](sparse_infill_density.md) and the overall material usage.
 
 To check which patterns support multiline infill, see the Patterns Quick Reference table in the [Infill Patterns Wiki List](../../process/strength/sparse_infill_pattern.md) or each pattern's specifics in the [Patterns section](../../process/strength/sparse_infill_pattern.md).
 
 ![multiline-infill](../../../images/fill/multiline-infill.png)
 
 > [!NOTE]
-> Orca's approach is different from other slicers that simply multiply the number of lines and material usage, generating a denser infill than expected.  
-> Orca Slicer keeps the cross-section constant for the set density.
+> Snapmaker Orca's approach is different from other slicers that simply multiply the number of lines and material usage, generating a denser infill than expected.  
+> Snapmaker Orca keeps the cross-section constant for the set density.
 >
->| Infill   Density % | Infill Lines | Orca Density | Other Slicers Density |
+>| Infill   Density % | Infill Lines | Snapmaker Orca Density | Other Slicers Density |
 >|--------------------|--------------|--------------|-----------------------|
 >| 10%                | 2            | 10%          | 20%                   |
 >| 25%                | 2            | 25%          | 50%                   |

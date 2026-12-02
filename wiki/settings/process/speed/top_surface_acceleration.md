@@ -12,5 +12,5 @@
 [Range](../../../general_settings/option_type.md#range): `≥ 0`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--top-surface-acceleration=1`.  
 
-Acceleration of [top surface infill](../../process/speed/top_surface_acceleration.md). Using a lower value may improve top surface quality.  
+Acceleration of [top surface infill](../speed/top_surface_speed.md). Using a lower value may improve top surface quality.  
 A value similar to the [outer wall acceleration](outer_wall_acceleration.md) is recommended.

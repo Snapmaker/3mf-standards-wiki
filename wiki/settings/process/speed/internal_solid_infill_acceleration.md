@@ -12,4 +12,4 @@
 [Range](../../../general_settings/option_type.md#range): `≥ 0`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--internal-solid-infill-acceleration=20%`.  
 
-Acceleration of [internal solid infill](../../process/speed/internal_solid_infill_acceleration.md). If the value is expressed as a percentage (e.g. 100%), it will be calculated based on the default acceleration.
+Acceleration of [internal solid infill](../speed/internal_solid_infill_speed.md). If the value is expressed as a percentage (e.g. 100%), it will be calculated based on the default acceleration.

@@ -14,6 +14,10 @@
 
 A polyhole is a technique used in FFF 3D printing to improve the accuracy of circular holes. Instead of modeling a perfect circle, the hole is represented as a polygon with a reduced number of flat sides. This simplification forces the slicer to treat each segment as a straight line, which prints more reliably. By carefully choosing the number of sides and ensuring the polygon sits on the outer boundary of the hole, you can produce openings that more closely match the intended diameter.
 
+The detection margin controls how far the points of a hole may deviate from the fitted circle and still be recognized as circular. Enter it in millimeters, or as a percentage of the hole radius. A larger margin loosens detection, so holes whose outlines are only approximate (for example, coarse triangles exported by CAD software) can still be matched.
+
+Only convex holes with more than eight points are considered. The same tolerance is used when matching a hole from one layer to the next, and a hole is converted only if it spans at least two layers or lies on the first layer. The setting is shown only while Convert holes to polyholes is enabled.
+
 ![PolyHoles](../../../images/precision/PolyHoles.png)
 
 - Original implementation: [SuperSlicer Polyholes](https://github.com/supermerill/SuperSlicer/wiki/Polyholes)

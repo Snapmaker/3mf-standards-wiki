@@ -1,8 +1,7 @@
 # pellet_flow_coefficient
 
 > Location: Filament → Filament → Flow ratio and Pressure Advance → Pellet flow coefficient
-> Status: placeholder — to be completed.
-> Visibility (preliminary, pending review): Shown only on pellet machines
+> Visibility: Shown only when the printer preset has Pellet Modded Printer enabled.
 
 ---
 
@@ -13,4 +12,12 @@
 [Range](../../../general_settings/option_type.md#range): `≥ 0`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--pellet-flow-coefficient=1`.  
 
-Pellet flow coefficient is empirically derived and allows for volume calculation for pellet printers.\n\nInternally it is converted to filament_diameter. All other volume calculations remain the same.\n\nfilament_diameter = sqrt( (4 * pellet_flow_coefficient) / PI )
+Pellet flow coefficient is empirically derived and allows for volume calculation on pellet printers.
+
+It is a measure of the packing density of a particular pellet: the pellet's shape, material, and density determine how much material the feeding mechanism delivers per turn, and the coefficient can be derived empirically for a given printer and pellet. Internally, the coefficient is converted to an equivalent filament diameter, and all other volume calculations remain the same:
+
+```text
+filament_diameter = sqrt((4 * pellet_flow_coefficient) / PI)
+```
+
+The square root keeps the relationship between the coefficient and the extruded volume linear. A higher packing density means more material per turn, a higher coefficient, and behavior as if a filament with a larger diameter were used.

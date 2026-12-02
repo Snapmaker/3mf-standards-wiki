@@ -11,4 +11,8 @@
 [Default](../../../general_settings/option_type.md#default-value): `false`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--dithering-local-z-infill=1`.  
 
-Experimental. When Subdivide Mix Layer is enabled, also apply the same subdivision to infill inside mixed-color areas.\n\nThis is enabled automatically with Subdivide Mix Layer. Turn it off to keep infill on the normal layer height.\n\nIt can improve internal color mixing, but may add toolchanges and affect infill behavior.
+Experimental. When Subdivide Mix Layer is enabled, also apply the same subdivision to infill inside mixed-color areas.
+
+This is enabled automatically with Subdivide Mix Layer. Turn it off to keep infill on the normal layer height.
+
+It can improve internal color mixing, but may add toolchanges and affect infill behavior.

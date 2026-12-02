@@ -12,4 +12,4 @@
 [Range](../../../general_settings/option_type.md#range): `≥ 0`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--initial-layer-acceleration=1`.  
 
-Acceleration of [initial layer](../../process/speed/initial_layer_acceleration.md). Using a lower value can improve build plate adhesion.
+Acceleration of [initial layer](../speed/initial_layer_speed.md). Using a lower value can improve build plate adhesion.

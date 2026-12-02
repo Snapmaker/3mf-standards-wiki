@@ -19,4 +19,4 @@ Especially useful in small features, like letters, where the top surface is very
 Each option needs the shell it acts on, so they are only available when the matching [Shell Layers](../../process/strength/bottom_shell_layers.md) is greater than 0: without a top shell there is no top surface for the top option to act on, and the same applies to the first layer and the bottom shell.
 
 > [!TIP]
-> See [Surface Expansion and Only One Wall](../../process/quality/only_one_wall_first_layer.md) for how the inner walls are handled over an expanded top surface when using more than one wall.
+> See "Surface Expansion and Only One Wall" for how the inner walls are handled over an expanded top surface when using more than one wall.

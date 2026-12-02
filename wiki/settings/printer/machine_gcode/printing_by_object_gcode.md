@@ -10,4 +10,4 @@
 [Default](../../../general_settings/option_type.md#default-value): `(empty)`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--printing-by-object-gcode=value`.  
 
-This G-code is executed at the start of printing each individual object in a multi-object print job. It can be used to set specific parameters or perform actions for each object.
+This G-code is executed at the start of each subsequent object in a by-object (sequential) print job; the first object is covered by the machine start G-code. It can be used to set specific parameters or perform actions for each object.
