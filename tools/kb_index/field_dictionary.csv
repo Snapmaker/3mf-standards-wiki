@@ -1,5 +1,5 @@
 ﻿key,alias_of,alias_kind,file,type,default_status,default_value,category,category_label,sample_observed,source_defined,definition_source,observed_versions,applicable_versions,approval,approval_note,note
-absolute_correction,,,project_settings.config,Float,static,0.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+absolute_correction,,,project_settings.config,Float,static,0.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 accel_to_decel_enable,,,project_settings.config,Boolean list,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 accel_to_decel_factor,,,project_settings.config,Percentage list,static,50,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 activate_air_filtration,,,project_settings.config,Boolean list,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -12,17 +12,17 @@ adaptive_pressure_advance_model,,,project_settings.config,Text list,static,"0,0,
 adaptive_pressure_advance_overhangs,,,project_settings.config,Boolean list,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 additional_cooling_fan_speed,,,project_settings.config,Integer list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 align_infill_direction_to_model,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-align_xy,,,project_settings.config,Point,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-allow_multicolor_oneplate,,,project_settings.config,Boolean,static,true,banned_cli,CLI动作参数,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings,
-allow_newer_file,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings,
-allow_rotations,,,project_settings.config,Boolean,static,true,banned_cli,CLI动作参数,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings,
+align_xy,,,project_settings.config,Point,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+allow_multicolor_oneplate,,,project_settings.config,Boolean,static,true,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+allow_newer_file,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+allow_rotations,,,project_settings.config,Boolean,static,true,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 alternate_extra_wall,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-area_fill,,,project_settings.config,Float,static,50,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-arrange,,,project_settings.config,Integer,static,0,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-assemble,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+area_fill,,,project_settings.config,Float,static,50,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+arrange,,,project_settings.config,Integer,static,0,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+assemble,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 autosave,,,project_settings.config,Text,unknown,,banned_gui_deprecated,GUI内部/废弃候选,false,true,static,,,rejected,死代码定论（2026-11-27 Q2）：def 整段注释（:8943-8947），GUI_Init.cpp:57 同注释,
 auxiliary_fan,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-avoid_extrusion_cali_region,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings,
+avoid_extrusion_cali_region,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 bbl_calib_mark_logo,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 bbl_use_printhost,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 bed_custom_model,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -33,9 +33,9 @@ bed_mesh_min,,,project_settings.config,Point,static,-99999×-99999,whitelist_can
 bed_mesh_probe_distance,,,project_settings.config,Point,static,50×50,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 before_layer_change_gcode,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 best_object_pos,,,project_settings.config,Point,static,0.5×0.5,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-bottle_cost,,,project_settings.config,Float,static,0.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-bottle_volume,,,project_settings.config,Float,static,1000.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-bottle_weight,,,project_settings.config,Float,static,1.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+bottle_cost,,,project_settings.config,Float,static,0.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+bottle_volume,,,project_settings.config,Float,static,1000.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+bottle_weight,,,project_settings.config,Float,static,1.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 bottom_shell_layers,,,project_settings.config,Integer,static,3,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 bottom_shell_thickness,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 bottom_solid_infill_flow_ratio,,,project_settings.config,Float,static,1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -54,37 +54,37 @@ brim_object_gap,,,project_settings.config,Float,static,0,whitelist_candidate,落
 brim_type,,,project_settings.config,Choice,static,auto_brim,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 brim_width,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 calib_flowrate_topinfill_special_order,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-center,,,project_settings.config,Point,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+center,,,project_settings.config,Point,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 chamber_temperature,,,project_settings.config,Integer list,none,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 change_extrusion_role_gcode,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 change_filament_gcode,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-clone_objects,,,project_settings.config,Integer list,empty,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+clone_objects,,,project_settings.config,Integer list,empty,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 close_fan_the_first_x_layers,,,project_settings.config,Integer list,static,1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-compatible_machine_expression_group,,,project_settings.config,Text list,empty,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-compatible_printers,,,project_settings.config,Text list,empty,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-compatible_printers_condition,,,project_settings.config,Text,empty,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-compatible_prints,,,project_settings.config,Text list,empty,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-compatible_prints_condition,,,project_settings.config,Text,empty,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-compatible_process_expression_group,,,project_settings.config,Text list,empty,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+compatible_machine_expression_group,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,false,true,static,,,pending,2026-12-02 维护者裁决（B7 3.7a）：转白名单候选——源码注释明言会写入 project_file（PrintConfig.cpp:1509-1514），full_fff_config 非空时注入（与 inherits_group 同一预设同步载体机制）；7 样本未观测，保持 pending 待批准,预设同步载体（compatible_*_condition 的累积注入）；非用户设置；结构上可写入 project_settings
+compatible_printers,,,project_settings.config,Text list,empty,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+compatible_printers_condition,,,project_settings.config,Text,empty,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+compatible_prints,,,project_settings.config,Text list,empty,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+compatible_prints_condition,,,project_settings.config,Text,empty,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+compatible_process_expression_group,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,false,true,static,,,pending,2026-12-02 维护者裁决（B7 3.7a）：转白名单候选——源码注释明言会写入 project_file（PrintConfig.cpp:1509-1514），full_fff_config 非空时注入（与 inherits_group 同一预设同步载体机制）；7 样本未观测，保持 pending 待批准,预设同步载体（compatible_*_condition 的累积注入）；非用户设置；结构上可写入 project_settings
 complete_print_exhaust_fan_speed,,,project_settings.config,Integer list,static,80,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-config_compatibility,,,project_settings.config,Choice,unknown,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-convert_unit,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+config_compatibility,,,project_settings.config,Choice,unknown,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+convert_unit,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 cool_plate_temp,,,project_settings.config,Integer list,static,35,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 cool_plate_temp_initial_layer,,,project_settings.config,Integer list,static,35,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 cooling_tube_length,,,project_settings.config,Float,static,5,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 cooling_tube_retraction,,,project_settings.config,Float,static,91.5,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-copy,,,project_settings.config,Integer,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+copy,,,project_settings.config,Integer,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 counterbore_hole_bridging,,,project_settings.config,Choice,static,chbNone,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 curr_bed_type,,,project_settings.config,Choice,static,Cool Plate,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-current_extruder,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-current_object_idx,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-cut,,,project_settings.config,Float,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-cut_grid,,,project_settings.config,Float,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-cut_x,,,project_settings.config,Float,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-cut_y,,,project_settings.config,Float,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-datadir,,,project_settings.config,Text,none,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-day,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-debug,,,project_settings.config,Integer,static,1,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+current_extruder,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+current_object_idx,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+cut,,,project_settings.config,Float,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+cut_grid,,,project_settings.config,Float,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+cut_x,,,project_settings.config,Float,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+cut_y,,,project_settings.config,Float,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+datadir,,,project_settings.config,Text,none,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+day,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+debug,,,project_settings.config,Integer,static,1,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 default_acceleration,,,project_settings.config,Float list,static,500.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 default_bed_type,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 default_filament_colour,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -92,8 +92,8 @@ default_filament_profile,,,project_settings.config,Text list,empty,,whitelist_ca
 default_jerk,,,project_settings.config,Float list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 default_junction_deviation,,,project_settings.config,Float list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 default_print_profile,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-default_sla_material_profile,,,project_settings.config,Text,empty,,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-default_sla_print_profile,,,project_settings.config,Text,empty,,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+default_sla_material_profile,,,project_settings.config,Text,empty,,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+default_sla_print_profile,,,project_settings.config,Text,empty,,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 delta_temperature,,,project_settings.config,Integer,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 deretraction_speed,,,project_settings.config,Float list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 detect_narrow_internal_solid_infill,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -101,13 +101,13 @@ detect_overhang_wall,,,project_settings.config,Boolean,static,true,whitelist_can
 detect_thin_wall,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 different_settings_to_system,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,规范 6.3 固定系统字段；2026-11-27 白名单整体批准,"2026-11-27 Q13/B13 定论：有意注入的 BBS 预设同步持久化载体（full_fff_config 注入点 :2777-2779），非泄漏——读回链路依赖（预设拆回/validate_presets 兜底/CLI 升级同步保留用户改动）；保留白名单候选。能否禁写待产品对""重开工程→预设校验/升级""交互去留的裁决（Q25）；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）"
 disable_m73,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-display_height,,,project_settings.config,Float,static,68,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-display_mirror_x,,,project_settings.config,Boolean,static,true,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-display_mirror_y,,,project_settings.config,Boolean,static,false,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-display_orientation,,,project_settings.config,Choice,static,portrait,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-display_pixels_x,,,project_settings.config,Integer,static,2560,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-display_pixels_y,,,project_settings.config,Integer,static,1440,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-display_width,,,project_settings.config,Float,static,120,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+display_height,,,project_settings.config,Float,static,68,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+display_mirror_x,,,project_settings.config,Boolean,static,true,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+display_mirror_y,,,project_settings.config,Boolean,static,false,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+display_orientation,,,project_settings.config,Choice,static,portrait,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+display_pixels_x,,,project_settings.config,Integer,static,2560,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+display_pixels_y,,,project_settings.config,Integer,static,1440,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+display_width,,,project_settings.config,Float,static,120,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 dithering_local_z_direct_multicolor,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 dithering_local_z_infill,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 dithering_local_z_mode,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -116,17 +116,17 @@ dithering_step_painted_zones_only,,,project_settings.config,Boolean,static,true,
 dithering_z_step_size,,,project_settings.config,Float,static,0.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 dont_filter_internal_bridges,,,project_settings.config,Choice,static,ibfDisabled,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 dont_slow_down_outer_wall,,,project_settings.config,Boolean list,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-downward_check,,,project_settings.config,Boolean,static,false,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-downward_settings,,,project_settings.config,Text list,empty,,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+downward_check,,,project_settings.config,Boolean,static,false,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+downward_settings,,,project_settings.config,Text list,empty,,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 draft_shield,,,project_settings.config,Choice,static,disabled,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-duplicate_grid,,,project_settings.config,Point,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+duplicate_grid,,,project_settings.config,Point,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 during_print_exhaust_fan_speed,,,project_settings.config,Integer list,static,60,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-e_position,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-e_restart_extra,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-e_retracted,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+e_position,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+e_restart_extra,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+e_retracted,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 elefant_foot_compensation,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 elefant_foot_compensation_layers,,,project_settings.config,Integer,static,1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-elefant_foot_min_width,,,project_settings.config,Float,static,0.2,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+elefant_foot_min_width,,,project_settings.config,Float,static,0.2,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 emit_machine_limits_to_gcode,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 enable_arc_fitting,,,project_settings.config,Boolean,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 enable_change_pressure_when_wiping,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -138,46 +138,46 @@ enable_overhang_speed,,,project_settings.config,Boolean list,static,true,whiteli
 enable_pressure_advance,,,project_settings.config,Boolean list,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 enable_prime_tower,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 enable_support,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-enable_timelapse,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings,
+enable_timelapse,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 enforce_support_layers,,,project_settings.config,Integer,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 eng_plate_temp,,,project_settings.config,Integer list,static,45,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 eng_plate_temp_initial_layer,,,project_settings.config,Integer list,static,45,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-ensure_on_bed,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings,
+ensure_on_bed,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 ensure_vertical_shell_thickness,,,project_settings.config,Choice,static,EnsureVerticalShellThickness::evstAll,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 exclude_object,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-export_3mf,,,project_settings.config,Text,static,output.3mf,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-export_amf,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-export_gcode,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-export_obj,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-export_settings,,,project_settings.config,Text,static,output.json,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-export_sla,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-export_slicedata,,,project_settings.config,Text,static,cached_data,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-export_stl,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-export_stls,,,project_settings.config,Text,static,stl_path,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-export_svg,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-exposure_time,,,project_settings.config,Float,static,10,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+export_3mf,,,project_settings.config,Text,static,output.3mf,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+export_amf,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+export_gcode,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+export_obj,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+export_settings,,,project_settings.config,Text,static,output.json,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+export_sla,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+export_slicedata,,,project_settings.config,Text,static,cached_data,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+export_stl,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+export_stls,,,project_settings.config,Text,static,stl_path,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+export_svg,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+exposure_time,,,project_settings.config,Float,static,10,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 extra_loading_move,,,project_settings.config,Float,static,-2,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 extra_perimeters_on_overhangs,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 extra_solid_infills,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-extruded_volume,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-extruded_volume_total,,,project_settings.config,Float,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-extruded_weight,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-extruded_weight_total,,,project_settings.config,Float,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-extruder,,,project_settings.config,Integer,static,0,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+extruded_volume,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+extruded_volume_total,,,project_settings.config,Float,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+extruded_weight,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+extruded_weight_total,,,project_settings.config,Float,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+extruder,,,project_settings.config,Integer,static,0,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 extruder_clearance_height_to_lid,,,project_settings.config,Float,static,120,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 extruder_clearance_height_to_rod,,,project_settings.config,Float,static,40,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 extruder_clearance_radius,,,project_settings.config,Float,static,40,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 extruder_colour,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 extruder_offset,,,project_settings.config,Point list,static,0×0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 extrusion_rate_smoothing_external_perimeter_only,,,project_settings.config,Boolean list,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-faded_layers,,,project_settings.config,Integer,static,10,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+faded_layers,,,project_settings.config,Integer,static,10,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 fan_cooling_layer_time,,,project_settings.config,Float list,static,60.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 fan_kickstart,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 fan_max_speed,,,project_settings.config,Float list,static,100,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 fan_min_speed,,,project_settings.config,Float list,static,20,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 fan_speedup_overhangs,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 fan_speedup_time,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-fast_tilt_time,,,project_settings.config,Float,static,5,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+fast_tilt_time,,,project_settings.config,Float,static,5,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 filament_colour,,,project_settings.config,Text list,static,#F2754E,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 filament_colour_mode,,,project_settings.config,Integer list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 filament_cooling_final_speed,,,project_settings.config,Float list,static,3.4,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -188,7 +188,7 @@ filament_density,,,project_settings.config,Float list,static,0,whitelist_candida
 filament_deretraction_speed,deretraction_speed,legacy_prefix,project_settings.config,Float list,static,0,whitelist_candidate,落盘字段,true,false,derived,,全部,approved,2026-11-27 白名单整体批准：允许写入,2026-11-27 Q8 定论：filament_ 前缀克隆循环派生（PrintConfig.cpp:6725-6766），Nullable 覆盖层——nil 回退源键值，消费端在配置合成层（PrintApply.cpp:238）不在序列化层；映射经克隆循环逐键核实；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 filament_diameter,,,project_settings.config,Float list,static,1.75,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 filament_end_gcode,,,project_settings.config,Text list,static, ,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-filament_extruder_id,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+filament_extruder_id,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 filament_flow_ratio,,,project_settings.config,Float list,static,1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 filament_flow_step_size,,,project_settings.config,Integer list,static,1,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,approved,2026-11-27 白名单整体批准：允许写入,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all；B2 深化：版本矩阵校准确认 2.4.0（tag 精确集合互验通过）
 filament_flow_support,,,project_settings.config,Text list,static,FLOW_MODE_STANDARD,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,approved,2026-11-27 白名单整体批准：允许写入,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all；B2 深化：版本矩阵校准确认 2.4.0（tag 精确集合互验通过）
@@ -206,7 +206,7 @@ filament_multitool_ramming,,,project_settings.config,Boolean list,static,false,w
 filament_multitool_ramming_flow,,,project_settings.config,Float list,static,10,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 filament_multitool_ramming_volume,,,project_settings.config,Float list,static,10,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 filament_notes,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-filament_preset,,,project_settings.config,Text,none,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+filament_preset,,,project_settings.config,Text,none,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 filament_ramming_parameters,,,project_settings.config,Text list,static,120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 filament_retract_before_wipe,retract_before_wipe,legacy_prefix,project_settings.config,Percentage list,static,100,whitelist_candidate,落盘字段,true,false,derived,,全部,approved,2026-11-27 白名单整体批准：允许写入,2026-11-27 Q8 定论：filament_ 前缀克隆循环派生（PrintConfig.cpp:6725-6766），Nullable 覆盖层——nil 回退源键值，消费端在配置合成层（PrintApply.cpp:238）不在序列化层；映射经克隆循环逐键核实；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 filament_retract_length_toolchange,retract_length_toolchange,legacy_prefix,project_settings.config,Float list,static,10,whitelist_candidate,落盘字段,true,false,derived,,全部,approved,2026-11-27 白名单整体批准：允许写入,2026-11-27 Q8 定论：filament_ 前缀克隆循环派生（PrintConfig.cpp:6725-6766），Nullable 覆盖层——nil 回退源键值，消费端在配置合成层（PrintApply.cpp:238）不在序列化层；映射经克隆循环逐键核实；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -241,11 +241,11 @@ filament_z_hop_types,z_hop_types,legacy_prefix,project_settings.config,Choice li
 filename_format,,,project_settings.config,Text,static,{input_filename_base}_{filament_type[initial_tool]}_{print_time}.gcode,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 fill_multiline,,,project_settings.config,Integer,static,1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 filter_out_gap_fill,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-first_layer_print_convex_hull,,,project_settings.config,Point list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-first_layer_print_max,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-first_layer_print_min,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+first_layer_print_convex_hull,,,project_settings.config,Point list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+first_layer_print_max,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+first_layer_print_min,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 first_layer_print_sequence,,,project_settings.config,Integer list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-first_layer_print_size,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+first_layer_print_size,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 first_layer_sequence_choice,,,project_settings.config,Choice,static,Auto,banned_gui_deprecated,GUI内部/废弃候选,false,true,static,,,rejected,GUI 显示层活键：Tab.cpp:3461 以本键替换 first_layer_print_sequence 显示（Auto/Customize），落盘仍为 print_sequence 族（2026-11-27 Q2 定论）,
 flush_into_infill,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 flush_into_objects,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -263,7 +263,7 @@ fuzzy_skin_persistence,,,project_settings.config,Float,static,0.5,whitelist_cand
 fuzzy_skin_point_distance,,,project_settings.config,Float,static,0.3,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 fuzzy_skin_scale,,,project_settings.config,Float,static,1.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 fuzzy_skin_thickness,,,project_settings.config,Float,static,0.2,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-gamma_correction,,,project_settings.config,Float,static,1.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+gamma_correction,,,project_settings.config,Float,static,1.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 gap_fill_target,,,project_settings.config,Choice,static,gftNowhere,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 gap_infill_speed,,,project_settings.config,Float list,static,30,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 gcode_add_line_number,,,project_settings.config,Boolean,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -274,26 +274,26 @@ gcodeviewer,,,project_settings.config,Boolean,unknown,,banned_gui_deprecated,GUI
 graphic_effect_plate_temp,,,project_settings.config,Integer list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 graphic_effect_plate_temp_initial_layer,,,project_settings.config,Integer list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 has_scarf_joint_seam,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-has_single_extruder_multi_material_priming,,,project_settings.config,Boolean,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：SlicingStatesConfigDef 占位符变量，非用户设置；不落盘,
-has_wipe_tower,,,project_settings.config,Boolean,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+has_single_extruder_multi_material_priming,,,project_settings.config,Boolean,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+has_wipe_tower,,,project_settings.config,Boolean,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 head_wrap_detect_zone,,,project_settings.config,Point list,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-help,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-help_fff,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-help_sla,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+help,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+help_fff,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+help_sla,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 high_current_on_filament_swap,,,project_settings.config,Boolean,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 hole_to_polyhole,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 hole_to_polyhole_threshold,,,project_settings.config,Float or Percentage,static,0.01,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 hole_to_polyhole_twisted,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-hollowing_closing_distance,,,project_settings.config,Float,static,2.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-hollowing_enable,,,project_settings.config,Boolean,static,false,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-hollowing_min_thickness,,,project_settings.config,Float,static,3,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-hollowing_quality,,,project_settings.config,Float,static,0.5,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+hollowing_closing_distance,,,project_settings.config,Float,static,2.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+hollowing_enable,,,project_settings.config,Boolean,static,false,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+hollowing_min_thickness,,,project_settings.config,Float,static,3,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+hollowing_quality,,,project_settings.config,Float,static,0.5,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 host_type,,,project_settings.config,Choice,static,htOctoPrint,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 hot_plate_temp,,,project_settings.config,Integer list,static,45,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 hot_plate_temp_initial_layer,,,project_settings.config,Integer list,static,45,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-hour,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+hour,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 idle_temperature,,,project_settings.config,Integer list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-ignore_nonexistent_config,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+ignore_nonexistent_config,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 independent_support_layer_height,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 infill_anchor,,,project_settings.config,Float or Percentage,static,400%,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 infill_anchor_max,,,project_settings.config,Float or Percentage,static,20,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -305,14 +305,14 @@ infill_lock_depth,,,project_settings.config,Float,static,1.0,whitelist_candidate
 infill_overhang_angle,,,project_settings.config,Float,static,60,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 infill_shift_step,,,project_settings.config,Float,static,0.4,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 infill_wall_overlap,,,project_settings.config,Percentage,static,15,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-info,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-inherits,,,project_settings.config,Text,empty,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+info,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+inherits,,,project_settings.config,Text,empty,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 inherits_group,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,规范 6.3 固定系统字段；2026-11-27 白名单整体批准,"2026-11-27 Q13/B13 定论：有意注入的 BBS 预设同步持久化载体（full_fff_config 注入点 :2777-2779），非泄漏——读回链路依赖（预设拆回/validate_presets 兜底/CLI 升级同步保留用户改动）；保留白名单候选。能否禁写待产品对""重开工程→预设校验/升级""交互去留的裁决（Q25）；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）"
-initial_exposure_time,,,project_settings.config,Float,static,15,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-initial_extruder,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-initial_filament_type,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+initial_exposure_time,,,project_settings.config,Float,static,15,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+initial_extruder,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+initial_filament_type,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 initial_layer_acceleration,,,project_settings.config,Float list,static,300,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-initial_layer_height,,,project_settings.config,Float,static,0.3,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：SLAMaterialConfig 成员（SLA 域）；FFF 走 initial_layer_print_height,
+initial_layer_height,,,project_settings.config,Float,static,0.3,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 initial_layer_infill_speed,,,project_settings.config,Float list,static,60,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 initial_layer_jerk,,,project_settings.config,Float list,static,9,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 initial_layer_line_width,,,project_settings.config,Float or Percentage,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -320,12 +320,12 @@ initial_layer_min_bead_width,,,project_settings.config,Percentage,static,85,whit
 initial_layer_print_height,,,project_settings.config,Float,static,0.2,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 initial_layer_speed,,,project_settings.config,Float list,static,30,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 initial_layer_travel_speed,,,project_settings.config,Float or Percentage list,static,100%,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-initial_tool,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+initial_tool,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 inner_wall_acceleration,,,project_settings.config,Float list,static,10000,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 inner_wall_jerk,,,project_settings.config,Float list,static,9,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 inner_wall_line_width,,,project_settings.config,Float or Percentage,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 inner_wall_speed,,,project_settings.config,Float list,static,60,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-input_filename_base,,,project_settings.config,Text,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+input_filename_base,,,project_settings.config,Text,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 interface_shells,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 interlocking_beam,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 interlocking_beam_layer_count,,,project_settings.config,Integer,static,2,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -350,23 +350,23 @@ ironing_pattern,,,project_settings.config,Choice,static,ipRectilinear,whitelist_
 ironing_spacing,,,project_settings.config,Float,static,0.1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 ironing_speed,,,project_settings.config,Float list,static,20,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 ironing_type,,,project_settings.config,Choice,static,IroningType::NoIroning,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-is_extruder_used,,,project_settings.config,Boolean list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+is_extruder_used,,,project_settings.config,Boolean list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 is_infill_first,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 lateral_lattice_angle_1,,,project_settings.config,Float,static,-45,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 lateral_lattice_angle_2,,,project_settings.config,Float,static,45,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 layer_change_gcode,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 layer_height,,,project_settings.config,Float,static,0.2,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-layer_num,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-layer_z,,,project_settings.config,Float,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+layer_num,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+layer_z,,,project_settings.config,Float,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 line_width,,,project_settings.config,Float or Percentage,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-load,,,project_settings.config,Text list,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-load_assemble_list,,,project_settings.config,Text,empty,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-load_custom_gcodes,,,project_settings.config,Text,empty,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-load_defaultfila,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-load_filament_ids,,,project_settings.config,Integer list,empty,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-load_filaments,,,project_settings.config,Text list,empty,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-load_settings,,,project_settings.config,Text list,empty,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-load_slicedata,,,project_settings.config,Text list,static,cached_data,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+load,,,project_settings.config,Text list,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+load_assemble_list,,,project_settings.config,Text,empty,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+load_custom_gcodes,,,project_settings.config,Text,empty,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+load_defaultfila,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+load_filament_ids,,,project_settings.config,Integer list,empty,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+load_filaments,,,project_settings.config,Text list,empty,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+load_settings,,,project_settings.config,Text list,empty,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+load_slicedata,,,project_settings.config,Text list,static,cached_data,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 local_z_wipe_tower_purge_lines,,,project_settings.config,Float,static,3.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 long_retractions_when_cut,,,project_settings.config,Boolean list,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 machine_end_gcode,,,project_settings.config,Text,static,M104 S0 ; turn off temperature\nG28 X0  ; home X axis\nM84     ; disable motors\n,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -396,41 +396,41 @@ machine_unload_filament_time,,,project_settings.config,Float,static,0.0,whitelis
 make_overhang_printable,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 make_overhang_printable_angle,,,project_settings.config,Float,static,55,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 make_overhang_printable_hole_size,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-makerlab_name,,,project_settings.config,Text,empty,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings,
-makerlab_version,,,project_settings.config,Text,empty,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings,
+makerlab_name,,,project_settings.config,Text,empty,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+makerlab_version,,,project_settings.config,Text,empty,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 manual_filament_change,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-material_colour,,,project_settings.config,Text,static,#29B2B2,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-material_correction,,,project_settings.config,Float list,static,"{ 1., 1, 1. }",banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-material_correction_x,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-material_correction_y,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-material_correction_z,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-material_density,,,project_settings.config,Float,static,1.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-material_print_speed,,,project_settings.config,Choice,static,fast,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-material_type,,,project_settings.config,Text,static,Tough,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-material_vendor,,,project_settings.config,Text,empty,,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+material_colour,,,project_settings.config,Text,static,#29B2B2,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+material_correction,,,project_settings.config,Float list,static,"{ 1., 1, 1. }",banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+material_correction_x,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+material_correction_y,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+material_correction_z,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+material_density,,,project_settings.config,Float,static,1.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+material_print_speed,,,project_settings.config,Choice,static,fast,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+material_type,,,project_settings.config,Text,static,Tough,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+material_vendor,,,project_settings.config,Text,empty,,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 max_bridge_length,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-max_exposure_time,,,project_settings.config,Float,static,100,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-max_initial_exposure_time,,,project_settings.config,Float,static,150,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+max_exposure_time,,,project_settings.config,Float,static,100,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+max_initial_exposure_time,,,project_settings.config,Float,static,150,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 max_layer_height,,,project_settings.config,Float list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-max_layer_z,,,project_settings.config,Float,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+max_layer_z,,,project_settings.config,Float,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 max_resonance_avoidance_speed,,,project_settings.config,Float,static,120,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 max_travel_detour_distance,,,project_settings.config,Float or Percentage,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 max_volumetric_extrusion_rate_slope,,,project_settings.config,Float list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 max_volumetric_extrusion_rate_slope_segment_length,,,project_settings.config,Float list,static,3,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-metadata_name,,,project_settings.config,Text list,empty,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-metadata_value,,,project_settings.config,Text list,empty,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+metadata_name,,,project_settings.config,Text list,empty,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+metadata_value,,,project_settings.config,Text list,empty,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 min_bead_width,,,project_settings.config,Percentage,static,85,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-min_exposure_time,,,project_settings.config,Float,static,0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+min_exposure_time,,,project_settings.config,Float,static,0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 min_feature_size,,,project_settings.config,Percentage,static,25,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-min_initial_exposure_time,,,project_settings.config,Float,static,0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+min_initial_exposure_time,,,project_settings.config,Float,static,0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 min_layer_height,,,project_settings.config,Float list,static,0.07,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 min_length_factor,,,project_settings.config,Float,static,0.5,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 min_resonance_avoidance_speed,,,project_settings.config,Float,static,70,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-min_save,,,project_settings.config,Boolean,static,false,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+min_save,,,project_settings.config,Boolean,static,false,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 min_skirt_length,,,project_settings.config,Float,static,0.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 min_width_top_surface,,,project_settings.config,Float or Percentage,static,300%,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 minimum_sparse_infill_area,,,project_settings.config,Float,static,15,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-minute,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+minute,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 mixed_color_layer_height_a,,,project_settings.config,Float,static,0.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 mixed_color_layer_height_b,,,project_settings.config,Float,static,0.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 mixed_filament_advanced_dithering,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -445,12 +445,12 @@ mixed_filament_region_collapse,,,project_settings.config,Boolean,static,true,whi
 mixed_filament_surface_indentation,,,project_settings.config,Float,static,0.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 mmu_segmented_region_interlocking_depth,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 mmu_segmented_region_max_width,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-month,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-mstpp,,,project_settings.config,Integer,static,300,banned_cli,CLI动作参数,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings,
-mtcpp,,,project_settings.config,Integer,static,1000000,banned_cli,CLI动作参数,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings,
-no_check,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-normal_print_time,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-normative_check,,,project_settings.config,Boolean,static,true,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+month,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+mstpp,,,project_settings.config,Integer,static,300,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+mtcpp,,,project_settings.config,Integer,static,1000000,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+no_check,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+normal_print_time,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+normative_check,,,project_settings.config,Boolean,static,true,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 notes,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 nozzle_diameter,,,project_settings.config,Float list,static,0.4,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 nozzle_height,,,project_settings.config,Float,static,2.5,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -462,14 +462,14 @@ nozzle_temperature_range_low,,,project_settings.config,Integer list,static,190,w
 nozzle_type,,,project_settings.config,Choice,static,ntUndefine,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 nozzle_volume,,,project_settings.config,Float,static,0.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 nozzle_volume_type,,,project_settings.config,Choice list,static,fvtStandard,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,approved,2026-11-27 白名单整体批准：允许写入,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all；B2 深化：版本矩阵校准确认 2.4.0（tag 精确集合互验通过）
-num_extruders,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-num_instances,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-num_objects,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-num_printing_extruders,,,project_settings.config,Integer,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+num_extruders,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+num_instances,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+num_objects,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+num_printing_extruders,,,project_settings.config,Integer,unknown,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 only_one_wall_first_layer,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 only_one_wall_top,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 ooze_prevention,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-orient,,,project_settings.config,Integer,static,0,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+orient,,,project_settings.config,Integer,static,0,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 other_layers_print_sequence,,,project_settings.config,Integer list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 other_layers_print_sequence_nums,,,project_settings.config,Integer,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 other_layers_sequence_choice,,,project_settings.config,Choice,static,Auto,banned_gui_deprecated,GUI内部/废弃候选,false,true,static,,,rejected,GUI 显示层活键：与 other_layers_print_sequence 同机制（Tab.cpp:3466 起）；本身不落盘（2026-11-27 Q2 定论）,
@@ -477,8 +477,8 @@ outer_wall_acceleration,,,project_settings.config,Float list,static,500,whitelis
 outer_wall_jerk,,,project_settings.config,Float list,static,9,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 outer_wall_line_width,,,project_settings.config,Float or Percentage,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 outer_wall_speed,,,project_settings.config,Float list,static,60,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-output,,,project_settings.config,Text,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-outputdir,,,project_settings.config,Text,empty,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+output,,,project_settings.config,Text,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+outputdir,,,project_settings.config,Text,empty,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 overhang_1_4_speed,,,project_settings.config,Float or Percentage list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 overhang_2_4_speed,,,project_settings.config,Float or Percentage list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 overhang_3_4_speed,,,project_settings.config,Float or Percentage list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -488,56 +488,56 @@ overhang_fan_threshold,,,project_settings.config,Choice list,static,95%,whitelis
 overhang_reverse,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 overhang_reverse_internal_only,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 overhang_reverse_threshold,,,project_settings.config,Float or Percentage,static,50%,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-pad_around_object,,,project_settings.config,Boolean,static,false,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-pad_around_object_everywhere,,,project_settings.config,Boolean,static,false,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-pad_brim_size,,,project_settings.config,Float,static,1.6,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-pad_enable,,,project_settings.config,Boolean,static,true,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-pad_max_merge_distance,,,project_settings.config,Float,static,50.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-pad_object_connector_penetration,,,project_settings.config,Float,static,0.3,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-pad_object_connector_stride,,,project_settings.config,Float,static,10,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-pad_object_connector_width,,,project_settings.config,Float,static,0.5,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-pad_object_gap,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-pad_wall_height,,,project_settings.config,Float,static,0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-pad_wall_slope,,,project_settings.config,Float,static,90.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-pad_wall_thickness,,,project_settings.config,Float,static,2.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+pad_around_object,,,project_settings.config,Boolean,static,false,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+pad_around_object_everywhere,,,project_settings.config,Boolean,static,false,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+pad_brim_size,,,project_settings.config,Float,static,1.6,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+pad_enable,,,project_settings.config,Boolean,static,true,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+pad_max_merge_distance,,,project_settings.config,Float,static,50.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+pad_object_connector_penetration,,,project_settings.config,Float,static,0.3,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+pad_object_connector_stride,,,project_settings.config,Float,static,10,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+pad_object_connector_width,,,project_settings.config,Float,static,0.5,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+pad_object_gap,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+pad_wall_height,,,project_settings.config,Float,static,0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+pad_wall_slope,,,project_settings.config,Float,static,90.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+pad_wall_thickness,,,project_settings.config,Float,static,2.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 parking_pos_retraction,,,project_settings.config,Float,static,92,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 pellet_flow_coefficient,,,project_settings.config,Float list,static,0.4157,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 pellet_modded_printer,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-physical_printer_preset,,,project_settings.config,Text,none,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-pipe,,,project_settings.config,Text,empty,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-position,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+physical_printer_preset,,,project_settings.config,Text,none,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+pipe,,,project_settings.config,Text,empty,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+position,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 post_process,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 precise_outer_wall,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 precise_z_height,,,project_settings.config,Boolean,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 preferred_orientation,,,project_settings.config,Float,static,0.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 preheat_steps,,,project_settings.config,Integer,static,1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 preheat_time,,,project_settings.config,Float,static,30.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-preset_name,,,project_settings.config,Text,empty,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-preset_names,,,project_settings.config,Text list,empty,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+preset_name,,,project_settings.config,Text,empty,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+preset_names,,,project_settings.config,Text list,empty,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 pressure_advance,,,project_settings.config,Float list,static,0.02,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 prime_tower_brim_chamfer,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 prime_tower_brim_chamfer_max_width,,,project_settings.config,Float,static,4.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 prime_tower_brim_width,,,project_settings.config,Float,static,3,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 prime_tower_width,,,project_settings.config,Float,static,60,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 prime_volume,,,project_settings.config,Float,static,45,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-print_bed_max,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-print_bed_min,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-print_bed_size,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+print_bed_max,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+print_bed_min,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+print_bed_size,,,project_settings.config,Float list,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 print_compatible_printers,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 print_flow_ratio,,,project_settings.config,Float,static,1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 print_host,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,rejected,凭据类字段，安全禁入,2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行
 print_host_webui,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,rejected,凭据类字段，安全禁入,2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行
 print_order,,,project_settings.config,Choice,static,PrintOrder::Default,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-print_preset,,,project_settings.config,Text,none,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+print_preset,,,project_settings.config,Text,none,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 print_sequence,,,project_settings.config,Choice,static,PrintSequence::ByLayer,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 print_settings_id,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-print_time,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+print_time,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 printable_area,,,project_settings.config,Point list,static,"0×0, 200×0, 200×200, 0×200",whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 printable_height,,,project_settings.config,Float,static,100.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 printer_flow_support,,,project_settings.config,Text list,static,FLOW_MODE_STANDARD,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,approved,2026-11-27 白名单整体批准：允许写入,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all；B2 深化：版本矩阵校准确认 2.4.0（tag 精确集合互验通过）
 printer_model,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 printer_notes,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-printer_preset,,,project_settings.config,Text,none,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+printer_preset,,,project_settings.config,Text,none,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 printer_settings_id,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 printer_structure,,,project_settings.config,Choice,static,psUndefine,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 printer_technology,,,project_settings.config,Choice,static,ptFFF,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -550,7 +550,7 @@ printhost_port,,,project_settings.config,Text,empty,,banned_host_credentials,打
 printhost_ssl_ignore_revoke,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,非凭据类主机连接设置；2026-11-27 白名单整体批准,2026-11-27 Q11/B9 定论：非敏感枚举/开关，允许结构性存在（白名单候选维持）；与凭据族 7 键相区分；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 printhost_user,,,project_settings.config,Text,empty,,banned_host_credentials,打印主机连接（凭据）,false,true,static,,,rejected,凭据类字段，安全禁入,2026-11-27 Q11 定论：bug（2018 设计红线被内嵌预设通道旁路）；强制禁入项——任何 3mf 序列化通道（主配置/内嵌预设/备份）落盘前必须剔除，清单 = full_config_secure；本地无修复计划，规范先行
 printing_by_object_gcode,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-printing_filament_types,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+printing_filament_types,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 process_flow_support,,,project_settings.config,Text list,static,FLOW_MODE_STANDARD,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,approved,2026-11-27 白名单整体批准：允许写入,2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all；B2 深化：版本矩阵校准确认 2.4.0（tag 精确集合互验通过）
 project_schema_version,,,project_settings.config,Integer,static,1,whitelist_candidate,落盘字段,true,true,static,2.4.0,2.4.0,approved,2026-11-27 白名单整体批准；适用版本按 Q6 定论 2.4.0,"2026-11-27 Q6 定论：ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检，原误判""无静态定义""）；默认=注册表 current（1）；写入方式为配置传播非盖章（GUI 起底 defaults 恒带 / CLI 随源传播）；2.4.0 起落盘（2026-09-01 flowback 87f34b9a63 引入）；缺失按 legacy 解读（当前 current=legacy=1）；递增规则=破坏性/需迁移变更才 +1，不对齐软件版本；Q10 链路：与其余 7 键同批同源（96ba7938df，flow-variant 功能闭环成员）；B2 深化：版本矩阵校准确认 2.4.0（tag 精确集合互验通过）"
 purge_in_prime_tower,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -564,12 +564,12 @@ ramming_pressure_advance_value,,,project_settings.config,Float,static,0.0,whitel
 reduce_crossing_wall,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 reduce_fan_stop_start_freq,,,project_settings.config,Boolean list,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 reduce_infill_retraction,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-relative_correction,,,project_settings.config,Float list,static,"{ 1., 1.}",banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-relative_correction_x,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-relative_correction_y,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-relative_correction_z,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-repair,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-repetitions,,,project_settings.config,Integer,static,1,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+relative_correction,,,project_settings.config,Float list,static,"{ 1., 1.}",banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+relative_correction_x,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+relative_correction_y,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+relative_correction_z,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+repair,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+repetitions,,,project_settings.config,Integer,static,1,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 required_nozzle_HRC,,,project_settings.config,Integer list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,落盘名保留大写 HRC；键页文件名为小写；v0/metadata 记为源码定义；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 resolution,,,project_settings.config,Float,static,0.01,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 resonance_avoidance,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -586,11 +586,11 @@ retraction_length,,,project_settings.config,Float list,static,0.8,whitelist_cand
 retraction_minimum_travel,,,project_settings.config,Float list,static,2,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 retraction_speed,,,project_settings.config,Float list,static,30,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 role_based_wipe_speed,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-rotate,,,project_settings.config,Float,static,0,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-rotate_x,,,project_settings.config,Float,static,0,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-rotate_y,,,project_settings.config,Float,static,0,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-scale,,,project_settings.config,Text list,none,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-scale_to_fit,,,project_settings.config,Point 3D,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+rotate,,,project_settings.config,Float,static,0,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+rotate_x,,,project_settings.config,Float,static,0,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+rotate_y,,,project_settings.config,Float,static,0,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+scale,,,project_settings.config,Text list,none,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+scale_to_fit,,,project_settings.config,Point 3D,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 scan_first_layer,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 scarf_angle_threshold,,,project_settings.config,Integer,static,155,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 scarf_joint_flow_ratio,,,project_settings.config,Float,static,1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -605,36 +605,36 @@ seam_slope_min_length,,,project_settings.config,Float,static,20,whitelist_candid
 seam_slope_start_height,,,project_settings.config,Float or Percentage,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 seam_slope_steps,,,project_settings.config,Integer,static,10,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 seam_slope_type,,,project_settings.config,Choice,static,SeamScarfType::None,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-second,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+second,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 silent_mode,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-silent_print_time,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+silent_print_time,,,project_settings.config,Text,unknown,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 single_extruder_multi_material,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 single_extruder_multi_material_priming,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-single_instance,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+single_instance,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 single_loop_draft_shield,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 skeleton_infill_density,,,project_settings.config,Percentage,static,25,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 skeleton_infill_line_width,,,project_settings.config,Float or Percentage,static,100%,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 skin_infill_density,,,project_settings.config,Percentage,static,25,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 skin_infill_depth,,,project_settings.config,Float,static,2.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 skin_infill_line_width,,,project_settings.config,Float or Percentage,static,100%,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-skip_modified_gcodes,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings,
-skip_objects,,,project_settings.config,Integer list,empty,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings,
+skip_modified_gcodes,,,project_settings.config,Boolean,static,false,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+skip_objects,,,project_settings.config,Integer list,empty,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 skirt_distance,,,project_settings.config,Float,static,2,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 skirt_height,,,project_settings.config,Integer,static,1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 skirt_loops,,,project_settings.config,Integer,static,1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 skirt_speed,,,project_settings.config,Float,static,50.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 skirt_start_angle,,,project_settings.config,Float,static,-135,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 skirt_type,,,project_settings.config,Choice,static,combined,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-sla_material_settings_id,,,project_settings.config,Text,empty,,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-sla_print_settings_id,,,project_settings.config,Text,empty,,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-slice,,,project_settings.config,Integer,static,0,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+sla_material_settings_id,,,project_settings.config,Text,empty,,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+sla_print_settings_id,,,project_settings.config,Text,empty,,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+slice,,,project_settings.config,Integer,static,0,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 slice_closing_radius,,,project_settings.config,Float,static,0.049,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 slicing_mode,,,project_settings.config,Choice,static,SlicingMode::Regular,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 slow_down_for_layer_cooling,,,project_settings.config,Boolean list,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 slow_down_layer_time,,,project_settings.config,Float list,static,5.0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 slow_down_layers,,,project_settings.config,Integer list,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 slow_down_min_speed,,,project_settings.config,Float list,static,10,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-slow_tilt_time,,,project_settings.config,Float,static,8,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+slow_tilt_time,,,project_settings.config,Float,static,8,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 slowdown_for_curled_perimeters,,,project_settings.config,Boolean list,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 small_area_infill_flow_compensation,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 small_area_infill_flow_compensation_model,,,project_settings.config,Text list,static,"0,0"", ""\n0.2,0.4444"", ""\n0.4,0.6145"", ""\n0.6,0.7059"", ""\n0.8,0.7619"", ""\n1.5,0.8571"", ""\n2,0.8889"", ""\n3,0.9231"", ""\n5,0.9520"", ""\n10,1",whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -656,7 +656,7 @@ spiral_mode,,,project_settings.config,Boolean,static,false,whitelist_candidate,�
 spiral_mode_max_xy_smoothing,,,project_settings.config,Float or Percentage,static,200%,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 spiral_mode_smooth,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 spiral_starting_flow_ratio,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-split,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+split,,,project_settings.config,Boolean,unknown,,banned_cli,CLI动作参数,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 staggered_inner_seams,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 standby_temperature_delta,,,project_settings.config,Integer,static,-5,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 start_end_points,,,project_settings.config,Point list,static,"30×-3, 54×245",whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -664,22 +664,22 @@ supertack_plate_temp,,,project_settings.config,Integer list,static,35,whitelist_
 supertack_plate_temp_initial_layer,,,project_settings.config,Integer list,static,35,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_air_filtration,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_angle,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-support_base_diameter,,,project_settings.config,Float,static,4.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-support_base_height,,,project_settings.config,Float,static,1.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+support_base_diameter,,,project_settings.config,Float,static,4.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+support_base_height,,,project_settings.config,Float,static,1.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 support_base_pattern,,,project_settings.config,Choice,static,smpDefault,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_base_pattern_spacing,,,project_settings.config,Float,static,2.5,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-support_base_safety_distance,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+support_base_safety_distance,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 support_bottom_interface_spacing,,,project_settings.config,Float,static,0.5,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_bottom_z_distance,,,project_settings.config,Float,static,0.2,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-support_buildplate_only,,,project_settings.config,Boolean,static,false,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+support_buildplate_only,,,project_settings.config,Boolean,static,false,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 support_chamber_temp_control,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-support_critical_angle,,,project_settings.config,Float,static,45,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+support_critical_angle,,,project_settings.config,Float,static,45,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 support_critical_regions_only,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_expansion,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_filament,,,project_settings.config,Integer,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-support_head_front_diameter,,,project_settings.config,Float,static,0.4,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-support_head_penetration,,,project_settings.config,Float,static,0.2,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-support_head_width,,,project_settings.config,Float,static,1.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+support_head_front_diameter,,,project_settings.config,Float,static,0.4,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+support_head_penetration,,,project_settings.config,Float,static,0.2,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+support_head_width,,,project_settings.config,Float,static,1.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 support_interface_bottom_layers,,,project_settings.config,Integer,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_interface_filament,,,project_settings.config,Integer,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_interface_loop_pattern,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -694,29 +694,29 @@ support_ironing_pattern,,,project_settings.config,Choice,static,ipRectilinear,wh
 support_ironing_spacing,,,project_settings.config,Float,static,0.1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_line_width,,,project_settings.config,Float or Percentage,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_material_interface_fan_speed,,,project_settings.config,Integer list,static,-1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-support_max_bridge_length,,,project_settings.config,Float,static,15.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-support_max_bridges_on_pillar,,,project_settings.config,Integer,static,3,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-support_max_pillar_link_distance,,,project_settings.config,Float,static,10.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+support_max_bridge_length,,,project_settings.config,Float,static,15.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+support_max_bridges_on_pillar,,,project_settings.config,Integer,static,3,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+support_max_pillar_link_distance,,,project_settings.config,Float,static,10.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 support_multi_bed_types,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-support_object_elevation,,,project_settings.config,Float,static,5.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+support_object_elevation,,,project_settings.config,Float,static,5.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 support_object_first_layer_gap,,,project_settings.config,Float,static,0.2,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_object_xy_distance,,,project_settings.config,Float,static,0.35,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_on_build_plate_only,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-support_pillar_connection_mode,,,project_settings.config,Choice,static,dynamic,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-support_pillar_diameter,,,project_settings.config,Float,static,1.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-support_pillar_widening_factor,,,project_settings.config,Float,static,0.0,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-support_points_density_relative,,,project_settings.config,Integer,static,100,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-support_points_minimal_distance,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+support_pillar_connection_mode,,,project_settings.config,Choice,static,dynamic,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+support_pillar_diameter,,,project_settings.config,Float,static,1.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+support_pillar_widening_factor,,,project_settings.config,Float,static,0.0,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+support_points_density_relative,,,project_settings.config,Integer,static,100,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+support_points_minimal_distance,,,project_settings.config,Float,static,1,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 support_remove_small_overhang,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-support_small_pillar_diameter_percent,,,project_settings.config,Percentage,static,50,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+support_small_pillar_diameter_percent,,,project_settings.config,Percentage,static,50,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 support_speed,,,project_settings.config,Float list,static,80,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_style,,,project_settings.config,Choice,static,smsDefault,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_threshold_angle,,,project_settings.config,Integer,static,30,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_threshold_overlap,,,project_settings.config,Float or Percentage,static,50%,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_top_z_distance,,,project_settings.config,Float,static,0.2,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 support_type,,,project_settings.config,Choice,static,stNormalAuto,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-supports_enable,,,project_settings.config,Boolean,static,true,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-sw_renderer,,,project_settings.config,Boolean,unknown,,banned_sla,SLA树脂流程专用,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+supports_enable,,,project_settings.config,Boolean,static,true,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+sw_renderer,,,project_settings.config,Boolean,unknown,,banned_sla,SLA树脂流程专用,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 symmetric_infill_y_axis,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 temperature_vitrification,,,project_settings.config,Integer list,static,100,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 template_custom_gcode,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -733,7 +733,7 @@ thumbnails_format,,,project_settings.config,Choice,static,GCodeThumbnailsFormat:
 time_cost,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 time_lapse_gcode,,,project_settings.config,Text,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 timelapse_type,,,project_settings.config,Choice,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-timestamp,,,project_settings.config,Text,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+timestamp,,,project_settings.config,Text,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 tool_change_temprature_wait,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 top_bottom_infill_wall_overlap,,,project_settings.config,Percentage,static,25,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 top_shell_layers,,,project_settings.config,Integer,static,4,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -745,12 +745,12 @@ top_surface_jerk,,,project_settings.config,Float list,static,9,whitelist_candida
 top_surface_line_width,,,project_settings.config,Float or Percentage,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 top_surface_pattern,,,project_settings.config,Choice,static,ipMonotonicLine,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 top_surface_speed,,,project_settings.config,Float list,static,100,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-total_cost,,,project_settings.config,Float,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-total_layer_count,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-total_toolchanges,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-total_weight,,,project_settings.config,Float,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-total_wipe_tower_cost,,,project_settings.config,Float,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-total_wipe_tower_filament,,,project_settings.config,Float,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+total_cost,,,project_settings.config,Float,unknown,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+total_layer_count,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+total_toolchanges,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+total_weight,,,project_settings.config,Float,unknown,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+total_wipe_tower_cost,,,project_settings.config,Float,unknown,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+total_wipe_tower_filament,,,project_settings.config,Float,unknown,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 travel_acceleration,,,project_settings.config,Float list,static,10000,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 travel_jerk,,,project_settings.config,Float list,static,12,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 travel_slope,,,project_settings.config,Float list,static,3,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -771,13 +771,13 @@ tree_support_tip_diameter,,,project_settings.config,Float,static,0.8,whitelist_c
 tree_support_top_rate,,,project_settings.config,Percentage,static,30,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 tree_support_wall_count,,,project_settings.config,Integer,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 tree_support_with_infill,,,project_settings.config,Boolean,static,false,banned_gui_deprecated,GUI内部/废弃候选,false,true,static,,,rejected,死代码定论（2026-11-27 Q2）：def（:5999）与 ignore 列表（:7862）并存——加载即丢；19 个 profile JSON 残留,
-uptodate,,,project_settings.config,Boolean,static,false,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-uptodate_filaments,,,project_settings.config,Text list,empty,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
-uptodate_settings,,,project_settings.config,Text list,empty,,banned_preset_internal,预设系统内部,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+uptodate,,,project_settings.config,Boolean,static,false,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+uptodate_filaments,,,project_settings.config,Text list,empty,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
+uptodate_settings,,,project_settings.config,Text list,empty,,banned_preset_internal,预设系统内部,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 upward_compatible_machine,,,project_settings.config,Text list,empty,,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 use_firmware_retraction,,,project_settings.config,Boolean,static,false,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 use_relative_e_distances,,,project_settings.config,Boolean,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-used_filament,,,project_settings.config,Float,unknown,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+used_filament,,,project_settings.config,Float,unknown,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 wall_direction,,,project_settings.config,Choice,static,WallDirection::Auto,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 wall_distribution_count,,,project_settings.config,Integer,static,1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 wall_filament,,,project_settings.config,Integer,static,1,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
@@ -810,9 +810,9 @@ wipe_tower_y,,,project_settings.config,Float list,static,220,whitelist_candidate
 wiping_volumes_extruders,,,project_settings.config,Float list,static,"70, 70, 70, 70, 70, 70, 70, 70, 70, 70",whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 xy_contour_compensation,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 xy_hole_compensation,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-year,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,草案六类禁入；随规范定稿确认,
+year,,,project_settings.config,Integer,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,
 z_hop,,,project_settings.config,Float list,static,0.4,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 z_hop_types,,,project_settings.config,Choice list,static,ZHopType::zhtSlope,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 z_hop_when_prime,,,project_settings.config,Boolean list,static,true,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
 z_offset,,,project_settings.config,Float,static,0,whitelist_candidate,落盘字段,true,true,static,,全部,approved,2026-11-27 白名单整体批准：允许写入,；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）
-zhop,,,project_settings.config,Float,none,,banned_runtime,运行时派生状态,false,true,static,,,banned_draft,域归属更正（2026-11-27 Q2）：SlicingStatesConfigDef 占位符变量，非用户设置；不落盘,
+zhop,,,project_settings.config,Float,none,,banned_runtime,运行时派生状态,false,true,static,,,rejected,2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单,

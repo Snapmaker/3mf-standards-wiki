@@ -46,27 +46,27 @@
   },
   "stats": {
     "total_keys": 817,
-    "whitelist_candidates": 584,
+    "whitelist_candidates": 586,
     "whitelist_approved": 584,
-    "banned_total": 233,
+    "banned_total": 231,
     "banned_pending_review": 0,
     "source_defined_and_observed": 554,
     "observed_without_source_definition": 30,
     "by_category": {
-      "whitelist_candidate": 584,
+      "whitelist_candidate": 586,
       "banned_sla": 79,
       "banned_cli": 64,
       "banned_runtime": 54,
       "banned_gui_deprecated": 10,
-      "banned_preset_internal": 19,
+      "banned_preset_internal": 17,
       "banned_host_credentials": 7
     },
     "by_approval": {
-      "pending": 0,
+      "pending": 2,
       "pending_review": 0,
-      "banned_draft": 216,
+      "banned_draft": 0,
       "approved": 584,
-      "rejected": 17
+      "rejected": 231
     },
     "by_definition_source": {
       "static": 787,
@@ -85,7 +85,7 @@
     },
     "pages": {
       "whitelist_with_page": 507,
-      "whitelist_without_page": 77
+      "whitelist_without_page": 79
     }
   },
   "whitelist_candidate_keys": [
@@ -133,6 +133,8 @@
     "change_extrusion_role_gcode",
     "change_filament_gcode",
     "close_fan_the_first_x_layers",
+    "compatible_machine_expression_group",
+    "compatible_process_expression_group",
     "complete_print_exhaust_fan_speed",
     "cool_plate_temp",
     "cool_plate_temp_initial_layer",
@@ -689,9 +691,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "accel_to_decel_enable",
@@ -956,9 +958,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "allow_multicolor_oneplate",
@@ -974,9 +976,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "allow_newer_file",
@@ -992,9 +994,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "allow_rotations",
@@ -1010,9 +1012,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "alternate_extra_wall",
@@ -1049,9 +1051,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "arrange",
@@ -1067,9 +1069,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "assemble",
@@ -1085,9 +1087,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "autosave",
@@ -1142,9 +1144,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "bbl_calib_mark_logo",
@@ -1370,9 +1372,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "bottle_volume",
@@ -1388,9 +1390,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "bottle_weight",
@@ -1406,9 +1408,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "bottom_shell_layers",
@@ -1799,9 +1801,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "chamber_temperature",
@@ -1880,9 +1882,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "close_fan_the_first_x_layers",
@@ -1913,15 +1915,16 @@
       "type": "Text list",
       "default_status": "empty",
       "default_value": "",
-      "category": "banned_preset_internal",
+      "category": "whitelist_candidate",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "pending",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者裁决（B7 3.7a）：转白名单候选——源码注释明言会写入 project_file（PrintConfig.cpp:1509-1514），full_fff_config 非空时注入（与 inherits_group 同一预设同步载体机制）；7 样本未观测，保持 pending 待批准",
+      "note": "预设同步载体（compatible_*_condition 的累积注入）；非用户设置；结构上可写入 project_settings"
     },
     {
       "key": "compatible_printers",
@@ -1937,9 +1940,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "compatible_printers_condition",
@@ -1955,9 +1958,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "compatible_prints",
@@ -1973,9 +1976,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "compatible_prints_condition",
@@ -1991,9 +1994,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "compatible_process_expression_group",
@@ -2003,15 +2006,16 @@
       "type": "Text list",
       "default_status": "empty",
       "default_value": "",
-      "category": "banned_preset_internal",
+      "category": "whitelist_candidate",
       "sample_observed": false,
       "source_defined": true,
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "pending",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者裁决（B7 3.7a）：转白名单候选——源码注释明言会写入 project_file（PrintConfig.cpp:1509-1514），full_fff_config 非空时注入（与 inherits_group 同一预设同步载体机制）；7 样本未观测，保持 pending 待批准",
+      "note": "预设同步载体（compatible_*_condition 的累积注入）；非用户设置；结构上可写入 project_settings"
     },
     {
       "key": "complete_print_exhaust_fan_speed",
@@ -2048,9 +2052,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "convert_unit",
@@ -2066,9 +2070,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "cool_plate_temp",
@@ -2168,9 +2172,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "counterbore_hole_bridging",
@@ -2228,9 +2232,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "current_object_idx",
@@ -2246,9 +2250,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "cut",
@@ -2264,9 +2268,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "cut_grid",
@@ -2282,9 +2286,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "cut_x",
@@ -2300,9 +2304,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "cut_y",
@@ -2318,9 +2322,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "datadir",
@@ -2336,9 +2340,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "day",
@@ -2354,9 +2358,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "debug",
@@ -2372,9 +2376,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "default_acceleration",
@@ -2537,9 +2541,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "default_sla_print_profile",
@@ -2555,9 +2559,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "delta_temperature",
@@ -2720,9 +2724,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "display_mirror_x",
@@ -2738,9 +2742,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "display_mirror_y",
@@ -2756,9 +2760,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "display_orientation",
@@ -2774,9 +2778,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "display_pixels_x",
@@ -2792,9 +2796,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "display_pixels_y",
@@ -2810,9 +2814,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "display_width",
@@ -2828,9 +2832,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "dithering_local_z_direct_multicolor",
@@ -3014,9 +3018,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "downward_settings",
@@ -3032,9 +3036,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "draft_shield",
@@ -3071,9 +3075,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "during_print_exhaust_fan_speed",
@@ -3110,9 +3114,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "e_restart_extra",
@@ -3128,9 +3132,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "e_retracted",
@@ -3146,9 +3150,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "elefant_foot_compensation",
@@ -3206,9 +3210,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "emit_machine_limits_to_gcode",
@@ -3455,9 +3459,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "enforce_support_layers",
@@ -3536,9 +3540,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "ensure_vertical_shell_thickness",
@@ -3596,9 +3600,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "export_amf",
@@ -3614,9 +3618,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "export_gcode",
@@ -3632,9 +3636,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "export_obj",
@@ -3650,9 +3654,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "export_settings",
@@ -3668,9 +3672,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "export_sla",
@@ -3686,9 +3690,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "export_slicedata",
@@ -3704,9 +3708,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "export_stl",
@@ -3722,9 +3726,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "export_stls",
@@ -3740,9 +3744,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "export_svg",
@@ -3758,9 +3762,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "exposure_time",
@@ -3776,9 +3780,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "extra_loading_move",
@@ -3857,9 +3861,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "extruded_volume_total",
@@ -3875,9 +3879,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "extruded_weight",
@@ -3893,9 +3897,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "extruded_weight_total",
@@ -3911,9 +3915,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "extruder",
@@ -3929,9 +3933,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "extruder_clearance_height_to_lid",
@@ -4073,9 +4077,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "fan_cooling_layer_time",
@@ -4217,9 +4221,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "filament_colour",
@@ -4445,9 +4449,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "filament_flow_ratio",
@@ -4826,9 +4830,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "filament_ramming_parameters",
@@ -5560,9 +5564,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "first_layer_print_max",
@@ -5578,9 +5582,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "first_layer_print_min",
@@ -5596,9 +5600,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "first_layer_print_sequence",
@@ -5635,9 +5639,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "first_layer_sequence_choice",
@@ -6007,9 +6011,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "gap_fill_target",
@@ -6232,9 +6236,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：SlicingStatesConfigDef 占位符变量，非用户设置；不落盘"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "has_wipe_tower",
@@ -6250,9 +6254,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "head_wrap_detect_zone",
@@ -6289,9 +6293,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "help_fff",
@@ -6307,9 +6311,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "help_sla",
@@ -6325,9 +6329,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "high_current_on_filament_swap",
@@ -6427,9 +6431,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "hollowing_enable",
@@ -6445,9 +6449,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "hollowing_min_thickness",
@@ -6463,9 +6467,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "hollowing_quality",
@@ -6481,9 +6485,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "host_type",
@@ -6562,9 +6566,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "idle_temperature",
@@ -6601,9 +6605,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "independent_support_layer_height",
@@ -6850,9 +6854,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "inherits",
@@ -6868,9 +6872,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "inherits_group",
@@ -6907,9 +6911,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "initial_extruder",
@@ -6925,9 +6929,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "initial_filament_type",
@@ -6943,9 +6947,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "initial_layer_acceleration",
@@ -6982,9 +6986,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：SLAMaterialConfig 成员（SLA 域）；FFF 走 initial_layer_print_height"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "initial_layer_infill_speed",
@@ -7147,9 +7151,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "inner_wall_acceleration",
@@ -7249,9 +7253,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "interface_shells",
@@ -7771,9 +7775,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "is_infill_first",
@@ -7894,9 +7898,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "layer_z",
@@ -7912,9 +7916,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "line_width",
@@ -7951,9 +7955,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "load_assemble_list",
@@ -7969,9 +7973,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "load_custom_gcodes",
@@ -7987,9 +7991,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "load_defaultfila",
@@ -8005,9 +8009,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "load_filament_ids",
@@ -8023,9 +8027,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "load_filaments",
@@ -8041,9 +8045,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "load_settings",
@@ -8059,9 +8063,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "load_slicedata",
@@ -8077,9 +8081,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "local_z_wipe_tower_purge_lines",
@@ -8704,9 +8708,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "makerlab_version",
@@ -8722,9 +8726,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "manual_filament_change",
@@ -8761,9 +8765,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "material_correction",
@@ -8779,9 +8783,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "material_correction_x",
@@ -8797,9 +8801,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "material_correction_y",
@@ -8815,9 +8819,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "material_correction_z",
@@ -8833,9 +8837,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "material_density",
@@ -8851,9 +8855,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "material_print_speed",
@@ -8869,9 +8873,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "material_type",
@@ -8887,9 +8891,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "material_vendor",
@@ -8905,9 +8909,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "max_bridge_length",
@@ -8944,9 +8948,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "max_initial_exposure_time",
@@ -8962,9 +8966,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "max_layer_height",
@@ -9001,9 +9005,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "max_resonance_avoidance_speed",
@@ -9103,9 +9107,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "metadata_value",
@@ -9121,9 +9125,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "min_bead_width",
@@ -9160,9 +9164,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "min_feature_size",
@@ -9199,9 +9203,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "min_layer_height",
@@ -9280,9 +9284,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "min_skirt_length",
@@ -9361,9 +9365,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "mixed_color_layer_height_a",
@@ -9673,9 +9677,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "mstpp",
@@ -9691,9 +9695,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "mtcpp",
@@ -9709,9 +9713,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "no_check",
@@ -9727,9 +9731,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "normal_print_time",
@@ -9745,9 +9749,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "normative_check",
@@ -9763,9 +9767,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "notes",
@@ -10014,9 +10018,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "num_instances",
@@ -10032,9 +10036,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "num_objects",
@@ -10050,9 +10054,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "num_printing_extruders",
@@ -10068,9 +10072,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "only_one_wall_first_layer",
@@ -10149,9 +10153,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "other_layers_print_sequence",
@@ -10311,9 +10315,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "outputdir",
@@ -10329,9 +10333,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "overhang_1_4_speed",
@@ -10536,9 +10540,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pad_around_object_everywhere",
@@ -10554,9 +10558,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pad_brim_size",
@@ -10572,9 +10576,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pad_enable",
@@ -10590,9 +10594,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pad_max_merge_distance",
@@ -10608,9 +10612,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pad_object_connector_penetration",
@@ -10626,9 +10630,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pad_object_connector_stride",
@@ -10644,9 +10648,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pad_object_connector_width",
@@ -10662,9 +10666,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pad_object_gap",
@@ -10680,9 +10684,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pad_wall_height",
@@ -10698,9 +10702,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pad_wall_slope",
@@ -10716,9 +10720,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pad_wall_thickness",
@@ -10734,9 +10738,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "parking_pos_retraction",
@@ -10815,9 +10819,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pipe",
@@ -10833,9 +10837,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "position",
@@ -10851,9 +10855,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "post_process",
@@ -10995,9 +10999,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "preset_names",
@@ -11013,9 +11017,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "pressure_advance",
@@ -11157,9 +11161,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "print_bed_min",
@@ -11175,9 +11179,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "print_bed_size",
@@ -11193,9 +11197,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "print_compatible_printers",
@@ -11312,9 +11316,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "print_sequence",
@@ -11372,9 +11376,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "printable_area",
@@ -11497,9 +11501,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "printer_settings_id",
@@ -11757,9 +11761,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "process_flow_support",
@@ -12052,9 +12056,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "relative_correction_x",
@@ -12070,9 +12074,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "relative_correction_y",
@@ -12088,9 +12092,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "relative_correction_z",
@@ -12106,9 +12110,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "repair",
@@ -12124,9 +12128,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "repetitions",
@@ -12142,9 +12146,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "required_nozzle_HRC",
@@ -12496,9 +12500,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "rotate_x",
@@ -12514,9 +12518,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "rotate_y",
@@ -12532,9 +12536,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "scale",
@@ -12550,9 +12554,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "scale_to_fit",
@@ -12568,9 +12572,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "scan_first_layer",
@@ -12880,9 +12884,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "silent_mode",
@@ -12919,9 +12923,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "single_extruder_multi_material",
@@ -12979,9 +12983,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "single_loop_draft_shield",
@@ -13123,9 +13127,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "skip_objects",
@@ -13141,9 +13145,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：原 GUI 废弃候选，实为 CLI 域；CLI 参数不进 project_settings"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "skirt_distance",
@@ -13285,9 +13289,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "sla_print_settings_id",
@@ -13303,9 +13307,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "slice",
@@ -13321,9 +13325,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "slice_closing_radius",
@@ -13465,9 +13469,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "slowdown_for_curled_perimeters",
@@ -13921,9 +13925,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "staggered_inner_seams",
@@ -14086,9 +14090,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_base_height",
@@ -14104,9 +14108,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_base_pattern",
@@ -14164,9 +14168,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_bottom_interface_spacing",
@@ -14224,9 +14228,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_chamber_temp_control",
@@ -14263,9 +14267,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_critical_regions_only",
@@ -14344,9 +14348,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_head_penetration",
@@ -14362,9 +14366,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_head_width",
@@ -14380,9 +14384,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_interface_bottom_layers",
@@ -14692,9 +14696,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_max_bridges_on_pillar",
@@ -14710,9 +14714,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_max_pillar_link_distance",
@@ -14728,9 +14732,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_multi_bed_types",
@@ -14767,9 +14771,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_object_first_layer_gap",
@@ -14848,9 +14852,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_pillar_diameter",
@@ -14866,9 +14870,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_pillar_widening_factor",
@@ -14884,9 +14888,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_points_density_relative",
@@ -14902,9 +14906,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_points_minimal_distance",
@@ -14920,9 +14924,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_remove_small_overhang",
@@ -14959,9 +14963,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "support_speed",
@@ -15103,9 +15107,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "sw_renderer",
@@ -15121,9 +15125,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "symmetric_infill_y_axis",
@@ -15469,9 +15473,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "tool_change_temprature_wait",
@@ -15718,9 +15722,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "total_layer_count",
@@ -15736,9 +15740,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "total_toolchanges",
@@ -15754,9 +15758,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "total_weight",
@@ -15772,9 +15776,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "total_wipe_tower_cost",
@@ -15790,9 +15794,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "total_wipe_tower_filament",
@@ -15808,9 +15812,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "travel_acceleration",
@@ -16243,9 +16247,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "uptodate_filaments",
@@ -16261,9 +16265,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "uptodate_settings",
@@ -16279,9 +16283,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "upward_compatible_machine",
@@ -16360,9 +16364,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "wall_direction",
@@ -17050,9 +17054,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "草案六类禁入；随规范定稿确认"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     },
     {
       "key": "z_hop",
@@ -17152,9 +17156,9 @@
       "definition_source": "static",
       "observed_versions": [],
       "applicable_versions": [],
-      "approval": "banned_draft",
+      "approval": "rejected",
       "page": null,
-      "approval_note": "域归属更正（2026-11-27 Q2）：SlicingStatesConfigDef 占位符变量，非用户设置；不落盘"
+      "approval_note": "2026-12-02 维护者按类确认禁入（B7）：维持禁入、不进入 project_settings 白名单"
     }
   ]
 }

@@ -321,9 +321,13 @@ def validate_records(records: list[FieldRecord]) -> None:
 
     for r in records:
         where = f'key {r.key}'
-        if r.sample_observed != (r.category == 'whitelist_candidate'):
+        # Whitelist candidates are normally sample-observed, but a structurally
+        # written key may be whitelisted before the samples exercise it (B7 3.7a:
+        # compatible_*_expression_group). Such candidates must stay `pending` --
+        # the approved=>sample_observed rule below enforces that.
+        if r.category != 'whitelist_candidate' and r.sample_observed:
             raise DictionaryError(
-                f'{where}: sample_observed must be true exactly for whitelist_candidate')
+                f'{where}: sample_observed must be false for banned categories')
 
         if r.category == 'whitelist_candidate':
             if r.approval not in ('pending', 'approved'):
