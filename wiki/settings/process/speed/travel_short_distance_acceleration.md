@@ -5,7 +5,7 @@
 
 ---
 
-[Mode](../../../general_settings/option_mode.md): `Developer`.  
+[Mode](../../../general_settings/option_mode.md): `Develop`.  
 [Variable](../../../developer_reference/built_in_placeholders_variables.md): `travel_short_distance_acceleration`.  
 [Type](../../../general_settings/option_type.md#list-types): `Float list`.  
 [Default](../../../general_settings/option_type.md#default-value): `250`.  

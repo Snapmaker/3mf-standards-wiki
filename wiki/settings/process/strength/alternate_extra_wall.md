@@ -11,7 +11,7 @@
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--alternate-extra-wall=1`.  
 
 This setting adds an extra wall to every other layer. This way the infill gets wedged vertically between the walls, resulting in stronger prints.  
-This option doesn't work well when Ensure vertical shell thickness is set to **All**; when both are enabled, OrcaSlicer offers to change it to **Moderate**.  
+This option doesn't work well when Ensure vertical shell thickness is set to **All**; when both are enabled, Snapmaker Orca offers to change it to **Moderate**.  
 
 > [!WARNING]
 > It's not recommended to use this option with:

@@ -74,7 +74,7 @@
       "group": "Filament",
       "ui_block": "Basic information",
       "ui_label": "Required nozzle HRC",
-      "mode": "Developer",
+      "mode": "Develop",
       "variable": "required_nozzle_HRC",
       "type": "Integer list",
       "default": "0",

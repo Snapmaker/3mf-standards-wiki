@@ -14,5 +14,5 @@ You can put your notes regarding this process profile here.
 They are added as a comment to the configuration block of the G-code.
 
 ```gcode
-; notes = Sliced with OrcaSlicer, the best slicer.
+; notes = Sliced with Snapmaker Orca, the best slicer.
 ```

@@ -10,4 +10,4 @@
 [Default](../../../general_settings/option_type.md#default-value): `true`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--precise-outer-wall=1`.  
 
-The 'Precise Wall' is a distinctive feature introduced by OrcaSlicer, aimed at improving the dimensional accuracy of prints and minimizing layer inconsistencies by slightly increasing the spacing between the outer wall and the inner wall when printing in [Inner/Outer wall order](../../process/quality/wall_sequence.md).
+The 'Precise Wall' is a distinctive feature introduced by Snapmaker Orca, aimed at improving the dimensional accuracy of prints and minimizing layer inconsistencies by slightly increasing the spacing between the outer wall and the inner wall when printing in [Inner/Outer wall order](../../process/quality/wall_sequence.md).

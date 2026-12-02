@@ -14,4 +14,4 @@
 This option determines the additional distance by which the adaptive bed mesh area should be expanded in the XY directions.
 
 > [!NOTE]
-> Klipper users: OrcaSlicer will adjust adaptive bed mesh area according to the margin. It is recommended to set the margin to 0 in Klipper config or pass 0 when calling BED_MESH_CALIBRATE command(please refer to the example below).
+> Klipper users: Snapmaker Orca will adjust adaptive bed mesh area according to the margin. It is recommended to set the margin to 0 in Klipper config or pass 0 when calling BED_MESH_CALIBRATE command(please refer to the example below).

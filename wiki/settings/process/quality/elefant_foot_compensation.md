@@ -22,7 +22,7 @@ This feature compensates for the "elephant foot" effect, which occurs when the f
 
 ![elephant-foot](../../../images/precision/elephant-foot.svg)
 
-To mitigate this effect, OrcaSlicer allows you to specify a positive distance by which the first layer is shrunk, decreasing linearly over the specified number of layers. This adjustment effectively reduces the width of the first few layers, helping to achieve a more accurate final print size.
+To mitigate this effect, Snapmaker Orca allows you to specify a positive distance by which the first layer is shrunk, decreasing linearly over the specified number of layers. This adjustment effectively reduces the width of the first few layers, helping to achieve a more accurate final print size.
 
 The compensation is only applied when the object is printed directly on the build plate. It is skipped when a [raft](../../process/support/raft_layers.md) is used.
 

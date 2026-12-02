@@ -4,7 +4,7 @@
 
 ---
 
-[Mode](../../../general_settings/option_mode.md): `Developer`.  
+[Mode](../../../general_settings/option_mode.md): `Develop`.  
 [Variable](../../../developer_reference/built_in_placeholders_variables.md): `preheat_steps`.  
 [Type](../../../general_settings/option_type.md#integer-float-percentage): `Integer`.  
 [Default](../../../general_settings/option_type.md#default-value): `1`.  

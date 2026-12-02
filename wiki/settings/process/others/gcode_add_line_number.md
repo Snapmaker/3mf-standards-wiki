@@ -4,7 +4,7 @@
 
 ---
 
-[Mode](../../../general_settings/option_mode.md): `Developer`.  
+[Mode](../../../general_settings/option_mode.md): `Develop`.  
 [Variable](../../../developer_reference/built_in_placeholders_variables.md): `gcode_add_line_number`.  
 [Type](../../../general_settings/option_type.md#boolean): `Boolean`.  
 [Default](../../../general_settings/option_type.md#default-value): `0`.  
