@@ -11,10 +11,12 @@
 | `wiki/specification/3mf/` | 现有 | 3MF 文件格式专题：`3mf_standard.md` 为工程文件规范正文；`project_settings_config.md`、`model_settings_config.md`、`3mf_version_management.md` 为配套文档 |
 | `wiki/specification/gcode.3mf/` | 现有 | gcode.3mf 嵌入式格式专题：`gcode_3mf_standard.md` 容器规范、`gcode_standard.md` G-code 文件规范、`gcode_3mf_interaction_fields.md` 两端交互字段对照 |
 | `wiki/images/` | 按需建 | wiki 图片集中存放，按主题建子目录 |
-| `wiki/settings/printer/` `wiki/settings/filament/` `wiki/settings/process/` | 现有 | 设置参数每键一文档。子目录名按软件 UI 三个设置标签页（Printer/Filament/Process）命名，对应上游 wiki 的 `printer_settings`/`material_settings`/`print_settings` |
+| `wiki/settings/printer/` `wiki/settings/filament/` `wiki/settings/process/` | 现有 | 设置参数每键一文档。子目录名按软件 UI 三个设置标签页（Printer/Filament/Process）命名，对应上游 wiki 的 `printer_settings`/`material_settings`/`print_settings`。跨键主题页用 `_reference.md` 后缀放在对应分组目录，只讲一组参数的配合关系，不是键页、不进入字段字典 |
 | `wiki/preset/` | 现有 | 预设体系文档：命名与继承规范，耗材/工艺/打印机预设文件格式标准 |
 | `wiki/general_settings/` `wiki/cli/` `wiki/developer_reference/` | 现有（支撑页） | 键页元数据支撑页（`option_mode` / `option_type` / `built_in_placeholders_variables` / `cli_mode`，2026-11-19 自上游移植并修订）；其余内容随软件完整文档阶段扩充，**目录名与上游 OrcaSlicer wiki 一致** |
+| `wiki/user_profiles/` | 预留 | 用户配置目录、配置迁移与云端配置说明，**目录名与上游 OrcaSlicer wiki 一致** |
 | `wiki/print_prepare/` `wiki/calibration/` `wiki/guides/` `wiki/releases/` | 预留 | 软件完整文档阶段启用，**目录名与上游 OrcaSlicer wiki 一致**，便于对照迁移 |
+| `wiki/design/` `wiki/plugins/` `wiki/speed_dial/` `wiki/publishing_3mf/` | 预留（当前 fork 未包含） | 上游 OrcaSlicer 已有、Snapmaker Orca 当前版本无对应功能；待上游基线升级并确认功能后再启用，目录名保持与上游一致 |
 
 仓库级目录：`tools/kb_index/` 放 Agent 索引生成器、字段字典源数据与维护者元数据（`search_terms.json`、`spec_meta.json`、`field_dictionary.csv`）；`index/` 放生成产物 `kb_index.json`、`field_dictionary.json`。两者不进 wiki 正文，发布约定与 wiki 相同。
 
@@ -22,6 +24,7 @@
 
 - 文件名全小写 `snake_case`：`[a-z0-9]` 单词以 `_` 连接（如 `project_settings_config.md`）
 - 同一专题的页面带组前缀（3MF 专题统一 `3mf_` 前缀；配置文件专题页按文件名命名，如 `project_settings_config.md`；校准类可用 `_calib` 后缀，参照上游）
+- 设置主题页（跨键导读）用 `_reference` 后缀，例如 `infill_patterns_reference.md`，放在对应分组目录；键页仍用纯键名，两者不混用
 - 文件名保持全局唯一（不只在同目录内唯一），为将来迁 GitHub Wiki / mkdocs 扁平 URL 留余地
 - 文件名用英文，正文用中文
 - 正文引用变量、CLI 参数、预设字段时保留原始拼写（如 `required_nozzle_HRC`、`--required-nozzle-HRC`）；文件名、URL、索引键保持全小写，检索不区分大小写
