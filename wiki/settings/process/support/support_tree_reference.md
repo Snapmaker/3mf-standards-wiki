@@ -54,7 +54,7 @@ The three interact. The distance decides how many branches start near the overha
 
 [`tree_support_wall_count`](tree_support_wall_count.md) sets the number of support wall loops around the branches, from 0 to 2; 0 means auto. More loops add more wall material around the branches.
 
-[`tree_support_adaptive_layer_height`](tree_support_adaptive_layer_height.md) lets Snapmaker Orca calculate the tree support layer height automatically, except for the first layer; it is on by default. It belongs to the Slim/Strong/Hybrid key set.
+[`tree_support_adaptive_layer_height`](tree_support_adaptive_layer_height.md) is visible for the Slim/Strong/Hybrid styles and is on by default, but in the current Snapmaker Orca version support layer planning does not read it. The actual adaptive support layers are controlled by [Independent support layer height](independent_support_layer_height.md): when it is off, support follows the object layers; when it is on, the space between contact layers is divided into equal support layers within the allowed layer-height limits. See the key page for the details.
 
 ## Build-plate adhesion
 

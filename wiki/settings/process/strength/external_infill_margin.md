@@ -1,7 +1,6 @@
 # external_infill_margin
 
 > Location: Process → Strength → Infill → Anchor solid infill by X mm
-> Status: placeholder — to be completed.
 
 ---
 
@@ -13,14 +12,15 @@
 [Range](../../../general_settings/option_type.md#range): `≥ 0`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--external-infill-margin=1`.  
 
-This parameter grows the top/bottom/solid layers by the specified mm to anchor them into the sparse infill and support the perimeters above. Can be a % of the width of the perimeters.
+Grows the top, bottom and internal solid infill areas outward by the given margin, so that solid infill reaches into the neighboring sparse infill. This anchors solid infill into the sparse infill and supports the walls printed above the edge of a solid area.
 
-A % value is [`line_width`](../quality/line_width.md).
+The value can be a length in millimeters or a percentage. A percentage is derived from the combined width of the walls (perimeters), so the effective margin grows with the wall count and their line width. It is not a percentage of [`line_width`](../quality/line_width.md) or of the sparse infill line width.
 
-## Notes
+An empty value (or `0`) does not switch the feature off: top and bottom surfaces fall back to a built-in margin derived from the wall width, while internal solid infill receives no extra growth. Enter an explicit value to set the margin yourself.
 
-Expands the top/bottom/solid infill layers outward by the given millimeters (or a percentage of line width), anchoring solid infill into the sparse infill to better support the outer walls above. Empty means no expansion.
+Snapmaker Orca does not publish a recommended value for this setting. Check the result in Preview: the Top surface, Bottom surface and Internal solid infill line types show how far solid infill extends into the surrounding sparse infill. A margin that is too small leaves the solid infill weakly anchored; a margin that is too large converts much of the surrounding sparse infill into solid infill and adds print time and material use.
 
-Difference from [`infill_anchor`](infill_anchor.md): the latter controls how far sparse-infill line ends anchor into inner walls; this key controls how far solid infill expands outward.
-
-<!-- TODO: recommended values, impact on top-surface quality -->
+> [!NOTE]
+> Do not confuse this with [`infill_anchor`](infill_anchor.md) and [`infill_anchor_max`](infill_anchor_max.md). Those settings control how far an individual sparse infill line may run into the inner wall; this setting enlarges the solid infill areas themselves. The settings are independent.
+>
+> In custom G-code, the `{external_infill_margin}` placeholder is the exception: there a percentage is resolved against `line_width`, unlike during slicing.
