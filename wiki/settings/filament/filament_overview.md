@@ -11,7 +11,7 @@
 - ✅ [`filament_is_support`](filament/filament_is_support.md) (Basic information)
 - ✅ [`required_nozzle_HRC`](filament/required_nozzle_hrc.md) (Basic information)
 - ✅ [`default_filament_colour`](filament/default_filament_colour.md) (Basic information)
-- 🚧 [`filament_colour`](filament/filament_colour.md) (Basic information; edited via the filament color swatch in the left panel)
+- ✅ [`filament_colour`](filament/filament_colour.md) (Basic information; edited via the filament color swatch in the left panel)
 - ✅ [`filament_diameter`](filament/filament_diameter.md) (Basic information)
 - ✅ [`filament_density`](filament/filament_density.md) (Basic information)
 - ✅ [`filament_shrink`](filament/filament_shrink.md) (Basic information)
@@ -24,8 +24,8 @@
 - ✅ [`filament_tower_interface_print_temp`](filament/filament_tower_interface_print_temp.md) (Basic information)
 - ✅ [`filament_tower_ironing_area`](filament/filament_tower_ironing_area.md) (Basic information)
 - ✅ [`filament_adhesiveness_category`](filament/filament_adhesiveness_category.md) (Basic information)
-- 🚧 [`nozzle_temperature_range_low`](filament/nozzle_temperature_range_low.md) (Basic information)
-- 🚧 [`nozzle_temperature_range_high`](filament/nozzle_temperature_range_high.md) (Basic information)
+- ✅ [`nozzle_temperature_range_low`](filament/nozzle_temperature_range_low.md) (Basic information)
+- ✅ [`nozzle_temperature_range_high`](filament/nozzle_temperature_range_high.md) (Basic information)
 - ✅ [`pellet_flow_coefficient`](filament/pellet_flow_coefficient.md) (Flow ratio and Pressure Advance)
 - ✅ [`filament_flow_ratio`](filament/filament_flow_ratio.md) (Flow ratio and Pressure Advance)
 - ✅ [`enable_pressure_advance`](filament/enable_pressure_advance.md) (Flow ratio and Pressure Advance)
@@ -51,7 +51,7 @@
 - ✅ [`textured_plate_temp_initial_layer`](filament/textured_plate_temp_initial_layer.md) (Bed temperature)
 - ✅ [`textured_plate_temp`](filament/textured_plate_temp.md) (Bed temperature)
 - ✅ [`graphic_effect_plate_temp_initial_layer`](filament/graphic_effect_plate_temp_initial_layer.md) (Bed temperature)
-- 🚧 [`graphic_effect_plate_temp`](filament/graphic_effect_plate_temp.md) (Bed temperature)
+- ✅ [`graphic_effect_plate_temp`](filament/graphic_effect_plate_temp.md) (Bed temperature)
 - ✅ [`filament_max_volumetric_speed`](filament/filament_max_volumetric_speed.md) (Volumetric speed limitation)
 
 ## Cooling (`cooling/`)
@@ -72,7 +72,7 @@
 - 🚧 [`cooling_perimeter_transition_distance`](cooling/cooling_perimeter_transition_distance.md) (Part cooling fan)
 - ✅ [`enable_overhang_bridge_fan`](cooling/enable_overhang_bridge_fan.md) (Part cooling fan)
 - ✅ [`overhang_fan_threshold`](cooling/overhang_fan_threshold.md) (Part cooling fan)
-- 🚧 [`overhang_threshold_participating_cooling`](cooling/overhang_threshold_participating_cooling.md) (Part cooling fan)
+- ✅ [`overhang_threshold_participating_cooling`](cooling/overhang_threshold_participating_cooling.md) (Part cooling fan)
 - ✅ [`overhang_fan_speed`](cooling/overhang_fan_speed.md) (Part cooling fan)
 - ✅ [`internal_bridge_fan_speed`](cooling/internal_bridge_fan_speed.md) (Part cooling fan)
 - ✅ [`support_material_interface_fan_speed`](cooling/support_material_interface_fan_speed.md) (Part cooling fan)
@@ -83,6 +83,8 @@
 - ✅ [`complete_print_exhaust_fan_speed`](cooling/complete_print_exhaust_fan_speed.md) (Exhaust fan)
 
 ## Setting Overrides (`setting_overrides/`)
+
+> Topic page: [Setting overrides reference](setting_overrides/setting_overrides_reference.md)
 
 - ✅ [`filament_retraction_length`](setting_overrides/filament_retraction_length.md) (Retraction)
 - ✅ [`filament_z_hop`](setting_overrides/filament_z_hop.md) (Retraction)
@@ -135,6 +137,6 @@
 
 ## Notes (`notes/`)
 
-- 🚧 [`filament_notes`](notes/filament_notes.md) (Notes)
+- ✅ [`filament_notes`](notes/filament_notes.md) (Notes)
 
 111 keys total: 102 copied / 9 placeholders / 0 cross-references.

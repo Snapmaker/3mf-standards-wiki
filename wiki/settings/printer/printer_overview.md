@@ -71,7 +71,7 @@
 - ✅ [`machine_load_filament_time`](multimaterial/machine_load_filament_time.md) (Advanced)
 - ✅ [`machine_unload_filament_time`](multimaterial/machine_unload_filament_time.md) (Advanced)
 - ✅ [`machine_tool_change_time`](multimaterial/machine_tool_change_time.md) (Advanced)
-- 🚧 [`tool_change_temprature_wait`](multimaterial/tool_change_temprature_wait.md) (Advanced)
+- ✅ [`tool_change_temprature_wait`](multimaterial/tool_change_temprature_wait.md) (Advanced)
 
 ## Extruder N (`extruder/`)
 
@@ -90,12 +90,12 @@
 - ✅ [`retract_before_wipe`](extruder/retract_before_wipe.md) (Retraction)
 - ✅ [`retract_length_toolchange`](extruder/retract_length_toolchange.md) (Retraction when switching material)
 - ✅ [`retract_restart_extra_toolchange`](extruder/retract_restart_extra_toolchange.md) (Retraction when switching material)
-- 🚧 [`long_retractions_when_cut`](extruder/long_retractions_when_cut.md) (Retraction when switching material)
-- 🚧 [`retraction_distances_when_cut`](extruder/retraction_distances_when_cut.md) (Retraction when switching material)
+- ✅ [`long_retractions_when_cut`](extruder/long_retractions_when_cut.md) (Retraction when switching material)
+- ✅ [`retraction_distances_when_cut`](extruder/retraction_distances_when_cut.md) (Retraction when switching material)
 - ✅ [`retract_lift_enforce`](extruder/retract_lift_enforce.md) (Z-Hop)
 - ✅ [`z_hop_types`](extruder/z_hop_types.md) (Z-Hop)
 - ✅ [`z_hop`](extruder/z_hop.md) (Z-Hop)
-- 🚧 [`z_hop_when_prime`](extruder/z_hop_when_prime.md) (Z-Hop)
+- ✅ [`z_hop_when_prime`](extruder/z_hop_when_prime.md) (Z-Hop)
 - ✅ [`travel_slope`](extruder/travel_slope.md) (Z-Hop)
 - ✅ [`retract_lift_above`](extruder/retract_lift_above.md) (Z-Hop)
 - ✅ [`retract_lift_below`](extruder/retract_lift_below.md) (Z-Hop)
@@ -125,6 +125,6 @@
 
 ## Notes (`notes/`)
 
-- 🚧 [`printer_notes`](notes/printer_notes.md) (Notes)
+- ✅ [`printer_notes`](notes/printer_notes.md) (Notes)
 
 104 keys total: 96 copied / 8 placeholders.

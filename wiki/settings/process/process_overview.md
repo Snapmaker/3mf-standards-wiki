@@ -95,7 +95,7 @@
 
 ## Strength (`strength/`)
 
-> Topic page: [Infill patterns reference](strength/infill_patterns_reference.md)
+> Topic pages: [Infill patterns reference](strength/infill_patterns_reference.md) · [Infill rotation reference](strength/infill_rotation_reference.md)
 
 - ✅ [`wall_loops`](strength/wall_loops.md) (Walls)
 - ✅ [`alternate_extra_wall`](strength/alternate_extra_wall.md) (Walls)
@@ -183,7 +183,7 @@
 - ✅ [`first_layer_travel_acceleration`](speed/first_layer_travel_acceleration.md) (Acceleration)
 - ✅ [`top_surface_acceleration`](speed/top_surface_acceleration.md) (Acceleration)
 - ✅ [`travel_acceleration`](speed/travel_acceleration.md) (Acceleration)
-- 🚧 [`travel_short_distance_acceleration`](speed/travel_short_distance_acceleration.md) (Acceleration)
+- ✅ [`travel_short_distance_acceleration`](speed/travel_short_distance_acceleration.md) (Acceleration)
 - ✅ [`accel_to_decel_enable`](speed/accel_to_decel_enable.md) (Acceleration)
 - ✅ [`accel_to_decel_factor`](speed/accel_to_decel_factor.md) (Acceleration)
 - ✅ [`default_jerk`](speed/default_jerk.md) (Jerk(XY))
@@ -200,6 +200,8 @@
 - ✅ [`extrusion_rate_smoothing_external_perimeter_only`](speed/extrusion_rate_smoothing_external_perimeter_only.md) (Advanced)
 
 ## Support (`support/`)
+
+> Topic page: [Tree support reference](support/support_tree_reference.md)
 
 - ✅ [`enable_support`](support/enable_support.md) (Support)
 - ✅ [`support_type`](support/support_type.md) (Support)
@@ -254,6 +256,8 @@
 
 ## Multimaterial (`multimaterial/`)
 
+> Topic page: [Prime tower reference](multimaterial/prime_tower_reference.md)
+
 - ✅ [`enable_prime_tower`](multimaterial/enable_prime_tower.md) (Prime tower)
 - ✅ [`prime_tower_width`](multimaterial/prime_tower_width.md) (Prime tower)
 - ✅ [`prime_volume`](multimaterial/prime_volume.md) (Prime tower)
@@ -268,7 +272,7 @@
 - ✅ [`wipe_tower_rib_width`](multimaterial/wipe_tower_rib_width.md) (Prime tower)
 - ✅ [`wipe_tower_fillet_wall`](multimaterial/wipe_tower_fillet_wall.md) (Prime tower)
 - ✅ [`wipe_tower_no_sparse_layers`](multimaterial/wipe_tower_no_sparse_layers.md) (Prime tower)
-- 🚧 [`wipe_tower_wall_gap`](multimaterial/wipe_tower_wall_gap.md) (Prime tower)
+- ✅ [`wipe_tower_wall_gap`](multimaterial/wipe_tower_wall_gap.md) (Prime tower)
 - ✅ [`prime_tower_enable_framework`](multimaterial/prime_tower_enable_framework.md) (Prime tower)
 - ✅ [`enable_tower_interface_features`](multimaterial/enable_tower_interface_features.md) (Prime tower)
 - ✅ [`enable_tower_interface_cooldown_during_tower`](multimaterial/enable_tower_interface_cooldown_during_tower.md) (Prime tower)
@@ -294,9 +298,9 @@
 - ✅ [`interlocking_beam_layer_count`](multimaterial/interlocking_beam_layer_count.md) (Advanced)
 - ✅ [`interlocking_depth`](multimaterial/interlocking_depth.md) (Advanced)
 - ✅ [`interlocking_boundary_avoidance`](multimaterial/interlocking_boundary_avoidance.md) (Advanced)
-- 🚧 [`dithering_local_z_mode`](multimaterial/dithering_local_z_mode.md) (Color Mixing (Experimental))
-- 🚧 [`dithering_local_z_whole_objects`](multimaterial/dithering_local_z_whole_objects.md) (Color Mixing (Experimental))
-- 🚧 [`dithering_local_z_infill`](multimaterial/dithering_local_z_infill.md) (Color Mixing (Experimental))
+- ✅ [`dithering_local_z_mode`](multimaterial/dithering_local_z_mode.md) (Color Mixing (Experimental))
+- ✅ [`dithering_local_z_whole_objects`](multimaterial/dithering_local_z_whole_objects.md) (Color Mixing (Experimental))
+- ✅ [`dithering_local_z_infill`](multimaterial/dithering_local_z_infill.md) (Color Mixing (Experimental))
 
 ## Others (`others/`)
 
@@ -315,7 +319,7 @@
 - ✅ [`brim_ears_max_angle`](others/brim_ears_max_angle.md) (Brim)
 - ✅ [`brim_ears_detection_length`](others/brim_ears_detection_length.md) (Brim)
 - ✅ [`slicing_mode`](others/slicing_mode.md) (Special mode)
-- 🚧 [`enable_overlap_area_carving`](others/enable_overlap_area_carving.md) (Special mode)
+- ✅ [`enable_overlap_area_carving`](others/enable_overlap_area_carving.md) (Special mode)
 - ✅ [`print_sequence`](others/print_sequence.md) (Special mode)
 - ✅ [`print_order`](others/print_order.md) (Special mode)
 - ✅ [`spiral_mode`](others/spiral_mode.md) (Special mode)
@@ -344,12 +348,12 @@
 
 ## Plate Settings (`plate/`)
 
-- 🚧 [`curr_bed_type`](plate/curr_bed_type.md) (plate-level Snapmaker Orca parameters)
+- ✅ [`curr_bed_type`](plate/curr_bed_type.md) (plate-level Snapmaker Orca parameters)
 - 🔗 [`skirt_start_angle`](others/skirt_start_angle.md) (same as the Others page, cross-reference)
 - 🔗 [`print_sequence`](others/print_sequence.md) (same as the Others page, cross-reference)
 - 🔗 [`spiral_mode`](others/spiral_mode.md) (same as the Others page, cross-reference)
-- 🚧 [`first_layer_sequence_choice`](plate/first_layer_sequence_choice.md) (plate-level Snapmaker Orca parameters)
-- 🚧 [`other_layers_sequence_choice`](plate/other_layers_sequence_choice.md) (plate-level Snapmaker Orca parameters)
+- ✅ [`first_layer_sequence_choice`](plate/first_layer_sequence_choice.md) (plate-level Snapmaker Orca parameters)
+- ✅ [`other_layers_sequence_choice`](plate/other_layers_sequence_choice.md) (plate-level Snapmaker Orca parameters)
 
 > The Frequent page aggregates frequently used parameters; its keys all come from the main pages above (`layer_height`, `sparse_infill_density`, `wall_loops`, `enable_support`) and are not documented twice.
 
