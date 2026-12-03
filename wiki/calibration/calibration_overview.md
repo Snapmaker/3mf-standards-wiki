@@ -11,6 +11,7 @@
 - [开始前的准备](#开始前的准备)
 - [什么时候需要重新校准](#什么时候需要重新校准)
 - [本版本没有的校准项](#本版本没有的校准项)
+- [打印机侧进阶校准](#打印机侧进阶校准)
 
 ## 入口与基本流程
 
@@ -72,3 +73,12 @@
 | Adaptive Pressure Advance 校准 | 菜单没有这个测试入口；PA 相关设置项本身存在 | 不用找这个向导；需要时手动填写 PA 设置 |
 | 外壁最大体积速度 | 没有单独设置，只有 `filament_max_volumetric_speed` 一个上限 | 按[最大体积速度校准](volumetric_speed_calib.md)的说明留余量 |
 | Input Shaping、VFA、Junction Deviation | 菜单里有入口（`Input Shaping`、`VFA`、`Cornering`） | 属于打印机侧进阶校准，不必每次换耗材做；固件自带输入整形自动校准的优先用固件结果，换硬件或持续出现振纹、垂纹时再做 |
+
+## 打印机侧进阶校准
+
+下面两项调整打印机本身，与换不换耗材关系不大，不必每次换料重做：
+
+| 页面 | 内容 |
+|---|---|
+| [Cornering 校准](cornering_calib.md) | Junction Deviation 测试塔，确定转角速度上限（主要面向 Marlin 2） |
+| [VFA 校准](vfa_calib.md) | 速度扫掠找出振纹区间，配合共振规避设置 |
