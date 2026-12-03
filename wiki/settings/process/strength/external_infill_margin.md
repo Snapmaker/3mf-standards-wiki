@@ -23,4 +23,4 @@ Snapmaker Orca does not publish a recommended value for this setting. Check the 
 > [!NOTE]
 > Do not confuse this with [`infill_anchor`](infill_anchor.md) and [`infill_anchor_max`](infill_anchor_max.md). Those settings control how far an individual sparse infill line may run into the inner wall; this setting enlarges the solid infill areas themselves. The settings are independent.
 >
-> In custom G-code, the `{external_infill_margin}` placeholder is the exception: there a percentage is resolved against `line_width`, unlike during slicing.
+> In custom G-code, the `{external_infill_margin}` placeholder uses the same combined perimeter-width basis as slicing, so a percentage has the same meaning in both places.

@@ -25,7 +25,7 @@ Because the test is applied per region, lowering the value lets more and smaller
 
 [Top interface layers](support_interface_top_layers.md) must be greater than `0`; with no top interface layers the value has no effect. [Interface pattern](support_interface_pattern.md) and [Interface spacing](support_interface_spacing.md) only decide how a qualifying interface is printed, and [bottom interface layers](support_interface_bottom_layers.md) are not filtered by this value.
 
-Normal (non-tree) supports generate their interface without this area test. The field stays visible when normal supports are selected, but it has no effect on them.
+Normal (non-tree) supports generate their interface without this area test, and the field is hidden when normal supports are selected.
 
 > [!NOTE]
 > When top interface layers are above `0` and [Top Z distance](support_top_z_distance.md) is `0` (direct contact, intended for soluble interfaces), every tree contact gets an interface and the area test is bypassed. With the Slim, Strong and Hybrid styles, very small pointed overhang fragments (under 4 mm²) are otherwise supported without an interface, even when the value is `0`.
