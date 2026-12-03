@@ -1,7 +1,6 @@
 # cooling_slowdown_logic
 
 > Location: Filament → Cooling → Part cooling fan → Cooling slowdown logic
-> Status: placeholder — Snapmaker Orca-added parameter, to be completed.
 > Visibility: shown after [`slow_down_for_layer_cooling`](slow_down_for_layer_cooling.md) is checked.
 
 ---
@@ -13,15 +12,11 @@
 [Options](../../../general_settings/option_type.md#choice): `uniform_cooling, consistent_surface`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--cooling-slowdown-logic=value`.  
 
-Determines how the printer slows down when minimum layer time isn't reached.
-'Uniform cooling' slows down all print features equally (current default behavior).
-'Consistent surface' prioritizes slowing infill and internal perimeters first, preserving external perimeter speed for better surface finish on glossy filaments. This helps reduce VFA (Vertical Fine Artifacts) and maintains consistent surface shine.
+Selects how Snapmaker Orca reaches the minimum layer time set by [`slow_down_layer_time`](slow_down_layer_time.md) when [Slow down for layer cooling](slow_down_for_layer_cooling.md) is enabled.
 
-## Notes
+- **Uniform cooling** (default): the classic behavior. The extra time is taken from all adjustable extrusion features of the layer; the fastest moves are slowed first until the layer reaches the target time, so infill, inner walls and outer walls all participate.
+- **Consistent surface**: a two-phase strategy. Phase 1 slows only non-visible features — sparse and solid infill and internal perimeters — until the layer reaches the target time. If that is not enough, phase 2 also allows external perimeters and the first internal perimeter to slow. The outer-wall speed is therefore preserved as long as possible, which keeps the surface speed and gloss more consistent and reduces VFA (Vertical Fine Artifacts). If the layer still cannot reach the target, the normal minimum-speed floor applies.
 
-Determines the slowdown strategy when the minimum layer time is not met (ported from PrusaSlicer 2.9.3 to reduce VFA):
+When **Consistent surface** is selected, [`cooling_perimeter_transition_distance`](cooling_perimeter_transition_distance.md) becomes available. It keeps the last part of each perimeter loop at the original speed so the slowdown does not end with a visible speed step at the loop end.
 
-- **Uniform cooling** (default): all features slow down proportionally, i.e. the original behavior;
-- **Consistent surface**: slows down infill and inner walls first, preserving outer-wall speed for a consistent surface finish; selecting it activates the companion parameter [`cooling_perimeter_transition_distance`](cooling_perimeter_transition_distance.md).
-
-<!-- TODO: effect comparison of the two modes, suitable filaments -->
+Typical use: glossy or visibly critical surfaces, where a uniform slowdown leaves speed marks or changes the surface sheen. Matte and functional parts usually gain little. No official filament-specific recommendation is published; use the Preview speed view and the printed surface to judge the result.

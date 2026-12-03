@@ -1,7 +1,6 @@
 # cooling_perimeter_transition_distance
 
 > Location: Filament → Cooling → Part cooling fan → Perimeter transition distance
-> Status: placeholder — Snapmaker Orca-added parameter, to be completed.
 > Visibility: [`cooling_slowdown_logic`](cooling_slowdown_logic.md) is set to Consistent surface.
 
 ---
@@ -14,11 +13,8 @@
 [Range](../../../general_settings/option_type.md#range): `[0, 50]`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--cooling-perimeter-transition-distance=1`.  
 
-Distance in millimeters before the end of slowed perimeters where the original print speed is gradually restored. This prevents visible speed transitions at the end of perimeters.
-Only applies when 'Consistent surface' cooling logic is selected.
+Length, in millimetres, at the end of every perimeter loop that is excluded from the cooling slowdown and keeps its original feedrate. The slowdown logic moves the speed transition away from the loop end, so the wall does not finish with a visible speed-step mark at the seam.
 
-## Notes
+A value of `0` disables the protected segment: the whole loop can be slowed. The default is `10` mm and the range is `0–50` mm. The setting only applies when [`cooling_slowdown_logic`](cooling_slowdown_logic.md) is set to **Consistent surface**.
 
-How many millimeters before the end of a slowed-down perimeter the original speed is gradually restored, avoiding a visible speed-step mark at the end of the wall. Only effective when [`cooling_slowdown_logic`](cooling_slowdown_logic.md) = Consistent surface.
-
-<!-- TODO: relation to outer-wall surface quality, value guidance -->
+Larger values keep more of each loop at full speed, reducing the part of the wall that benefits from the slowdown; smaller values let the slowdown continue closer to the end. No official recommendation is published. Inspect the Preview speed view for a visible step near the end of outer walls, and the printed surface for marks, then adjust in small steps.
