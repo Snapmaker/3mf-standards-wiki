@@ -2,7 +2,7 @@
   "format_version": "0.2",
   "generated_by": "tools/kb_index/build_upstream_map.py",
   "meta": {
-    "generated_at": "2026-12-02T10:01:37Z",
+    "generated_at": "2026-12-03T01:34:30Z",
     "source_repo": "https://github.com/OrcaSlicer/OrcaSlicer_WIKI",
     "source_ref": "main",
     "source_commit": null,
@@ -668,7 +668,7 @@
       "section_vars": [
         "brim_filament_id"
       ],
-      "section_sha256": "2e4898e13c3ae61496e1d50a1f8f86497cc567aa339529eadbc2ab1c4c61e137",
+      "section_sha256": "d6275c978947fe2bcb4007ba1709df3f135ae0e794c5b5643a6341e91b4b4f7a",
       "source_url": "https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/print_settings/multimaterial/multimaterial_settings_filament_for_features.md#brim"
     },
     {
@@ -1273,7 +1273,7 @@
       "section_vars": [
         "enable_volumetric_speeds"
       ],
-      "section_sha256": "f528253552c11665d2ea807f882e8bef27e0a2ac65a6a648d3f1fc862102e3a1",
+      "section_sha256": "fc73b536ece1b6b5b8ba448c10ea94d4b7833368c4d9074ab951ac99086b0f35",
       "source_url": "https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/print_settings/speed/speed_settings_other_layers_speed.md#volumetric-speeds"
     },
     {
@@ -1739,7 +1739,7 @@
       "section_vars": [
         "filament_max_external_volumetric_speed"
       ],
-      "section_sha256": "894a1e3a22fb572cf90e45ed5352ad50d8e100e4fb2ebfc2e28d67666d85fa47",
+      "section_sha256": "26155a996a80bad06ba560c989030f2601029d79e60710c6f6482a7ec97f77e0",
       "source_url": "https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/material_settings/filament/material_volumetric_speed_limitation.md#max-external-volumetric-speed"
     },
     {
@@ -4827,7 +4827,7 @@
       "section_vars": [
         "retract_after_outer_wall"
       ],
-      "section_sha256": "8ba64702fee541149ef6f513f8d3258f8a58fce0ffd23f6ea39804a55243aa50",
+      "section_sha256": "b460b22a4c78353f672eab5da9ca30f3671fb2981e6fb16a337dabae2dc6486f",
       "source_url": "https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/print_settings/quality/quality_settings_seam.md#retract-after-outer-wall"
     },
     {
@@ -4974,7 +4974,7 @@
       "section_vars": [
         "retraction_minimum_travel"
       ],
-      "section_sha256": "66efe016eb4c8778bdfb3913213126b923a7c6f5b264bc69b96345e0cf9d862a",
+      "section_sha256": "cbb69a628d2682b9395e6d0d9db6b6dbd8271424b45b4a96a9aae58eedcdeb89",
       "source_url": "https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/printer_settings/extruder/printer_extruder_retraction.md#travel-distance-threshold"
     },
     {
@@ -5769,7 +5769,7 @@
       "section_vars": [
         "sparse_infill_strategy"
       ],
-      "section_sha256": "ce08591ebd8e9ba037024daae4234ec64e177e5c79daf8f2e3e5575c5d81942a",
+      "section_sha256": "cb76c5ebe929081d95bfd5b003e374eb233e7200e3bc3fc3edff8cc52d45f13f",
       "source_url": "https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/print_settings/strength/strength_settings_infill.md#strategy"
     },
     {
