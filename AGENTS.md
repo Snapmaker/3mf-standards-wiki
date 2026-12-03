@@ -14,10 +14,11 @@
 | `wiki/settings/printer/` `wiki/settings/filament/` `wiki/settings/process/` | 现有 | 设置参数每键一文档。子目录名按软件 UI 三个设置标签页（Printer/Filament/Process）命名，对应上游 wiki 的 `printer_settings`/`material_settings`/`print_settings`。跨键主题页用 `_reference.md` 后缀放在对应分组目录，只讲一组参数的配合关系，不是键页、不进入字段字典 |
 | `wiki/preset/` | 现有 | 预设体系文档：命名与继承规范，耗材/工艺/打印机预设文件格式标准 |
 | `wiki/general_settings/` `wiki/cli/` `wiki/developer_reference/` | 现有（支撑页） | 键页元数据支撑页（`option_mode` / `option_type` / `built_in_placeholders_variables` / `cli_mode`，2026-11-19 自上游移植并修订）；General Settings 已补 import/export、keyboard shortcuts、transfer/discard changes，CLI 已补 actions/transform/misc；其余内容随软件完整文档阶段扩充，**目录名与上游 OrcaSlicer wiki 一致** |
-| `wiki/user_profiles/` | 预留 | 用户配置目录、配置迁移与云端配置说明，**目录名与上游 OrcaSlicer wiki 一致** |
+| `wiki/user_profiles/` | 现有（试行） | 用户配置目录、`user` 预设目录、备份与迁移；**目录名与上游 OrcaSlicer wiki 一致** |
 | `wiki/calibration/` | 现有（试行） | 用户校准流程：温度、流量比例、Pressure Advance、最大体积速度、回抽、Cornering、VFA；目录名与上游 OrcaSlicer wiki 一致 |
 | `wiki/print_prepare/` | 现有（试行） | Prepare 页工具：工具栏、对象操作、可变层高、切割、布尔、绘画、STL 转换、自动定向/摆放、对象集、Emboss、装配工具；目录名与上游 OrcaSlicer wiki 一致 |
-| `wiki/guides/` `wiki/releases/` | 预留 | 软件完整文档阶段启用，**目录名与上游 OrcaSlicer wiki 一致**，便于对照迁移 |
+| `wiki/guides/` | 现有（试行） | 用户指南：校准流程、创建预设；目录名与上游 OrcaSlicer wiki 一致 |
+| `wiki/releases/` | 预留 | 软件完整文档阶段启用，**目录名与上游 OrcaSlicer wiki 一致**，便于对照迁移 |
 | `wiki/design/` `wiki/plugins/` `wiki/speed_dial/` `wiki/publishing_3mf/` | 预留（当前 fork 未包含） | 上游 OrcaSlicer 已有、Snapmaker Orca 当前版本无对应功能；待上游基线升级并确认功能后再启用，目录名保持与上游一致 |
 
 仓库级目录：`tools/kb_index/` 放 Agent 索引生成器、字段字典源数据与维护者元数据（`search_terms.json`、`spec_meta.json`、`field_dictionary.csv`）；`index/` 放生成产物 `kb_index.json`、`field_dictionary.json`。两者不进 wiki 正文，发布约定与 wiki 相同。

@@ -79,6 +79,7 @@ Prepare 页的模型准备工具：
 | [对象集](print_prepare/prepare_object_set.md) | 实例、Split to Objects / Parts |
 | [Emboss](print_prepare/prepare_emboss.md) | 文字与 SVG 浮雕 |
 | [装配工具](print_prepare/prepare_assembly_tools.md) | Assemble / Assembly View |
+| [Brim Ears](print_prepare/prepare_brim_ears_painting.md) | 局部耳朵绘制 |
 
 ## 通用设置
 
@@ -98,6 +99,19 @@ Prepare 页的模型准备工具：
 | [CLI Actions](cli/cli_actions.md) | 切片、导出、修复等 action 参数 |
 | [CLI Transform](cli/cli_transform.md) | 缩放、旋转、平移、摆放等变换参数 |
 | [CLI Misc](cli/cli_misc.md) | 配置文件、输出目录、日志等杂项参数 |
+
+## 用户配置
+
+| 页面 | 内容 |
+|---|---|
+| [用户配置与预设存储](user_profiles/user_profiles.md) | 配置目录、user 目录、备份与迁移 |
+
+## 指南
+
+| 页面 | 内容 |
+|---|---|
+| [校准指南](guides/calibration_guide.md) | 从新耗材到可用预设的完整流程 |
+| [创建自己的预设](guides/create_profiles.md) | 从系统预设派生用户预设、保存与分享 |
 
 ## 规划中
 

@@ -34,6 +34,8 @@ wiki/
 ├── general_settings/     ← 导入导出、快捷键、更改处理、显示模式与取值类型
 ├── cli/                  ← 命令行切片：模式、Actions、Transform、Misc
 ├── developer_reference/  ← 支撑页：内置占位符变量
+├── user_profiles/        ← 用户配置目录、预设存储、备份与迁移
+├── guides/               ← 校准指南、创建预设
 └── images/               ← 图片
 tools/kb_index/           ← Agent 索引生成器、字段字典源数据与维护者元数据
 index/                    ← 生成的索引 kb_index.json 与字段字典 field_dictionary.json
