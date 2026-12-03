@@ -36,3 +36,6 @@ Scarf joints are never applied on the first layer, in [spiral vase](../../proces
 
 > [!NOTE]
 > Read more here: [Better Seams - An OrcaSlicer Guide](https://www.printables.com/model/783313-better-seams-an-orca-slicer-guide-to-using-scarf-s).
+
+> [!TIP]
+> See the [Seam and scarf reference](seam_scarf_reference.md) for how seam position, the scarf settings and the seam-related wipe options work together.

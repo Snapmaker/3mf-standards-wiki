@@ -1,8 +1,7 @@
 # graphic_effect_plate_temp
 
 > Location: Filament → Filament → Bed temperature → Other layers
-> Status: placeholder — to be completed.
-> Visibility (preliminary, pending review): Shown only when the printer enables the corresponding bed type
+> Visibility: shown only when the printer enables the corresponding bed type (preliminary, pending review).
 
 ---
 

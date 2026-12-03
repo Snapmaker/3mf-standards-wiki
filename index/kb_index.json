@@ -57,7 +57,7 @@
       "default": "#F2754E",
       "cli_example": "--filament-colour=value",
       "overview_group": "Basic information; edited via the filament color swatch in the left panel",
-      "status": "placeholder",
+      "status": "complete",
       "search_terms": [
         "耗材颜色",
         "线材颜色",
@@ -143,6 +143,7 @@
       "key": "curr_bed_type",
       "tab": "Process",
       "group": "Plate Settings",
+      "ui_block": "Plate Settings",
       "ui_label": "Bed type",
       "mode": "Simple",
       "variable": "curr_bed_type",
@@ -151,7 +152,7 @@
       "options": "Cool Plate, Engineering Plate, High Temp Plate, Textured PEI Plate, Textured Cool Plate, Supertack Plate",
       "cli_example": "--curr-bed-type=value",
       "overview_group": "plate-level Snapmaker Orca parameters",
-      "status": "placeholder",
+      "status": "complete",
       "search_terms": [
         "当前打印板类型",
         "打印板类型",

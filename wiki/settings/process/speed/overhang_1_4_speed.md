@@ -31,3 +31,6 @@ If expressed as a percentage, the speed is calculated from the [outer wall speed
 > [!NOTE]
 > A speed of `0` at the 10%, 25%, 50% or 75% level keeps the wall speed there, so the speed blends toward the wall speed instead of slowing down. The 100% level has its own fallback, described on [overhang_totally_speed](overhang_totally_speed.md).
 > [Slow down for curled perimeters](slowdown_for_curled_perimeters.md) extends the same slowdown to areas where walls have curled upwards.
+
+> [!TIP]
+> See the [Overhang speed reference](overhang_speed_reference.md) for how the five anchors, the bridge speeds and the curled-perimeter slowdown interact.

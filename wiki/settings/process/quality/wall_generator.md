@@ -21,3 +21,6 @@ The Wall Generator defines how the outer and inner walls (perimeters) of the mod
     - [First layer minimum wall width](initial_layer_min_bead_width.md)
 - [Minimum feature size](min_feature_size.md)
 - [Minimum wall length](min_length_factor.md)
+
+> [!TIP]
+> See the [Wall generator reference](wall_generator_reference.md) for a comparison of Classic and Arachne and for how the Arachne tuning keys interact.

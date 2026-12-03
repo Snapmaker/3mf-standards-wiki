@@ -1,7 +1,6 @@
 # nozzle_temperature_range_high
 
 > Location: Filament → Filament → Basic information → Max
-> Status: placeholder — to be completed.
 
 ---
 

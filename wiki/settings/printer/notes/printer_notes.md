@@ -1,7 +1,6 @@
 # printer_notes
 
 > Location: Printer → Notes → Notes → Printer notes
-> Status: placeholder — to be completed.
 
 ---
 

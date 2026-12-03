@@ -1,7 +1,6 @@
 # enable_overlap_area_carving
 
 > Location: Process → Others → Special mode → Carve overlaps by per-layer slice area
-> Status: placeholder — Snapmaker Orca-added parameter, to be completed.
 
 ---
 

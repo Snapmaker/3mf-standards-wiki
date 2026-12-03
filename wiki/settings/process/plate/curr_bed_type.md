@@ -1,7 +1,6 @@
 # curr_bed_type
 
-> Location: Process → Plate Settings → Bed type
-> Status: placeholder — Snapmaker Orca-specific parameter, to be completed.
+> Location: Process → Plate Settings → Plate Settings → Bed type
 
 ---
 

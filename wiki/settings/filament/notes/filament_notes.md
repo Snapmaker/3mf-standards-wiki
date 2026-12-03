@@ -1,7 +1,6 @@
 # filament_notes
 
 > Location: Filament → Notes → Notes → Filament notes
-> Status: placeholder — to be completed.
 
 ---
 

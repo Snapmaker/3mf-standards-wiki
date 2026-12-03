@@ -11,9 +11,11 @@
 [Default](../../../general_settings/option_type.md#default-value): `true`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--hole-to-polyhole-twisted=1`.  
 
-A polyhole is a technique used in FFF 3D printing to improve the accuracy of circular holes. Instead of modeling a perfect circle, the hole is represented as a polygon with a reduced number of flat sides. This simplification forces the slicer to treat each segment as a straight line, which prints more reliably. By carefully choosing the number of sides and ensuring the polygon sits on the outer boundary of the hole, you can produce openings that more closely match the intended diameter.
+A polyhole replaces a round hole with a polygon so the slicer emits straight segments that print more reliably; see [Convert holes to polyholes](hole_to_polyhole.md) for the conversion itself. This option controls how the polygon is oriented from layer to layer.
 
-![PolyHoles](../../../images/precision/PolyHoles.png)
+When enabled, the polyhole is twisted: every layer uses a slightly rotated copy of the polygon, so its corners do not line up vertically from one layer to the next. Five orientations are used, spaced one-fifth of the corner angle apart, and the sequence repeats every five layers.
 
-- Original implementation: [SuperSlicer Polyholes](https://github.com/supermerill/SuperSlicer/wiki/Polyholes)
-- Idea and mathematics: [Hydraraptor](https://hydraraptor.blogspot.com/2011/02/polyholes.html)
+When disabled, every layer prints the same polygon in the same orientation, so the corners form continuous vertical lines over the full height of the hole.
+
+> [!NOTE]
+> The twist only applies when [Convert holes to polyholes](hole_to_polyhole.md) is enabled; with the conversion switched off, holes are printed as modeled and this option has no effect.

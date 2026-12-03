@@ -1,7 +1,6 @@
 # first_layer_sequence_choice
 
-> Location: Process → Plate Settings → First layer filament sequence
-> Status: placeholder — Snapmaker Orca-specific parameter, to be completed.
+> Location: Process → Plate Settings → Plate Settings → First layer filament sequence
 
 ---
 

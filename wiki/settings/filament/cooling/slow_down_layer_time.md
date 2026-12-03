@@ -16,3 +16,6 @@
 Layer time threshold. Layers whose estimated print time is shorter than this value are considered too fast to cool: the part-cooling fan is driven to [fan_max_speed](fan_max_speed.md), and, when [Slow down for layer cooling](slow_down_for_layer_cooling.md) is enabled, the print speed of the fastest extrusions is reduced to a speed cap that is refined until the layer takes at least this long.
 
 The layer time is estimated like the Preview: every move counts with acceleration, cornering and the printer's motion limits. A layer that starts with a filament change is counted from its first extrusion, so a long change cannot hide a fast layer; travels and wipes keep their speed but still count toward the layer time.
+
+> [!TIP]
+> See the [Cooling reference](cooling_reference.md) for how this threshold fits into the full fan and slowdown chain.

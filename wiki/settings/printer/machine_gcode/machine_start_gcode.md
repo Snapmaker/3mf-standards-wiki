@@ -46,3 +46,6 @@ G1 E-0.5 F2100 ; small retraction
 G1 Y{first_layer_print_min[1]+40} F6000.0 ; move an additional 10mm without extruding
 G92 E0.0 ; reset extruder
 ```
+
+> [!TIP]
+> See the [Machine G-code reference](machine_gcode_reference.md) for the execution order of all machine G-code scripts and for the placeholder syntax.

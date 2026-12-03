@@ -1,8 +1,7 @@
 # filament_colour
 
 > Location: Filament → Filament → Basic information → Color
-> Status: placeholder — to be completed.
-> Note: this key is not rendered inside the filament tab; it is edited via the color swatch of the filament list in the left panel of the prepare view (see below).
+> Visibility: not shown in the Filament tab; edit it through the color swatch of the filament list in the Prepare view (see below).
 
 ---
 

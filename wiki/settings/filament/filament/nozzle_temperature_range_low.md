@@ -1,7 +1,6 @@
 # nozzle_temperature_range_low
 
 > Location: Filament → Filament → Basic information → Min
-> Status: placeholder — to be completed.
 
 ---
 

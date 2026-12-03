@@ -1,7 +1,6 @@
 # dithering_local_z_mode
 
 > Location: Process → Multimaterial → Color Mixing (Experimental) → Subdivide Mix Layer
-> Status: placeholder — Snapmaker Orca-specific parameter, to be completed.
 
 ---
 

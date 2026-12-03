@@ -1,7 +1,6 @@
 # z_hop_when_prime
 
 > Location: Printer → Extruder N → Z-Hop → Z hop when moving to tower
-> Status: placeholder — Snapmaker Orca-specific parameter, to be completed.
 
 ---
 

@@ -1,7 +1,6 @@
 # wipe_tower_wall_gap
 
 > Location: Process → Multimaterial → Prime tower → Wall gap
-> Status: placeholder — to be completed.
 
 ---
 

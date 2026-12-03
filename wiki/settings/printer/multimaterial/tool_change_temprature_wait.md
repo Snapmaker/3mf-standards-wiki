@@ -1,7 +1,6 @@
 # tool_change_temprature_wait
 
 > Location: Printer → Multimaterial → Advanced → Wait for the temperature when changing tools
-> Status: placeholder — to be completed.
 
 ---
 
