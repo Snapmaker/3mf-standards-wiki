@@ -25,11 +25,10 @@ Vertical honeycomb pattern with acceptable torsional stiffness, developed for lo
     - **Slicing Time:** Normal-Low ![level-to-worse-3](../../../images/misc/level-to-worse-3.svg)
     - **G-code Size:** Extra-Low ![level-to-worse-1](../../../images/misc/level-to-worse-1.svg)
 - **Extra:**
-    - **[Multiline](../../process/strength/fill_multiline.md):** [Classic](../../process/strength/sparse_infill_pattern.md)
+    - **[Multiline](../../process/strength/fill_multiline.md):** [Yes](../../process/strength/infill_patterns_reference.md#multiline-infill)
         - **2 lines:** Print Time Low ![level-to-worse-2](../../../images/misc/level-to-worse-2.svg) (7% Faster over single line)
         - **3 lines:** Print Time Low ![level-to-worse-2](../../../images/misc/level-to-worse-2.svg) (10% Faster over single line)
     - **[Symmetric infill Y axis](../../process/strength/symmetric_infill_y_axis.md):** No
-    - **[Smooth Factor](../../process/strength/sparse_infill_pattern.md):** No
 - **Applies to:**
     - **[Sparse Infill](../../process/strength/sparse_infill_density.md)**
 

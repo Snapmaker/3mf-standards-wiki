@@ -12,5 +12,7 @@
 [Unit](../../../general_settings/option_type.md#unit): `°`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--solid-infill-rotate-template=1`.  
 
-This metalanguage provides a way to define the [direction and rotation](../../process/strength/align_infill_direction_to_model.md) of [patterns](../../process/strength/sparse_infill_pattern.md) in 3D printing.
+`solid_infill_rotate_template` sets the rotation angle of the solid infill layer by layer from a template. It uses the same syntax as the sparse version: a comma-separated list such as `0, 90` alternates fixed angles, while `+45` or `+45/10#` rotates progressively. While the template is non-empty it overrides [`solid_infill_direction`](solid_infill_direction.md); an empty value disables the template and the direction setting applies again.
+
+The template covers top, bottom and internal solid infill. Not every solid infill pattern supports rotation, so check the layer preview after enabling it. For the full syntax, joint signs, modifiers and examples, see the [infill rotation reference](infill_rotation_reference.md).
 

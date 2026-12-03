@@ -14,3 +14,5 @@
 Selects the pattern used for sparse infill, the internal structure printed inside the part. The available patterns are listed in the Options line above and match the choices shown in the Snapmaker Orca user interface.
 
 Infill density and the pattern work together: the pattern defines the shape of the infill lines, while density controls how much of the internal volume they fill. Different patterns give different strength, flexibility, print time, and material usage at the same density.
+
+See [Infill patterns reference](infill_patterns_reference.md) for the pattern families, their trade-offs, and related settings.

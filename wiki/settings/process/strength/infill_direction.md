@@ -15,7 +15,9 @@
 
 Controls the direction of the infill lines to optimize or strengthen the print.
 
-[Adaptive Cubic](../../process/strength/sparse_infill_pattern.md) and [Support Cubic](../../process/strength/sparse_infill_pattern.md) do not support rotation, so the sparse infill direction and the sparse infill [rotation template](sparse_infill_rotate_template.md) are disabled for them. The solid infill direction and rotation template are not affected.
+[Adaptive Cubic](infill_patterns_reference.md) and [Support Cubic](infill_patterns_reference.md) do not support rotation, so the sparse infill direction and the sparse infill [rotation template](sparse_infill_rotate_template.md) are disabled for them. The solid infill direction and rotation template are not affected.
+
+See [Infill patterns reference](infill_patterns_reference.md) for how the pattern families respond to the infill direction and rotation.
 
 ![fill-direction](../../../images/fill/fill-direction.png)
 

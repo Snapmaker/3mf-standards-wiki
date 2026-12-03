@@ -16,18 +16,18 @@ This setting controls the pattern of the surfaces.
 If [Shell Layers](bottom_shell_layers.md) is greater than 1, the surface pattern will be applied to the outermost shell layer only and the rest will use [Internal Solid Infill Pattern](../../process/strength/internal_solid_infill_pattern.md).
 
 > [!TIP]
-> See [Infill Patterns Wiki List](../../process/strength/sparse_infill_pattern.md) with **detailed specifications**, including their strengths and weaknesses.
+> See [Infill patterns reference](infill_patterns_reference.md) for the pattern families and their trade-offs, including typical strengths and weaknesses.
 
 The surface patterns are:
 
-- **[Concentric](../../process/strength/sparse_infill_pattern.md)**
-- **[Rectilinear](../../process/strength/sparse_infill_pattern.md)**
-- **[Monotonic](../../process/strength/sparse_infill_pattern.md)**
-- **[Monotonic line](../../process/strength/sparse_infill_pattern.md)**: usually recommended for top surfaces.
-- **[Aligned Rectilinear](../../process/strength/sparse_infill_pattern.md)**
-- **[Hilbert Curve](../../process/strength/sparse_infill_pattern.md)**
-- **[Archimedean Chords](../../process/strength/sparse_infill_pattern.md)**
-- **[Octagram Spiral](../../process/strength/sparse_infill_pattern.md)**
+- **[Concentric](infill_patterns_reference.md)**
+- **[Rectilinear](infill_patterns_reference.md)**
+- **[Monotonic](infill_patterns_reference.md)**
+- **[Monotonic line](infill_patterns_reference.md)**: usually recommended for top surfaces.
+- **[Aligned Rectilinear](infill_patterns_reference.md)**
+- **[Hilbert Curve](infill_patterns_reference.md)**
+- **[Archimedean Chords](infill_patterns_reference.md)**
+- **[Octagram Spiral](infill_patterns_reference.md)**
 
 > [!TIP]
 > Enable [Align directions to model](../../process/strength/align_infill_direction_to_model.md) to make the top/bottom surface fill direction follow the model's orientation on the build plate.

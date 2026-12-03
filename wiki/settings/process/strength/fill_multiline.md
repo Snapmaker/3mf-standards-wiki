@@ -13,7 +13,7 @@
 
 This setting allows the selected [infill pattern](sparse_infill_pattern.md) to be generated using up to 5 parallel extrusion lines per path, while preserving both the defined [infill density](sparse_infill_density.md) and the overall material usage.
 
-To check which patterns support multiline infill, see the Patterns Quick Reference table in the [Infill Patterns Wiki List](../../process/strength/sparse_infill_pattern.md) or each pattern's specifics in the [Patterns section](../../process/strength/sparse_infill_pattern.md).
+To check which patterns support multiline infill, see [Multiline infill](infill_patterns_reference.md#multiline-infill) in the [Infill patterns reference](infill_patterns_reference.md).
 
 ![multiline-infill](../../../images/fill/multiline-infill.png)
 

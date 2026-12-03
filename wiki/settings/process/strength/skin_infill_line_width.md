@@ -34,7 +34,6 @@ Skeleton density * (Infill area - Skin area + Lock depth area) + (Skin density *
 - **Extra:**
     - **[Multiline](../../process/strength/fill_multiline.md):** No
     - **[Symmetric infill Y axis](../../process/strength/symmetric_infill_y_axis.md):** Yes
-    - **[Smooth Factor](../../process/strength/sparse_infill_pattern.md):** No
 - **Applies to:**
     - **[Sparse Infill](../../process/strength/sparse_infill_density.md)**
 

@@ -15,4 +15,4 @@ The top solid infill area is slightly enlarged to overlap with walls for better 
 A value of 25-30% is a good starting point. The percentage value is approximately relative to the inner wall line width. More precisely, it is relative to half the inner wall line spacing plus half the internal solid infill line spacing with the [Classic](../../process/quality/wall_generator.md) wall generator, and to the inner wall line spacing with [Arachne](../../process/quality/initial_layer_min_bead_width.md) (the outer wall line spacing in both cases where only one wall is printed).
 
 > [!TIP]
-> Check [Monotonic line](../../process/strength/sparse_infill_pattern.md) to learn about its overlap differences with [Monotonic](../../process/strength/sparse_infill_pattern.md) and [Rectilinear](../../process/strength/sparse_infill_pattern.md).
+> Check [Monotonic line](../../process/strength/infill_patterns_reference.md) to learn about its overlap differences with [Monotonic](../../process/strength/infill_patterns_reference.md) and [Rectilinear](../../process/strength/infill_patterns_reference.md).

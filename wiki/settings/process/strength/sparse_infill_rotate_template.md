@@ -12,5 +12,9 @@
 [Unit](../../../general_settings/option_type.md#unit): `°`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--sparse-infill-rotate-template=value`.  
 
-This metalanguage provides a way to define the [direction and rotation](../../process/strength/align_infill_direction_to_model.md) of [patterns](../../process/strength/sparse_infill_pattern.md) in 3D printing.
+`sparse_infill_rotate_template` sets the rotation angle of the sparse infill layer by layer from a template. A plain comma-separated list such as `0, 90` alternates fixed angles; an instruction such as `+45` or `+45/10#` rotates the infill progressively over the print. While the template is non-empty it overrides [`infill_direction`](infill_direction.md); an empty value disables the template and the direction setting applies again. The control is shown when sparse infill density is above 0.
+
+Only internal sparse infill follows this template; solid infill uses [`solid_infill_rotate_template`](solid_infill_rotate_template.md). Some patterns control their own direction, so Snapmaker Orca warns when the template is used with a pattern outside Rectilinear, Line, Zig Zag, Cross Zag and Locked Zag.
+
+For the full syntax, joint signs, modifiers and examples, see the [infill rotation reference](infill_rotation_reference.md).
 

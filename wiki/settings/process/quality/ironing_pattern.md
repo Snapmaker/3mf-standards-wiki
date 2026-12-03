@@ -14,9 +14,9 @@
 The pattern that will be used when ironing. Usually, the best pattern is the one with the most efficient coverage of the surface.  
 
 > [!TIP]
-> See [Infill Patterns Wiki List](../../process/strength/sparse_infill_pattern.md) with **detailed specifications**, including their strengths and weaknesses.
+> See [Infill patterns reference](../../process/strength/infill_patterns_reference.md) for the pattern families and their trade-offs, including typical strengths and weaknesses.
 
 The ironing patterns are:
 
-- **[Concentric](../../process/strength/sparse_infill_pattern.md)**
-- **[Rectilinear](../../process/strength/sparse_infill_pattern.md)**
+- **[Concentric](../../process/strength/infill_patterns_reference.md)**
+- **[Rectilinear](../../process/strength/infill_patterns_reference.md)**
