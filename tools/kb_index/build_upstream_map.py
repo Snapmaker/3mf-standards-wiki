@@ -10,26 +10,43 @@ and records where each documented variable lives:
   * upstream_heading  nearest H1/H2/H3/H4 heading,
   * upstream_anchor   GitHub/MkDocs kebab-case slug of that heading,
   * section_vars      all variables in the same section, document order,
+  * section_sha256    SHA-256 of the normalized section Markdown,
   * source_url        GitHub blob URL with the anchor.
 
 Variables on a page before the first H2 (the metadata block) are attributed
 to the page H1 title.  Sections are H2-H4 headings; deeper headings (H5/H6)
-do not open a new section.  When one key occurs in several sections, the
-top-level fields describe the first occurrence in nav/document order and an
-``occurrences`` list records the additional distinct sections.  Duplicate
-mentions inside one section collapse into that one occurrence.
+do not open a new section.  A section body runs up to the next H1-H4 heading;
+H5/H6 content stays with its parent section.  The hash is computed over the
+heading line plus that body, with CRLF and trailing whitespace stripped, so
+it changes when upstream prose changes even if no key moves.  When one key
+occurs in several sections, the top-level fields describe the first
+occurrence in nav/document order and an ``occurrences`` list records the
+additional distinct sections.  Duplicate mentions inside one section collapse
+into that one occurrence.
 
 Usage:
   python tools/kb_index/build_upstream_map.py
   python tools/kb_index/build_upstream_map.py --check
+  python tools/kb_index/build_upstream_map.py --gap-report
+  python tools/kb_index/build_upstream_map.py --gap-report --ours wiki/settings --output gap.md
   python tools/kb_index/build_upstream_map.py --offline C:/checkouts/OrcaSlicer_WIKI
   python tools/kb_index/build_upstream_map.py --check --offline ../OrcaSlicer_WIKI
 
 --check regenerates the map in memory and compares it with
 tools/kb_index/upstream_map.json.  It reports added/removed keys, page or
-anchor moves, and section variable changes, exits 1 on any difference, and
-never rewrites the file.  meta.generated_at is the only field ignored by the
-comparison (source_commit is compared only when both sides know it).
+anchor moves, section variable changes, and changed section_sha256 values for
+keys whose page/section did not move (upstream prose changed).  It exits 1 on
+any difference and never rewrites the file.  meta.generated_at is the only
+field ignored by the comparison (source_commit is compared only when both
+sides know it).
+
+--gap-report prints a screening report for the local setting pages under
+--ours (default wiki/settings).  For every upstream section with mapped keys
+it reports word counts, literal 7-word-shingle coverage of the upstream
+section by the longest corresponding local key page, and a placeholder flag.
+It also lists sections whose text is below 50% represented in the union of
+all local settings pages.  The report goes to stdout unless --output FILE is
+given.  It only reads local pages.
 
 --offline uses a local OrcaSlicer_WIKI checkout and performs no network I/O.
 Markdown pages are looked up at the checkout root first, then under docs_dir
@@ -43,6 +60,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime
+import hashlib
 import http.client
 import json
 import re
@@ -62,10 +80,10 @@ REF = 'main'
 RAW_BASE = f'https://raw.githubusercontent.com/{REPO}/{REF}/'
 BLOB_BASE = f'https://github.com/{REPO}/blob/{REF}/'
 COMMIT_API = f'https://api.github.com/repos/{REPO}/commits/{REF}'
-USER_AGENT = 'kb-index-upstream-map/0.1 (maintainer tool)'
+USER_AGENT = 'kb-index-upstream-map/0.2 (maintainer tool)'
 SETTINGS_PREFIXES = ('printer_settings/', 'material_settings/', 'print_settings/')
 
-FORMAT_VERSION = '0.1'
+FORMAT_VERSION = '0.2'
 GENERATED_BY = 'tools/kb_index/build_upstream_map.py'
 OCCURRENCE_POLICY = (
     'Top-level fields describe the first distinct section occurrence in nav '
@@ -76,6 +94,14 @@ SECTION_POLICY = (
     'Sections are H2-H4 headings; variables before the first H2 use the page '
     'H1 title. Anchors follow GitHub kebab-case slugs with -1/-2 de-duplication.'
 )
+HASH_POLICY = (
+    'section_sha256 is the SHA-256 of the section Markdown: heading line plus '
+    'body up to the next H1-H4 heading, with CRLF and trailing whitespace '
+    'stripped. H5/H6 content stays with its parent section.'
+)
+
+SHINGLE_SIZE = 7
+UNION_COVERAGE_THRESHOLD = 0.5
 
 HEADING_RE = re.compile(r'^(#{1,6})\s+(.*?)\s*$')
 FENCE_RE = re.compile(r'^\s*(?:```|~~~)')
@@ -90,6 +116,8 @@ LINK_RE = re.compile(r'\[([^\]]*)\]\([^)]*\)')
 HTML_TAG_RE = re.compile(r'<[^>]+>')
 DOCS_DIR_RE = re.compile(r'^docs_dir:\s*(.+?)\s*$', re.M)
 SHA_RE = re.compile(r'^[0-9a-f]{40}$')
+PLACEHOLDER_RE = re.compile(r'^>\s*Status:\s*placeholder\b', re.M)
+TOKEN_RE = re.compile(r"\w+(?:[-'\u2019]\w+)*", re.UNICODE)
 
 
 class UpstreamError(Exception):
@@ -125,7 +153,12 @@ def fetch_text(url, timeout=30, attempts=3):
 
 
 def fetch_source_commit():
-    """Return upstream main SHA, or None when the GitHub API is unavailable."""
+    """Return upstream main SHA, or None when the GitHub API is unavailable.
+
+    GitHub rate limits and transient API failures are deliberately tolerated:
+    the raw-content fetches do not need the commit SHA, so source_commit may
+    stay null.  A 403 rate-limit response is handled like any other API error.
+    """
     request = urllib.request.Request(
         COMMIT_API,
         headers={
@@ -318,49 +351,97 @@ def source_url(page, anchor):
     return url
 
 
+def normalise_section(lines, start, end):
+    """Return deterministic section Markdown: heading plus body, no CRLF."""
+    chunk = [line.rstrip() for line in lines[start:end]]
+    while chunk and not chunk[-1]:
+        chunk.pop()
+    return '\n'.join(chunk)
+
+
+def sha256_text(text):
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+
+def iter_headings(lines):
+    """Return H1-H6 headings with line indexes and unique kebab-case slugs."""
+    headings = []
+    seen_slugs = {}
+    in_fence = False
+    for index, line in enumerate(lines):
+        if FENCE_RE.match(line):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        match = HEADING_RE.match(line)
+        if not match:
+            continue
+        level = len(match.group(1))
+        heading, explicit = split_heading(match.group(2))
+        anchor = explicit or slugify(heading)
+        anchor = unique_slug(anchor, seen_slugs)
+        headings.append({
+            'line': index,
+            'level': level,
+            'heading': heading,
+            'anchor': anchor,
+        })
+    return headings
+
+
 def parse_page(text):
     """Parse one page into sections and key occurrences.
 
     Returns (sections, occurrences) where sections maps an anchor to
-    {'heading', 'anchor', 'level', 'vars'} and occurrences is a list of
-    (key, anchor) pairs in document order.
+    {'heading', 'anchor', 'level', 'vars', 'text', 'sha256'} and occurrences
+    is a list of (key, anchor) pairs in document order.
+
+    A section body ends at the next H1-H4 heading.  H5/H6 headings do not open
+    a section and stay inside the parent body, matching variable attribution.
     """
+    lines = text.splitlines()
+    headings = iter_headings(lines)
+
     sections = {}
+    section_at_line = {}
+    for position, heading in enumerate(headings):
+        if heading['level'] > 4:
+            continue
+        end = len(lines)
+        for following in headings[position + 1:]:
+            if following['level'] <= 4:
+                end = following['line']
+                break
+        body = normalise_section(lines, heading['line'], end)
+        sections[heading['anchor']] = {
+            'heading': heading['heading'],
+            'anchor': heading['anchor'],
+            'level': heading['level'],
+            'vars': [],
+            'text': body,
+            'sha256': sha256_text(body),
+        }
+        section_at_line[heading['line']] = heading
+
     occurrences = []
-    seen_slugs = {}
     current_section = None
     fallback_section = None
     in_fence = False
-
-    def ensure_section(heading, anchor, level):
-        if anchor not in sections:
-            sections[anchor] = {
-                'heading': heading,
-                'anchor': anchor,
-                'level': level,
-                'vars': [],
-            }
-        return anchor
-
-    for line in text.splitlines():
+    for index, line in enumerate(lines):
         if FENCE_RE.match(line):
             in_fence = not in_fence
             continue
         if in_fence:
             continue
 
-        heading_match = HEADING_RE.match(line)
-        if heading_match:
-            level = len(heading_match.group(1))
-            heading, explicit = split_heading(heading_match.group(2))
-            anchor = explicit or slugify(heading)
-            anchor = unique_slug(anchor, seen_slugs)
-            if level == 1:
-                fallback_section = ensure_section(heading, anchor, level)
+        heading = section_at_line.get(index)
+        if heading is not None:
+            if heading['level'] == 1:
+                fallback_section = heading['anchor']
                 current_section = None
-            elif level <= 4:
-                current_section = ensure_section(heading, anchor, level)
-            # H5/H6 still consume a slug but do not open a new section.
+            else:
+                current_section = heading['anchor']
             continue
 
         keys = parse_variable_keys(line)
@@ -368,7 +449,19 @@ def parse_page(text):
             continue
         section_id = current_section if current_section is not None else fallback_section
         if section_id is None:
-            section_id = ensure_section('', '', 0)
+            # Variables before the first H1-H4 heading.
+            if '' not in sections:
+                end = headings[0]['line'] if headings else len(lines)
+                body = normalise_section(lines, 0, end)
+                sections[''] = {
+                    'heading': '',
+                    'anchor': '',
+                    'level': 0,
+                    'vars': [],
+                    'text': body,
+                    'sha256': sha256_text(body),
+                }
+            section_id = ''
         section = sections[section_id]
         for key in keys:
             if key not in section['vars']:
@@ -475,6 +568,7 @@ def build_map(pages, source_commit):
                 'upstream_heading': section['heading'],
                 'upstream_anchor': section['anchor'],
                 'section_vars': list(section['vars']),
+                'section_sha256': section['sha256'],
                 'source_url': source_url(page, section['anchor']),
             }
             records = by_key.setdefault(key, [])
@@ -513,6 +607,7 @@ def build_map(pages, source_commit):
             'duplicate_keys': duplicate_keys,
             'occurrence_policy': OCCURRENCE_POLICY,
             'section_policy': SECTION_POLICY,
+            'section_hash_policy': HASH_POLICY,
         },
         'keys': keys,
     }
@@ -523,7 +618,7 @@ def render(upstream_map):
 
 
 def collect_sections(entries):
-    """Reconstruct page#anchor -> section_vars from key records."""
+    """Reconstruct page#anchor -> {'vars', 'sha256'} from key records."""
     sections = {}
     for entry in entries:
         records = [entry] + entry.get('occurrences', [])
@@ -531,8 +626,36 @@ def collect_sections(entries):
             page = record.get('upstream_page') or ''
             anchor = record.get('upstream_anchor') or ''
             identity = (page, anchor)
-            section_vars = record.get('section_vars') or []
-            sections.setdefault(identity, list(section_vars))
+            section_vars = list(record.get('section_vars') or [])
+            sha = record.get('section_sha256')
+            if identity not in sections:
+                sections[identity] = {'vars': section_vars, 'sha256': sha}
+                continue
+            bucket = sections[identity]
+            if not bucket['vars'] and section_vars:
+                bucket['vars'] = section_vars
+            if bucket['sha256'] is None and sha:
+                bucket['sha256'] = sha
+    return sections
+
+
+def collect_section_keys(entries):
+    """Reconstruct page#anchor -> keys that mention it, in input order."""
+    sections = {}
+    for entry in entries:
+        key = entry.get('key')
+        if not isinstance(key, str):
+            continue
+        seen = set()
+        for record in [entry] + entry.get('occurrences', []):
+            identity = (record.get('upstream_page') or '',
+                        record.get('upstream_anchor') or '')
+            if identity in seen:
+                continue
+            seen.add(identity)
+            bucket = sections.setdefault(identity, [])
+            if key not in bucket:
+                bucket.append(key)
     return sections
 
 
@@ -562,7 +685,7 @@ def compare_maps(stored, fresh):
             )
     for field in ('source_repo', 'source_ref', 'upstream_pages',
                   'upstream_keys', 'mapped_keys', 'duplicate_keys',
-                  'occurrence_policy', 'section_policy'):
+                  'occurrence_policy', 'section_policy', 'section_hash_policy'):
         if old_meta.get(field) != new_meta.get(field):
             problems.append(
                 f'meta.{field}: {old_meta.get(field)!r} -> {new_meta.get(field)!r}'
@@ -588,6 +711,7 @@ def compare_maps(stored, fresh):
         problems.append(f'removed keys ({len(removed)}): {format_items(removed)}')
 
     moves = []
+    moved_keys = set()
     for key in sorted(set(old_keys) & set(new_keys)):
         old_entry = old_keys[key]
         new_entry = new_keys[key]
@@ -613,6 +737,7 @@ def compare_maps(stored, fresh):
             )
         if changes:
             moves.append(f'{key}: ' + '; '.join(changes))
+            moved_keys.add(key)
     if moves:
         problems.append(f'key moves ({len(moves)}):\n    ' + '\n    '.join(moves))
 
@@ -634,8 +759,8 @@ def compare_maps(stored, fresh):
 
     section_changes = []
     for identity in sorted(set(old_sections) & set(new_sections)):
-        before = old_sections[identity]
-        after = new_sections[identity]
+        before = old_sections[identity]['vars']
+        after = new_sections[identity]['vars']
         if before == after:
             continue
         added_vars = [var for var in after if var not in before]
@@ -656,6 +781,28 @@ def compare_maps(stored, fresh):
             + '\n    '.join(section_changes)
         )
 
+    prose_changes = []
+    new_section_keys = collect_section_keys(new_keys.values())
+    for identity in sorted(set(old_sections) & set(new_sections)):
+        old_sha = old_sections[identity].get('sha256')
+        new_sha = new_sections[identity].get('sha256')
+        if not old_sha or not new_sha or old_sha == new_sha:
+            continue
+        affected = [key for key in new_section_keys.get(identity, [])
+                    if key not in moved_keys]
+        if not affected:
+            continue
+        prose_changes.append(
+            '%s (keys: %s): section text changed (%s -> %s)'
+            % (section_label(identity), ', '.join(affected),
+               old_sha[:12], new_sha[:12])
+        )
+    if prose_changes:
+        problems.append(
+            'section prose changes (%d):\n    ' % len(prose_changes)
+            + '\n    '.join(prose_changes)
+        )
+
     return problems
 
 
@@ -671,21 +818,274 @@ def load_stored(path):
     return payload
 
 
+# ---------------------------------------------------------------------------
+# Gap report
+# ---------------------------------------------------------------------------
+
+
+def word_count(text):
+    """Approximate word count over Unicode word tokens."""
+    return len(TOKEN_RE.findall(text))
+
+
+def shingle_set(text, size=SHINGLE_SIZE):
+    """Return the set of literal token n-grams (short text -> one shingle)."""
+    tokens = TOKEN_RE.findall(text.lower())
+    if not tokens:
+        return set()
+    if len(tokens) <= size:
+        return {tuple(tokens)}
+    return {tuple(tokens[index:index + size])
+            for index in range(len(tokens) - size + 1)}
+
+
+def coverage_fraction(upstream_shingles, ours_shingles):
+    """Fraction of upstream shingles present in the comparison set."""
+    if not upstream_shingles:
+        return 1.0
+    return len(upstream_shingles & ours_shingles) / len(upstream_shingles)
+
+
+def display_path(path):
+    try:
+        return path.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.resolve().as_posix()
+
+
+def load_local_index(ours_dir):
+    """Index local settings pages by lower-case filename stem."""
+    if not ours_dir.is_dir():
+        raise UpstreamError(f'local settings directory not found: {ours_dir}')
+    index = {}
+    duplicates = []
+    for path in sorted(ours_dir.rglob('*.md')):
+        if not path.is_file():
+            continue
+        try:
+            text = path.read_text(encoding='utf-8')
+        except (OSError, UnicodeDecodeError) as exc:
+            raise UpstreamError(f'cannot read {path}: {exc}') from exc
+        stem = path.stem.lower()
+        if stem in index:
+            duplicates.append(display_path(path))
+            continue
+        index[stem] = {
+            'path': path,
+            'display': display_path(path),
+            'words': word_count(text),
+            'shingles': shingle_set(text),
+            'placeholder': bool(PLACEHOLDER_RE.search(text)),
+        }
+    if duplicates:
+        print('note: duplicate local page stems ignored: %s'
+              % ', '.join(duplicates[:5]), file=sys.stderr)
+    return index
+
+
+def gather_upstream_sections(pages):
+    """Return page#anchor -> section text and mapped keys, in document order."""
+    sections = {}
+    order = []
+    for page, text in pages:
+        parsed, occurrences = parse_page(text)
+        for key, section_id in occurrences:
+            identity = (page, section_id)
+            if identity not in sections:
+                section = parsed[section_id]
+                sections[identity] = {
+                    'page': page,
+                    'anchor': section_id,
+                    'heading': section['heading'],
+                    'text': section['text'],
+                    'keys': [],
+                }
+                order.append(identity)
+            bucket = sections[identity]['keys']
+            if key not in bucket:
+                bucket.append(key)
+    return sections, order
+
+
+def markdown_cell(value):
+    """Escape one value for a Markdown table cell."""
+    return str(value).replace('|', '\\|').replace('\n', ' ')
+
+
+def select_local_page(keys, local_index):
+    """Return the longest corresponding local key page, path breaks ties."""
+    candidates = []
+    seen_paths = set()
+    for key in keys:
+        item = local_index.get(key.lower())
+        if item is None or item['display'] in seen_paths:
+            continue
+        seen_paths.add(item['display'])
+        candidates.append(item)
+    if not candidates:
+        return None
+    return sorted(candidates,
+                  key=lambda item: (-item['words'], item['display']))[0]
+
+
+def score_gap_section(identity, section, local_index, union_shingles):
+    """Return the section table row and an optional union coverage row."""
+    section_shingles = shingle_set(section['text'])
+    selected = select_local_page(section['keys'], local_index)
+    if selected is not None:
+        coverage = coverage_fraction(section_shingles, selected['shingles'])
+        ours_words = selected['words']
+        local_page = selected['display']
+        placeholder = 'yes' if selected['placeholder'] else 'no'
+    else:
+        coverage = 0.0
+        ours_words = 0
+        local_page = '-'
+        placeholder = '-'
+
+    key_label = ', '.join(f'`{key}`' for key in section['keys'])
+    label = section_label(identity)
+    row = {
+        'coverage': coverage,
+        'keys': key_label,
+        'label': label,
+        'upstream_words': word_count(section['text']),
+        'ours_words': ours_words,
+        'local_page': local_page,
+        'placeholder': placeholder,
+    }
+    union_coverage = coverage_fraction(section_shingles, union_shingles)
+    union_row = None
+    if union_coverage < UNION_COVERAGE_THRESHOLD:
+        union_row = {
+            'coverage': union_coverage,
+            'keys': key_label,
+            'label': label,
+        }
+    return row, union_row
+
+
+def render_gap_report(rows, union_rows, ours_dir, local_pages, commit):
+    """Render the Markdown gap report from scored rows."""
+    lines = [
+        '# Upstream settings gap report',
+        '',
+        '- Upstream: `OrcaSlicer_WIKI` @ `main` (commit: `%s`)' % commit,
+        '- Local settings root: `%s` (%d pages)'
+        % (display_path(ours_dir), local_pages),
+        '- Mapped upstream sections: %d' % len(rows),
+        '- Coverage: literal %d-word-shingle containment (a screening metric, '
+        'not semantic proof)' % SHINGLE_SIZE,
+        '- Ours words: longest corresponding local key page; coverage is '
+        'measured against that same page',
+        '- Multi-key sections: only the longest page is scored above; shared '
+        'text on the other pages counts only in union coverage',
+        '',
+        '## Section coverage (worst first)',
+        '',
+        '| Coverage | Key(s) | Upstream page#anchor | Upstream words '
+        '| Ours words | Local page | Placeholder |',
+        '|---:|---|---|---:|---:|---|---|',
+    ]
+    for row in rows:
+        lines.append(
+            '| %.1f%% | %s | %s | %d | %d | %s | %s |'
+            % (row['coverage'] * 100, markdown_cell(row['keys']),
+               markdown_cell(row['label']), row['upstream_words'],
+               row['ours_words'], markdown_cell(row['local_page']),
+               row['placeholder'])
+        )
+
+    lines.extend([
+        '',
+        '## Union coverage',
+        '',
+        'Sections below %d%% when their shingles are checked against the union '
+        'of all local settings pages (shared reference pages count): %d of %d.'
+        % (int(UNION_COVERAGE_THRESHOLD * 100), len(union_rows), len(rows)),
+        '',
+    ])
+    if union_rows:
+        lines.extend([
+            '| Union coverage | Key(s) | Upstream page#anchor |',
+            '|---:|---|---|',
+        ])
+        for row in union_rows:
+            lines.append(
+                '| %.1f%% | %s | %s |'
+                % (row['coverage'] * 100, markdown_cell(row['keys']),
+                   markdown_cell(row['label']))
+            )
+    else:
+        lines.append('All mapped sections reach at least %d%% union coverage.'
+                     % int(UNION_COVERAGE_THRESHOLD * 100))
+    return '\n'.join(lines) + '\n'
+
+
+def build_gap_report(pages, upstream_map, ours_dir):
+    """Render the Markdown gap report for local settings pages."""
+    sections, order = gather_upstream_sections(pages)
+    if not sections:
+        raise UpstreamError('no upstream sections with mapped keys')
+    local_index = load_local_index(ours_dir)
+
+    union_shingles = set()
+    for item in local_index.values():
+        union_shingles |= item['shingles']
+
+    rows = []
+    union_rows = []
+    for identity in order:
+        row, union_row = score_gap_section(
+            identity, sections[identity], local_index, union_shingles)
+        rows.append(row)
+        if union_row is not None:
+            union_rows.append(union_row)
+
+    rows.sort(key=lambda row: (row['coverage'], row['label'], row['keys']))
+    union_rows.sort(key=lambda row: (row['coverage'], row['label'], row['keys']))
+
+    return render_gap_report(
+        rows, union_rows, ours_dir, len(local_index),
+        upstream_map['meta'].get('source_commit') or 'unknown')
+
+
 def main():
     parser = argparse.ArgumentParser(
         description='Map upstream OrcaSlicer wiki settings keys and detect drift.'
     )
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         '--check',
         action='store_true',
         help='compare with tools/kb_index/upstream_map.json; do not rewrite it',
+    )
+    mode.add_argument(
+        '--gap-report',
+        action='store_true',
+        help='report local settings coverage against upstream sections',
     )
     parser.add_argument(
         '--offline',
         metavar='DIR',
         help='read from a local OrcaSlicer_WIKI checkout instead of the network',
     )
+    parser.add_argument(
+        '--ours',
+        metavar='DIR',
+        help='local settings root for --gap-report (default: wiki/settings)',
+    )
+    parser.add_argument(
+        '--output',
+        metavar='FILE',
+        help='write --gap-report Markdown to FILE instead of stdout',
+    )
     args = parser.parse_args()
+
+    if args.ours and not args.gap_report:
+        parser.error('--ours requires --gap-report')
+    if args.output and not args.gap_report:
+        parser.error('--output requires --gap-report')
 
     try:
         if args.offline:
@@ -699,6 +1099,29 @@ def main():
         return 1
 
     meta = upstream_map['meta']
+
+    if args.gap_report:
+        ours_dir = (Path(args.ours).expanduser() if args.ours
+                    else ROOT / 'wiki' / 'settings')
+        try:
+            report = build_gap_report(pages, upstream_map, ours_dir.resolve())
+        except UpstreamError as exc:
+            print(f'error: {exc}', file=sys.stderr)
+            return 1
+        if args.output:
+            output_path = Path(args.output).expanduser()
+            try:
+                output_path.parent.mkdir(parents=True, exist_ok=True)
+                with open(output_path, 'w', encoding='utf-8', newline='\n') as handle:
+                    handle.write(report)
+            except OSError as exc:
+                print(f'error: cannot write {output_path}: {exc}', file=sys.stderr)
+                return 1
+            print(f'wrote {output_path}')
+        else:
+            print(report, end='')
+        return 0
+
     if args.check:
         try:
             stored = load_stored(OUT_PATH)
