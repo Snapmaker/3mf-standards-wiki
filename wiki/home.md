@@ -58,6 +58,21 @@
 | [Pressure Advance](calibration/pressure_advance_calib.md) | PA 测试塔与取值，适用 Klipper |
 | [最大体积速度](calibration/volumetric_speed_calib.md) | Max flowrate 测试与 `filament_max_volumetric_speed` |
 | [回抽测试](calibration/retraction_calib.md) | 回抽塔、拉丝与 Z-hop 调整 |
+| [Cornering 校准](calibration/cornering_calib.md) | Junction Deviation 测试塔与取值 |
+| [VFA 校准](calibration/vfa_calib.md) | 速度扫掠找出振纹区间 |
+
+## Print Prepare
+
+Prepare 页的模型准备工具：
+
+| 页面 | 内容 |
+|---|---|
+| [Prepare 工具栏](print_prepare/prepare_basic.md) | Add Objects / Add Plate / Measure |
+| [对象操作](print_prepare/prepare_object_manipulation.md) | 移动、旋转、缩放、Lay on Face |
+| [可变层高](print_prepare/prepare_variable_layer_height.md) | 按区域调整层高 |
+| [切割工具](print_prepare/prepare_cutting_tool.md) | 切割平面、保留/移除部分 |
+| [Mesh Boolean](print_prepare/prepare_mesh_boolean.md) | 并集、差集、交集 |
+| [绘画工具](print_prepare/prepare_painting_tools.md) | 支撑、接缝、Fuzzy Skin 绘制 |
 
 ## 规划中
 
