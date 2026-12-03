@@ -30,9 +30,9 @@ wiki/
 ├── preset/               ← 预设：命名与继承规范，耗材 / 工艺 / 打印机预设文件格式
 ├── settings/             ← 设置参数：printer/、filament/、process/ 每键一页；分组内 *_reference.md 为跨键主题页
 ├── calibration/          ← 用户校准流程：温度、流量、PA、最大体积速度、回抽、Cornering、VFA
-├── print_prepare/        ← Prepare 页工具：工具栏、对象操作、可变层高、切割、布尔、绘画
-├── general_settings/     ← 支撑页：显示模式与取值类型
-├── cli/                  ← 支撑页：命令行切片
+├── print_prepare/        ← Prepare 页工具：工具栏、对象操作、可变层高、切割、布尔、绘画、STL 转换、自动定向/摆放、对象集、Emboss、装配
+├── general_settings/     ← 导入导出、快捷键、更改处理、显示模式与取值类型
+├── cli/                  ← 命令行切片：模式、Actions、Transform、Misc
 ├── developer_reference/  ← 支撑页：内置占位符变量
 └── images/               ← 图片
 tools/kb_index/           ← Agent 索引生成器、字段字典源数据与维护者元数据

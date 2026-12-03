@@ -73,6 +73,31 @@ Prepare 页的模型准备工具：
 | [切割工具](print_prepare/prepare_cutting_tool.md) | 切割平面、保留/移除部分 |
 | [Mesh Boolean](print_prepare/prepare_mesh_boolean.md) | 并集、差集、交集 |
 | [绘画工具](print_prepare/prepare_painting_tools.md) | 支撑、接缝、Fuzzy Skin 绘制 |
+| [STL Transformation](print_prepare/prepare_stl_transformation.md) | Simplify / Fix Model |
+| [自动定向](print_prepare/prepare_auto_orient.md) | Auto Orient |
+| [自动摆放](print_prepare/prepare_auto_arrange.md) | Auto Arrange |
+| [对象集](print_prepare/prepare_object_set.md) | 实例、Split to Objects / Parts |
+| [Emboss](print_prepare/prepare_emboss.md) | 文字与 SVG 浮雕 |
+| [装配工具](print_prepare/prepare_assembly_tools.md) | Assemble / Assembly View |
+
+## 通用设置
+
+| 页面 | 内容 |
+|---|---|
+| [导入与导出](general_settings/import_export.md) | 支持格式、工程/几何导入、导出方式 |
+| [键盘快捷键](general_settings/keyboard_shortcuts.md) | 主要快捷键与 Preferences 入口 |
+| [转移或丢弃更改](general_settings/transfer_discard_changes.md) | 切换预设/打印机/工程时的更改处理 |
+| [显示模式](general_settings/option_mode.md) | Simple / Advanced / Develop |
+| [取值类型](general_settings/option_type.md) | 参数类型、默认值、单位、范围 |
+
+## 命令行
+
+| 页面 | 内容 |
+|---|---|
+| [CLI 模式](cli/cli_mode.md) | 命令行切片入口与设置覆盖语法 |
+| [CLI Actions](cli/cli_actions.md) | 切片、导出、修复等 action 参数 |
+| [CLI Transform](cli/cli_transform.md) | 缩放、旋转、平移、摆放等变换参数 |
+| [CLI Misc](cli/cli_misc.md) | 配置文件、输出目录、日志等杂项参数 |
 
 ## 规划中
 
