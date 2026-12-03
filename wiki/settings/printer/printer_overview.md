@@ -75,6 +75,8 @@
 
 ## Extruder N (`extruder/`)
 
+> Topic page: [Retraction reference](extruder/retraction_reference.md)
+
 - ✅ [`nozzle_diameter`](extruder/nozzle_diameter.md) (Size)
 - ✅ [`min_layer_height`](extruder/min_layer_height.md) (Layer height limits)
 - ✅ [`max_layer_height`](extruder/max_layer_height.md) (Layer height limits)
@@ -101,6 +103,8 @@
 - ✅ [`retract_lift_below`](extruder/retract_lift_below.md) (Z-Hop)
 
 ## Motion ability (`motion_ability/`)
+
+> Topic page: [Machine limits reference](motion_ability/machine_limits_reference.md)
 
 - ✅ [`emit_machine_limits_to_gcode`](motion_ability/emit_machine_limits_to_gcode.md) (Advanced)
 - ✅ [`resonance_avoidance`](motion_ability/resonance_avoidance.md) (Resonance Avoidance)

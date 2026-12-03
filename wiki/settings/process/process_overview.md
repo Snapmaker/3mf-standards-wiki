@@ -5,7 +5,7 @@
 
 ## Quality (`quality/`)
 
-> Topic pages: [Wall generator reference](quality/wall_generator_reference.md) · [Seam and scarf reference](quality/seam_scarf_reference.md)
+> Topic pages: [Wall generator reference](quality/wall_generator_reference.md) · [Seam and scarf reference](quality/seam_scarf_reference.md) · [Precision reference](quality/precision_reference.md)
 
 - ✅ [`layer_height`](quality/layer_height.md) (Layer height)
 - ✅ [`initial_layer_print_height`](quality/initial_layer_print_height.md) (Layer height)

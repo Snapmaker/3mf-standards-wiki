@@ -5,6 +5,8 @@
 
 ## Filament (`filament/`)
 
+> Topic pages: [Material temperatures reference](filament/material_temperatures_reference.md) · [Flow and Pressure Advance reference](filament/flow_pressure_advance_reference.md)
+
 - ✅ [`filament_type`](filament/filament_type.md) (Basic information)
 - ✅ [`filament_vendor`](filament/filament_vendor.md) (Basic information)
 - ✅ [`filament_soluble`](filament/filament_soluble.md) (Basic information)
