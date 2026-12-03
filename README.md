@@ -29,6 +29,7 @@ wiki/
 ├── specification/        ← 格式规范：3mf/、gcode.3mf/
 ├── preset/               ← 预设：命名与继承规范，耗材 / 工艺 / 打印机预设文件格式
 ├── settings/             ← 设置参数：printer/、filament/、process/ 每键一页；分组内 *_reference.md 为跨键主题页
+├── calibration/          ← 用户校准流程：温度、流量、PA、最大体积速度、回抽
 ├── general_settings/     ← 支撑页：显示模式与取值类型
 ├── cli/                  ← 支撑页：命令行切片
 ├── developer_reference/  ← 支撑页：内置占位符变量

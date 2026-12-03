@@ -201,7 +201,7 @@
 
 ## Support (`support/`)
 
-> Topic page: [Tree support reference](support/support_tree_reference.md)
+> Topic pages: [Tree support reference](support/support_tree_reference.md) · [Support interface reference](support/support_interface_reference.md)
 
 - ✅ [`enable_support`](support/enable_support.md) (Support)
 - ✅ [`support_type`](support/support_type.md) (Support)
@@ -256,7 +256,7 @@
 
 ## Multimaterial (`multimaterial/`)
 
-> Topic page: [Prime tower reference](multimaterial/prime_tower_reference.md)
+> Topic pages: [Prime tower reference](multimaterial/prime_tower_reference.md) · [Flushing reference](multimaterial/flushing_reference.md)
 
 - ✅ [`enable_prime_tower`](multimaterial/enable_prime_tower.md) (Prime tower)
 - ✅ [`prime_tower_width`](multimaterial/prime_tower_width.md) (Prime tower)

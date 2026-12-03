@@ -46,6 +46,19 @@
 
 键页元数据行（Mode / Variable / Type / Default / Unit / Range / Aliases / Options / CLI Example）的含义见支撑页：[Mode 显示模式](general_settings/option_mode.md) · [Type 取值类型](general_settings/option_type.md) · [内置占位符变量](developer_reference/built_in_placeholders_variables.md) · [CLI 命令行](cli/cli_mode.md)
 
+## 校准
+
+按“温度 → 流量比例 → Pressure Advance → 最大体积速度 → 回抽”的顺序逐项校准，每页说明测试方法、结果判读和要改的参数：
+
+| 页面 | 内容 |
+|---|---|
+| [校准总览](calibration/calibration_overview.md) | 建议顺序、前置条件、何时需要重新校准 |
+| [温度校准](calibration/temp_calib.md) | 温度塔的打印与判读，调整喷嘴温度 |
+| [流量比例校准](calibration/flow_ratio_calib.md) | Pass 1 / Pass 2 / YOLO 的用法与结果判读 |
+| [Pressure Advance](calibration/pressure_advance_calib.md) | PA 测试塔与取值，适用 Klipper |
+| [最大体积速度](calibration/volumetric_speed_calib.md) | Max flowrate 测试与 `filament_max_volumetric_speed` |
+| [回抽测试](calibration/retraction_calib.md) | 回抽塔、拉丝与 Z-hop 调整 |
+
 ## 规划中
 
 - 3mf 工程文件规范定稿：正文中的「待定」项收敛后去掉标注

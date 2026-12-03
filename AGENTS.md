@@ -15,7 +15,8 @@
 | `wiki/preset/` | 现有 | 预设体系文档：命名与继承规范，耗材/工艺/打印机预设文件格式标准 |
 | `wiki/general_settings/` `wiki/cli/` `wiki/developer_reference/` | 现有（支撑页） | 键页元数据支撑页（`option_mode` / `option_type` / `built_in_placeholders_variables` / `cli_mode`，2026-11-19 自上游移植并修订）；其余内容随软件完整文档阶段扩充，**目录名与上游 OrcaSlicer wiki 一致** |
 | `wiki/user_profiles/` | 预留 | 用户配置目录、配置迁移与云端配置说明，**目录名与上游 OrcaSlicer wiki 一致** |
-| `wiki/print_prepare/` `wiki/calibration/` `wiki/guides/` `wiki/releases/` | 预留 | 软件完整文档阶段启用，**目录名与上游 OrcaSlicer wiki 一致**，便于对照迁移 |
+| `wiki/calibration/` | 现有（试行） | 用户校准流程：温度、流量比例、Pressure Advance、最大体积速度、回抽；目录名与上游 OrcaSlicer wiki 一致 |
+| `wiki/print_prepare/` `wiki/guides/` `wiki/releases/` | 预留 | 软件完整文档阶段启用，**目录名与上游 OrcaSlicer wiki 一致**，便于对照迁移 |
 | `wiki/design/` `wiki/plugins/` `wiki/speed_dial/` `wiki/publishing_3mf/` | 预留（当前 fork 未包含） | 上游 OrcaSlicer 已有、Snapmaker Orca 当前版本无对应功能；待上游基线升级并确认功能后再启用，目录名保持与上游一致 |
 
 仓库级目录：`tools/kb_index/` 放 Agent 索引生成器、字段字典源数据与维护者元数据（`search_terms.json`、`spec_meta.json`、`field_dictionary.csv`）；`index/` 放生成产物 `kb_index.json`、`field_dictionary.json`。两者不进 wiki 正文，发布约定与 wiki 相同。

@@ -56,7 +56,7 @@
 
 ## Cooling (`cooling/`)
 
-> Topic page: [Cooling reference](cooling/cooling_reference.md)
+> Topic pages: [Cooling reference](cooling/cooling_reference.md) · [Air filtration reference](cooling/air_filtration_reference.md)
 
 - ✅ [`close_fan_the_first_x_layers`](cooling/close_fan_the_first_x_layers.md) (Cooling for specific layer)
 - ✅ [`full_fan_speed_layer`](cooling/full_fan_speed_layer.md) (Cooling for specific layer)
