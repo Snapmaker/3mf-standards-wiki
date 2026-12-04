@@ -5,7 +5,7 @@
 
 ## Quality (`quality/`)
 
-> Topic pages: [Wall generator reference](quality/wall_generator_reference.md) · [Seam and scarf reference](quality/seam_scarf_reference.md) · [Precision reference](quality/precision_reference.md)
+> Topic pages: [Wall generator reference](quality/wall_generator_reference.md) · [Seam and scarf reference](quality/seam_scarf_reference.md) · [Precision reference](quality/precision_reference.md) · [Line width reference](quality/line_width_reference.md)
 
 - ✅ [`layer_height`](quality/layer_height.md) (Layer height)
 - ✅ [`initial_layer_print_height`](quality/initial_layer_print_height.md) (Layer height)
@@ -201,7 +201,7 @@
 
 ## Support (`support/`)
 
-> Topic pages: [Tree support reference](support/support_tree_reference.md) · [Support interface reference](support/support_interface_reference.md)
+> Topic pages: [Tree support reference](support/support_tree_reference.md) · [Support interface reference](support/support_interface_reference.md) · [Support structure reference](support/support_structure_reference.md)
 
 - ✅ [`enable_support`](support/enable_support.md) (Support)
 - ✅ [`support_type`](support/support_type.md) (Support)
@@ -303,6 +303,8 @@
 - ✅ [`dithering_local_z_infill`](multimaterial/dithering_local_z_infill.md) (Color Mixing (Experimental))
 
 ## Others (`others/`)
+
+> Topic page: [Brim and skirt reference](others/brim_skirt_reference.md)
 
 - ✅ [`skirt_loops`](others/skirt_loops.md) (Skirt)
 - ✅ [`skirt_type`](others/skirt_type.md) (Skirt)
