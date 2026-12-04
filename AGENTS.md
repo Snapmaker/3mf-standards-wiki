@@ -86,7 +86,7 @@
   - 格式问题 → `wiki/specification/3mf/`、`wiki/specification/gcode.3mf/`；先定位条款号，再读正文。
   - 预设问题 → `wiki/preset/`。
   - 参数问题 → `wiki/settings/<tab>/<group>/<key>.md`；不确定键名时先查对应 `*_overview.md`，跨端字段查 `gcode_3mf_interaction_fields.md`。
-  - `index/kb_index.json` 是试点索引（11 篇规范 + 12 个键），不是全量索引；未命中时按上述路径直接查文件。
+  - `index/kb_index.json` 覆盖 11 篇规范、12 个代表键、21 个设置主题页与 34 个软件文档页（校准 / Print Prepare / General Settings / CLI / 用户配置 / 指南），不是全量索引；533 个设置键未逐页索引，未命中时按上述路径直接查文件。
   - 写入白名单 / 字段字典 → `index/field_dictionary.json`；先看 `stats` 与 `whitelist_candidate_keys`，再按 `key` 查逐项记录（`type`、`alias_of`、`default_status`、`approval`、`page`）。`page` 为 `null` 不代表键缺失或待补：键页只覆盖用户可改参数，内部标识 / 预设元数据 / 派生状态 / 实验特性键由字典与规范条款覆盖；用户可改但未建页的键按补页清单排期。
 - **引用格式**：给出「提交号 · 相对路径 · 原文标题或条款号」；规范条款用锚点定位，键页引用键名与标题；字段字典引用键名、`category` 与 `approval` 状态。
 - **状态区分**：明确区分「产品现状」「草案要求」「待定」；`> Status: placeholder` 的页面只使用已有信息，不补写结论；`> Status: cross-reference` 的页面指向主参数页。字段字典的 `approval` 状态：`pending`（样本出现，待确认）、`pending_review`（废弃候选待逐项定论）、`banned_draft`（草案禁入）、`approved`、`rejected`；只有 `approved` 可作为批准写入依据，不要把 `pending` 表述为已批准。

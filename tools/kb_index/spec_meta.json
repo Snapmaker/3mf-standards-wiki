@@ -2,10 +2,18 @@
   "field_dictionary": "index/field_dictionary.json",
   "known_gaps": [
     "584 键逐项字典已提供（index/field_dictionary.json）；批准写入与适用版本待维护者确认",
-    "guides/、calibration/、print_prepare/ 页面尚未移植，相关链接已改为纯文字",
-    "32 个占位页仅含内置元数据与 tooltip，正文内容待补",
-    "本索引为试点：11 篇格式规范 + 12 个设置键，未覆盖全部 552 个 wiki 页"
+    "索引覆盖 11 篇格式规范、12 个代表设置键、全部设置主题页与主要软件文档页；533 个设置键未逐页索引，按路径直接查",
+    "Releases 目录尚未建立；Developer Reference 目前只有内置占位符变量页"
   ],
+  "page_families": {
+    "wiki/calibration": {"family": "calibration", "status": "current", "lang": "zh"},
+    "wiki/print_prepare": {"family": "print_prepare", "status": "current", "lang": "zh"},
+    "wiki/guides": {"family": "guides", "status": "current", "lang": "zh"},
+    "wiki/user_profiles": {"family": "user_profiles", "status": "current", "lang": "zh"},
+    "wiki/general_settings": {"family": "general_settings", "status": "current", "lang": "zh"},
+    "wiki/cli": {"family": "cli", "status": "current", "lang": "zh"},
+    "wiki/developer_reference": {"family": "developer_reference", "status": "current", "lang": "zh"}
+  },
   "specs": {
     "wiki/specification/3mf/3mf_standard.md": {
       "family": "3mf",

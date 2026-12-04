@@ -3,8 +3,12 @@
 
 The index is a small, deterministic JSON file derived from Markdown only:
 
-  * the 11 format-specification pages (3MF / gcode.3mf / preset), and
-  * 12 representative setting key pages (pilot set).
+  * the 11 format-specification pages (3MF / gcode.3mf / preset),
+  * 12 representative setting key pages,
+  * every setting topic page (`*_reference.md`), and
+  * the software documentation pages listed under `page_families`
+    (calibration, print_prepare, guides, user_profiles, general_settings,
+    cli, developer_reference).
 
 It also points at the machine-readable field dictionary
 (index/field_dictionary.json), built separately by
@@ -267,6 +271,58 @@ def build_spec_entry(path, meta):
     return entry
 
 
+def page_id(path):
+    sub = path.relative_to(ROOT / 'wiki').with_suffix('')
+    return 'page.' + sub.as_posix().replace('/', '.')
+
+
+def setting_topic_id(path):
+    sub = path.relative_to(ROOT / 'wiki' / 'settings').with_suffix('')
+    return 'setting_topic.' + sub.as_posix().replace('/', '.')
+
+
+def first_title(text, fallback):
+    for line in text.splitlines():
+        if line.startswith('# '):
+            return line[2:].strip()
+    return fallback
+
+
+def build_topic_entry(path, search_terms):
+    text = read(path)
+    entry = {
+        'id': setting_topic_id(path),
+        'kind': 'setting_topic',
+        'path': rel(path),
+        'lang': 'en',
+        'title': first_title(text, path.stem),
+        'family': 'settings',
+        'status': 'current',
+        'outline': parse_outline(text),
+    }
+    terms = search_terms.get(path.stem)
+    if terms:
+        entry['search_terms'] = terms
+    return entry
+
+
+def build_page_entry(path, meta):
+    text = read(path)
+    entry = {
+        'id': page_id(path),
+        'kind': 'page',
+        'path': rel(path),
+        'lang': meta.get('lang', 'zh'),
+        'title': first_title(text, path.stem),
+        'family': meta['family'],
+        'status': meta.get('status', 'current'),
+        'outline': parse_outline(text),
+    }
+    if meta.get('scope'):
+        entry['scope'] = meta['scope']
+    return entry
+
+
 def build_index():
     search_terms = json.loads(read(ROOT / 'tools' / 'kb_index' / 'search_terms.json'))
     spec_meta = json.loads(read(ROOT / 'tools' / 'kb_index' / 'spec_meta.json'))
@@ -280,6 +336,11 @@ def build_index():
     for path in sorted((ROOT / 'wiki' / 'settings').rglob('*.md')):
         if path.stem in search_terms:
             entries.append(build_setting_entry(path, status_by_path, group_by_path, gcode_map, search_terms))
+    for path in sorted((ROOT / 'wiki' / 'settings').rglob('*_reference.md')):
+        entries.append(build_topic_entry(path, search_terms))
+    for dir_str, meta in sorted(spec_meta.get('page_families', {}).items()):
+        for path in sorted((ROOT / dir_str).glob('*.md')):
+            entries.append(build_page_entry(path, meta))
     for path_str, meta in spec_meta['specs'].items():
         entries.append(build_spec_entry(ROOT / path_str, meta))
 
