@@ -24,7 +24,7 @@
   - [5.5 外拆对象文件与部件关系](#55-外拆对象文件与部件关系)
 - [6 工程配置与参数覆盖](#6-工程配置与参数覆盖)
   - [6.1 对象与盘索引：Metadata/model_settings.config](#61-对象与盘索引metadatamodel_settingsconfig)
-  - [6.2 三层参数覆盖](#62-三层参数覆盖)
+  - [6.2 参数覆盖优先级（五层栈）](#62-参数覆盖优先级五层栈)
   - [6.3 全量配置快照：Metadata/project_settings.config](#63-全量配置快照metadataproject_settingsconfig)
   - [6.4 内嵌预设：Metadata/*_settings_N.config](#64-内嵌预设metadata_settings_nconfig)
   - [6.5 条件性工程数据文件](#65-条件性工程数据文件)
