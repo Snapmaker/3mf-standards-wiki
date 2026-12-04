@@ -496,11 +496,6 @@
           "level": 2,
           "title": "其他动作",
           "anchor": "其他动作"
-        },
-        {
-          "level": 2,
-          "title": "与上游文档的差异",
-          "anchor": "与上游文档的差异"
         }
       ]
     },
@@ -557,11 +552,6 @@
           "level": 2,
           "title": "帮助与版本",
           "anchor": "帮助与版本"
-        },
-        {
-          "level": 2,
-          "title": "与上游文档的差异",
-          "anchor": "与上游文档的差异"
         }
       ]
     },
@@ -649,11 +639,6 @@
           "level": 2,
           "title": "合并与复制",
           "anchor": "合并与复制"
-        },
-        {
-          "level": 2,
-          "title": "与上游文档的差异",
-          "anchor": "与上游文档的差异"
         }
       ]
     },
@@ -3020,11 +3005,6 @@
           "level": 2,
           "title": "Interaction with bridge speeds",
           "anchor": "interaction-with-bridge-speeds"
-        },
-        {
-          "level": 2,
-          "title": "Upstream four-band model",
-          "anchor": "upstream-four-band-model"
         },
         {
           "level": 2,
