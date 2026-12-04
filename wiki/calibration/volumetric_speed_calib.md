@@ -27,7 +27,7 @@
 
 > [!NOTE]
 > **本版本只有一个体积速度上限**
-> 上游 OrcaSlicer 还区分「外壁最大体积速度」（Max external volumetric speed），本版本没有这个设置。测试塔表面先失去光泽的位置只能作为留余量的参考，最终要填的只有 `filament_max_volumetric_speed`。
+> 本版本没有单独的「外壁最大体积速度」设置。测试塔表面先失去光泽的位置只能作为留余量的参考，最终要填的只有 `filament_max_volumetric_speed`。
 
 ## 开始之前
 
