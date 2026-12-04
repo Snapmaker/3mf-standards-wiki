@@ -45,3 +45,13 @@ AGENTS.md                 ← 写作约定：目录、命名、链接、文风
 ## 参与贡献
 
 新增或修改页面前，先读 [AGENTS.md](AGENTS.md)。
+
+提交前建议本地运行：
+
+```bash
+python tools/kb_index/build_index.py --check
+python tools/kb_index/build_field_dictionary.py --check
+python tools/kb_index/check_links.py
+```
+
+CI 会在 push / PR 时运行同样的检查，并每周检查上游 wiki 漂移。

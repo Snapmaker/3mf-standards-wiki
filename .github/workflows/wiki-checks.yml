@@ -1,0 +1,40 @@
+name: wiki-checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly on Monday 02:17 UTC; upstream drift is reported separately.
+    - cron: '17 2 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: index, dictionary and links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Index is up to date
+        run: python tools/kb_index/build_index.py --check
+      - name: Field dictionary is up to date
+        run: python tools/kb_index/build_field_dictionary.py --check
+      - name: Internal links and anchors
+        run: python tools/kb_index/check_links.py
+
+  upstream-drift:
+    name: upstream wiki drift (scheduled/manual)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare snapshot with live upstream
+        run: python tools/kb_index/build_upstream_map.py --check

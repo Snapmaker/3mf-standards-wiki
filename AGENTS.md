@@ -91,4 +91,4 @@
 - **引用格式**：给出「提交号 · 相对路径 · 原文标题或条款号」；规范条款用锚点定位，键页引用键名与标题；字段字典引用键名、`category` 与 `approval` 状态。
 - **状态区分**：明确区分「产品现状」「草案要求」「待定」；`> Status: placeholder` 的页面只使用已有信息，不补写结论；`> Status: cross-reference` 的页面指向主参数页。字段字典的 `approval` 状态：`pending`（样本出现，待确认）、`pending_review`（废弃候选待逐项定论）、`banned_draft`（草案禁入）、`approved`、`rejected`；只有 `approved` 可作为批准写入依据，不要把 `pending` 表述为已批准。
 - **冲突处理**：跨页冲突时引用双方并指出差异；找不到依据时说明本快照的缺口，不编造。
-- **索引维护**：新增或修改索引覆盖的页面后，运行 `python tools/kb_index/build_index.py` 重建；提交前运行 `--check` 校验产物与页面一致。中文检索词在 `tools/kb_index/search_terms.json` 维护，规范状态与范围在 `tools/kb_index/spec_meta.json` 维护。新增或修改字段字典后，运行 `python tools/kb_index/build_field_dictionary.py` 重建 `index/field_dictionary.json`，提交前运行 `--check`。
+- **索引维护**：新增或修改索引覆盖的页面后，运行 `python tools/kb_index/build_index.py` 重建；提交前运行 `--check` 校验产物与页面一致。中文检索词在 `tools/kb_index/search_terms.json` 维护，规范状态与范围在 `tools/kb_index/spec_meta.json` 维护。新增或修改字段字典后，运行 `python tools/kb_index/build_field_dictionary.py` 重建 `index/field_dictionary.json`，提交前运行 `--check`。内部链接、锚点和本地图片用 `python tools/kb_index/check_links.py` 校验；CI 在 `.github/workflows/wiki-checks.yml` 中运行索引、字段字典和链接检查，并定时检查上游漂移。
