@@ -10,7 +10,6 @@ The overhang speed group slows down perimeter extrusion where the wall has littl
 - [Blending rules](#blending-rules)
 - [The 100% anchor](#the-100-anchor)
 - [Interaction with bridge speeds](#interaction-with-bridge-speeds)
-- [Upstream four-band model](#upstream-four-band-model)
 - [Related settings](#related-settings)
 
 ## Five anchors
@@ -49,10 +48,6 @@ Below 10% overhang the normal wall speed is used. Between two anchors the speed 
 - [`bridge_speed`](bridge_speed.md) sets the speed of externally visible bridges and acts as the ceiling for wall segments classified as overhang perimeters. The overhang anchors can slow such a segment further, but cannot make it faster than the bridge speed.
 - [`internal_bridge_speed`](internal_bridge_speed.md) applies only to bridges printed inside the part, not to overhang walls. It can be an absolute value or a percentage of `bridge_speed` (default 150%).
 - With [`slowdown_for_curled_perimeters`](slowdown_for_curled_perimeters.md) enabled, an overhanging perimeter that is part of a bridge is still treated as an overhang: the band speed applies and is capped by the external bridge speed.
-
-## Upstream four-band model
-
-The upstream OrcaSlicer 2.5 documentation describes four anchors (10%, 25%, 50% and 75%) with a 75-87% band, followed by either a hold at the 75% value or a blend to the external bridge speed above 87%. That is not how Snapmaker Orca 2.4.2 behaves: here the fifth anchor at 100% is part of the normal interpolation, and the 75-100% band is continuous. Do not apply the upstream 87% rule when tuning Snapmaker Orca.
 
 ## Related settings
 

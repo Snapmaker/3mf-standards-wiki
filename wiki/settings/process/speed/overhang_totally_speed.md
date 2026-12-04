@@ -19,7 +19,5 @@ If the value is expressed as a percentage, it is calculated from the [outer wall
 
 Fully unsupported walls are printed as overhang walls, whose base speed is the external [bridge speed](bridge_speed.md), so the actual speed never exceeds the external bridge speed.
 
-This level is a Snapmaker Orca extension: upstream OrcaSlicer has no separate 100% field and treats fully unsupported walls as bridges, applying the 75% overhang level capped at the external bridge speed (or the bridge speed itself when [Slow down for curled perimeters](slowdown_for_curled_perimeters.md) is disabled).
-
 > [!NOTE]
 > A value of `0` falls back to the 75% level; if [overhang_4_4_speed](overhang_4_4_speed.md) is also `0`, the wall speed is used.

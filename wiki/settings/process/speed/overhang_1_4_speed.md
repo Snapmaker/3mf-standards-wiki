@@ -26,9 +26,6 @@ When [Slow down for overhang](enable_overhang_speed.md) is enabled, these speeds
 If expressed as a percentage, the speed is calculated from the [outer wall speed](outer_wall_speed.md) for outer walls and from the [inner wall speed](inner_wall_speed.md) for inner walls.
 
 > [!NOTE]
-> Upstream OrcaSlicer 2.5 documentation describes a different four-band model (10-25%, 25-50%, 50-75%, 75-87%, blending into the external bridge speed above 87%). Do not apply that model to Snapmaker Orca: this software uses the five anchors above, with the 100% level controlled by [overhang_totally_speed](overhang_totally_speed.md).
-
-> [!NOTE]
 > A speed of `0` at the 10%, 25%, 50% or 75% level keeps the wall speed there, so the speed blends toward the wall speed instead of slowing down. The 100% level has its own fallback, described on [overhang_totally_speed](overhang_totally_speed.md).
 > [Slow down for curled perimeters](slowdown_for_curled_perimeters.md) extends the same slowdown to areas where walls have curled upwards.
 
