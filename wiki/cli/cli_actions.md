@@ -20,7 +20,6 @@
 - [升级 3mf 配置](#升级-3mf-配置)
 - [切片限制与检查](#切片限制与检查)
 - [其他动作](#其他动作)
-- [与上游文档的差异](#与上游文档的差异)
 
 ## 动作选项一览
 
@@ -128,7 +127,3 @@ snapmaker-orca old.3mf --uptodate --uptodate-settings "process.json;machine.json
 
 - `--load-defaultfila`：对没有显式载入耗材的对象，使用第一个耗材作为默认耗材。
 - `--pipe <管道名>`：把切片进度写入命名管道，便于外部工具集成；当前实现只在 Linux 构建中生效，Windows 构建可解析但不产生管道输出。
-
-## 与上游文档的差异
-
-上游命令行文档中的 `--export-gcode`、`--export-svg`、`--repair`、`--export-obj` 等选项在当前软件版本中不可用：`--help` 不列出，传入会提示 `Invalid option`。切片通过 `--slice` 完成，G-code 由 `--outputdir` 写出或嵌入 `--export-3mf` 导出的工程；模型修复没有独立命令行入口。

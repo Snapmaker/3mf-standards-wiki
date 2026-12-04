@@ -18,7 +18,6 @@
 - [3mf 元数据](#3mf-元数据)
 - [打印行为](#打印行为)
 - [帮助与版本](#帮助与版本)
-- [与上游文档的差异](#与上游文档的差异)
 
 ## 选项一览
 
@@ -107,9 +106,3 @@ snapmaker-orca model.3mf --makerlab-name my-tool --makerlab-version 1.0 --metada
 - `--help` / `-h`：打印命令行选项列表，首行同时给出版本信息。
 - 当前版本没有 `--version` 选项，需要版本号时看 `--help` 首行或图形界面的关于页面。
 - `--help-fff` / `--help-sla` 在当前版本不可用；完整的打印参数列表请查阅对应的设置页文档。
-
-## 与上游文档的差异
-
-上游命令行文档中的 `--export-statistics`、`--logfile`、`--align-to-y-axis`、`--allow-mix-temp` 等选项在当前软件版本中不可用：`--help` 不列出，传入会提示 `Invalid option`。
-
-`--downward-check` / `--downward-settings` 是打印机向下兼容检查的入口，但当前版本的 `--downward-check` 需要跟一个参数且随后会被拒绝，检查功能暂不可用，本页不展开；待该功能可用后再补充用法。

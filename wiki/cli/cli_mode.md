@@ -37,7 +37,7 @@ orca-slicer [输入文件...] [选项...]
 除 CLI 专用选项外，几乎所有界面设置页参数都能用 `--键名=值` 覆盖（键名下划线转连字符）。每个键的键名见其键页的 `[Variable]`/`[Variables]` 行。
 
 > [!NOTE]
-> 上游 wiki 列出不开放命令行覆盖的键共三类：预设身份与继承（`preset_name`、`inherits` 等）、打印主机凭据（`print_host`、`printhost_apikey` 等）、内部索引（`filament_self_index` 等），并记为 43 个。实际开放范围以实测为准：覆盖被拒提示 "Invalid option" 时，先查该键是否属于这三类。
+> 不开放命令行覆盖的键主要有三类：预设身份与继承（`preset_name`、`inherits` 等）、打印主机凭据（`print_host`、`printhost_apikey` 等）、内部索引（`filament_self_index` 等）。覆盖被拒提示 "Invalid option" 时，先查该键是否属于这三类。
 
 ## Example
 
@@ -45,4 +45,4 @@ orca-slicer [输入文件...] [选项...]
 orca-slicer model.3mf --load-settings "process.json;printer.json" --load-filaments filament.json --arrange 1 --slice 0 --export-3mf output.3mf
 ```
 
-加载工程 → 应用工艺/打印机/耗材设置 → 自动排版 → 全部盘切片 → 导出 3mf。（示例沿用上游文档，当前软件版本未逐项实测，用前先验证。）
+加载工程 → 应用工艺/打印机/耗材设置 → 自动排版 → 全部盘切片 → 导出 3mf。（示例仅示意参数组合，用前先按 `--help` 验证。）

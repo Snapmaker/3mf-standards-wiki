@@ -19,7 +19,6 @@
 - [旋转与缩放](#旋转与缩放)
 - [单位与贴床](#单位与贴床)
 - [合并与复制](#合并与复制)
-- [与上游文档的差异](#与上游文档的差异)
 
 ## 选项一览
 
@@ -75,7 +74,3 @@ snapmaker-orca model.stl --convert-unit --ensure-on-bed --export-stls out/stl
 ```bash
 snapmaker-orca model.3mf --slice 1 --repetitions 4 --export-3mf repeated.3mf
 ```
-
-## 与上游文档的差异
-
-上游命令行文档中的 `--repair`、`--cut` / `--cut-x` / `--cut-y`、`--split`、`--center`、`--align-xy`、`--scale-to-fit`、`--copy`、`--duplicate-grid` 等选项在当前软件版本中不可用：`--help` 不列出，传入会提示 `Invalid option`。需要的切割、修复和摆正操作请在图形界面 Prepare 页完成；复制整盘模型用 `--repetitions`。
