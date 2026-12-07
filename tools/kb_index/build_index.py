@@ -15,8 +15,9 @@ It also points at the machine-readable field dictionary
 build_field_dictionary.py.
 
 Curated metadata lives in two maintainer-edited files next to this script:
-search_terms.json (Chinese search terms) and spec_meta.json (spec status,
-version, scope, field-dictionary path and known gaps).
+search_terms.json (Chinese search terms) and spec_meta.json (spec and
+page-family status, spec version and scope, field-dictionary path and known
+gaps).
 
 Usage:
   python tools/kb_index/build_index.py
@@ -51,6 +52,10 @@ STATUS_RE = re.compile(r'^> Status:\s*(placeholder|cross-reference)', re.M)
 GCODE_NAME_RE = re.compile(r'^> G-code embedded name:\s*`([^`]+)`', re.M)
 OVERVIEW_RE = re.compile(r'^- (✅|🚧|🔗) \[`([^`]+)`\]\(([^)]+)\)(?:\s*\((.+)\))?')
 LINK_RE = re.compile(r'\[([^\]]*)\]\(([^)]+)\)')
+
+# Software doc pages and setting topic pages are unreviewed drafts; only
+# page_families in spec_meta.json can override this per family.
+UNREVIEWED_STATUS = 'draft'
 
 
 def read(path):
@@ -297,7 +302,7 @@ def build_topic_entry(path, search_terms):
         'lang': 'en',
         'title': first_title(text, path.stem),
         'family': 'settings',
-        'status': 'current',
+        'status': UNREVIEWED_STATUS,
         'outline': parse_outline(text),
     }
     terms = search_terms.get(path.stem)
@@ -315,7 +320,7 @@ def build_page_entry(path, meta):
         'lang': meta.get('lang', 'zh'),
         'title': first_title(text, path.stem),
         'family': meta['family'],
-        'status': meta.get('status', 'current'),
+        'status': meta.get('status', UNREVIEWED_STATUS),
         'outline': parse_outline(text),
     }
     if meta.get('scope'):

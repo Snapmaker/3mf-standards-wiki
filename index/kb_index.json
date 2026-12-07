@@ -12,7 +12,8 @@
   "known_gaps": [
     "584 键逐项字典已提供（index/field_dictionary.json）；批准写入与适用版本待维护者确认",
     "索引覆盖 11 篇格式规范、12 个代表设置键、全部设置主题页与主要软件文档页；533 个设置键未逐页索引，按路径直接查",
-    "Releases 目录尚未建立；Developer Reference 目前只有内置占位符变量页"
+    "Releases 目录尚未建立；Developer Reference 目前只有内置占位符变量页",
+    "全库内容未经技术文档评审，均为草案快照：页面描述可能与软件实际行为不一致，以软件实际行为为准；设置键条目的 status（complete / placeholder / cross_reference）只表示页面完成度，不代表已评审"
   ],
   "entries": [
     {
@@ -22,7 +23,7 @@
       "lang": "zh",
       "title": "校准总览",
       "family": "calibration",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -68,7 +69,7 @@
       "lang": "zh",
       "title": "Cornering 校准",
       "family": "calibration",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -124,7 +125,7 @@
       "lang": "zh",
       "title": "流量比例校准（Flow ratio）",
       "family": "calibration",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -175,7 +176,7 @@
       "lang": "zh",
       "title": "Pressure Advance 校准",
       "family": "calibration",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -241,7 +242,7 @@
       "lang": "zh",
       "title": "回抽校准（Retraction test）",
       "family": "calibration",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -287,7 +288,7 @@
       "lang": "zh",
       "title": "温度校准（Temperature）",
       "family": "calibration",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -338,7 +339,7 @@
       "lang": "zh",
       "title": "VFA 校准",
       "family": "calibration",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -394,7 +395,7 @@
       "lang": "zh",
       "title": "最大体积速度校准（Max flowrate）",
       "family": "calibration",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -440,7 +441,7 @@
       "lang": "zh",
       "title": "CLI 动作选项（切片、导出与检查）",
       "family": "cli",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -506,7 +507,7 @@
       "lang": "zh",
       "title": "CLI 其他选项（设置、输出与帮助）",
       "family": "cli",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -562,7 +563,7 @@
       "lang": "zh",
       "title": "CLI 模式（命令行切片）",
       "family": "cli",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -608,7 +609,7 @@
       "lang": "zh",
       "title": "CLI 变换选项（排版、旋转与复制）",
       "family": "cli",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -649,7 +650,7 @@
       "lang": "zh",
       "title": "内置占位符变量（Built-in Placeholders & Variables）",
       "family": "developer_reference",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -700,7 +701,7 @@
       "lang": "zh",
       "title": "导入与导出",
       "family": "general_settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -746,7 +747,7 @@
       "lang": "zh",
       "title": "键盘快捷键",
       "family": "general_settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -812,7 +813,7 @@
       "lang": "zh",
       "title": "Option Mode（参数显示模式）",
       "family": "general_settings",
-      "status": "current",
+      "status": "draft",
       "outline": []
     },
     {
@@ -822,7 +823,7 @@
       "lang": "zh",
       "title": "Option Type（参数取值类型）",
       "family": "general_settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -883,7 +884,7 @@
       "lang": "zh",
       "title": "切换预设时的转移或丢弃更改",
       "family": "general_settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -924,7 +925,7 @@
       "lang": "zh",
       "title": "校准指南：从新耗材到可用预设",
       "family": "guides",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -975,7 +976,7 @@
       "lang": "zh",
       "title": "创建自己的预设",
       "family": "guides",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1031,7 +1032,7 @@
       "lang": "zh",
       "title": "装配工具：Assemble 与 Assembly View",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1072,7 +1073,7 @@
       "lang": "zh",
       "title": "自动摆放（Auto Arrange）",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1133,7 +1134,7 @@
       "lang": "zh",
       "title": "自动定向（Auto Orient）",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1189,7 +1190,7 @@
       "lang": "zh",
       "title": "Prepare 工具栏",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1230,7 +1231,7 @@
       "lang": "zh",
       "title": "Brim Ears Painting（局部耳朵）",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1276,7 +1277,7 @@
       "lang": "zh",
       "title": "切割工具（Cut）",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1347,7 +1348,7 @@
       "lang": "zh",
       "title": "Emboss（文字与 SVG 浮雕）",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1393,7 +1394,7 @@
       "lang": "zh",
       "title": "网格布尔（Mesh Boolean）",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1464,7 +1465,7 @@
       "lang": "zh",
       "title": "对象操作",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1510,7 +1511,7 @@
       "lang": "zh",
       "title": "对象集：实例、拆分对象与拆分零件",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1561,7 +1562,7 @@
       "lang": "zh",
       "title": "绘画工具：支撑、接缝与毛面",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1662,7 +1663,7 @@
       "lang": "zh",
       "title": "STL 转换（STL Transformation）",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1758,7 +1759,7 @@
       "lang": "zh",
       "title": "可变层高",
       "family": "print_prepare",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -1814,7 +1815,7 @@
       "lang": "zh",
       "title": "用户配置与预设存储",
       "family": "user_profiles",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2164,7 +2165,7 @@
       "lang": "en",
       "title": "air_filtration_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2210,7 +2211,7 @@
       "lang": "en",
       "title": "cooling_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2256,7 +2257,7 @@
       "lang": "en",
       "title": "flow_pressure_advance_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2307,7 +2308,7 @@
       "lang": "en",
       "title": "material_temperatures_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2358,7 +2359,7 @@
       "lang": "en",
       "title": "setting_overrides_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2414,7 +2415,7 @@
       "lang": "en",
       "title": "retraction_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2490,7 +2491,7 @@
       "lang": "en",
       "title": "machine_gcode_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2531,7 +2532,7 @@
       "lang": "en",
       "title": "machine_limits_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2592,7 +2593,7 @@
       "lang": "en",
       "title": "flushing_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2648,7 +2649,7 @@
       "lang": "en",
       "title": "prime_tower_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2704,7 +2705,7 @@
       "lang": "en",
       "title": "brim_skirt_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2760,7 +2761,7 @@
       "lang": "en",
       "title": "line_width_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2811,7 +2812,7 @@
       "lang": "en",
       "title": "precision_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2887,7 +2888,7 @@
       "lang": "en",
       "title": "seam_scarf_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2933,7 +2934,7 @@
       "lang": "en",
       "title": "wall_generator_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -2979,7 +2980,7 @@
       "lang": "en",
       "title": "overhang_speed_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -3020,7 +3021,7 @@
       "lang": "en",
       "title": "infill_patterns_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -3071,7 +3072,7 @@
       "lang": "en",
       "title": "infill_rotation_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -3132,7 +3133,7 @@
       "lang": "en",
       "title": "support_interface_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -3193,7 +3194,7 @@
       "lang": "en",
       "title": "support_structure_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,
@@ -3244,7 +3245,7 @@
       "lang": "en",
       "title": "support_tree_reference",
       "family": "settings",
-      "status": "current",
+      "status": "draft",
       "outline": [
         {
           "level": 2,

@@ -3,16 +3,17 @@
   "known_gaps": [
     "584 键逐项字典已提供（index/field_dictionary.json）；批准写入与适用版本待维护者确认",
     "索引覆盖 11 篇格式规范、12 个代表设置键、全部设置主题页与主要软件文档页；533 个设置键未逐页索引，按路径直接查",
-    "Releases 目录尚未建立；Developer Reference 目前只有内置占位符变量页"
+    "Releases 目录尚未建立；Developer Reference 目前只有内置占位符变量页",
+    "全库内容未经技术文档评审，均为草案快照：页面描述可能与软件实际行为不一致，以软件实际行为为准；设置键条目的 status（complete / placeholder / cross_reference）只表示页面完成度，不代表已评审"
   ],
   "page_families": {
-    "wiki/calibration": {"family": "calibration", "status": "current", "lang": "zh"},
-    "wiki/print_prepare": {"family": "print_prepare", "status": "current", "lang": "zh"},
-    "wiki/guides": {"family": "guides", "status": "current", "lang": "zh"},
-    "wiki/user_profiles": {"family": "user_profiles", "status": "current", "lang": "zh"},
-    "wiki/general_settings": {"family": "general_settings", "status": "current", "lang": "zh"},
-    "wiki/cli": {"family": "cli", "status": "current", "lang": "zh"},
-    "wiki/developer_reference": {"family": "developer_reference", "status": "current", "lang": "zh"}
+    "wiki/calibration": {"family": "calibration", "status": "draft", "lang": "zh"},
+    "wiki/print_prepare": {"family": "print_prepare", "status": "draft", "lang": "zh"},
+    "wiki/guides": {"family": "guides", "status": "draft", "lang": "zh"},
+    "wiki/user_profiles": {"family": "user_profiles", "status": "draft", "lang": "zh"},
+    "wiki/general_settings": {"family": "general_settings", "status": "draft", "lang": "zh"},
+    "wiki/cli": {"family": "cli", "status": "draft", "lang": "zh"},
+    "wiki/developer_reference": {"family": "developer_reference", "status": "draft", "lang": "zh"}
   },
   "specs": {
     "wiki/specification/3mf/3mf_standard.md": {
