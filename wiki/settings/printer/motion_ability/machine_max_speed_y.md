@@ -1,6 +1,6 @@
 # machine_max_speed_y
 
-> Location: Printer → Motion ability → Speed limitation → Y
+> Location: Printer → Motion ability → Speed limitation → Y
 
 ---
 
