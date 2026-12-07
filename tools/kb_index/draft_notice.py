@@ -112,6 +112,16 @@ def notice_labels(notices):
     return labels
 
 
+def notice_regex(notices):
+    """Pattern of a status line.
+
+    Built from the notice texts, so a line is matched whatever wording or
+    label it carries now and is rewritten in place rather than duplicated.
+    """
+    labels = '|'.join(re.escape(label) for label in notice_labels(notices))
+    return re.compile(r'^> (?:\*\*)?(?:' + labels + ')[:：]')
+
+
 def recorded_status(rel, meta):
     """Review status of a page: per specification, per page family, else unreviewed."""
     spec = meta['specs'].get(rel)
@@ -233,10 +243,7 @@ def main():
 
     meta = json.loads(SPEC_META.read_text(encoding='utf-8'))
     notices = meta['draft_notice']
-    # Built from the notice texts, so a line is matched whatever wording or
-    # label it carries now and is rewritten in place rather than duplicated.
-    notice_re = re.compile(
-        '^> (?:\\*\\*)?(?:' + '|'.join(re.escape(label) for label in notice_labels(notices)) + ')[:：]')
+    notice_re = notice_regex(notices)
 
     counts = {'inserted': 0, 'rewritten': 0, 'removed': 0}
     pages = page_paths(args.paths)

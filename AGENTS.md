@@ -21,7 +21,7 @@
 | `wiki/releases/` | 预留 | 软件完整文档阶段启用，**目录名与上游 OrcaSlicer wiki 一致**，便于对照迁移 |
 | `wiki/design/` `wiki/plugins/` `wiki/speed_dial/` `wiki/publishing_3mf/` | 预留（当前 fork 未包含） | 上游 OrcaSlicer 已有、Snapmaker Orca 当前版本无对应功能；待上游基线升级并确认功能后再启用，目录名保持与上游一致 |
 
-仓库级目录：`tools/kb_index/` 放 Agent 索引生成器、字段字典源数据与维护者元数据（`search_terms.json`、`spec_meta.json`、`field_dictionary.csv`）；`index/` 放生成产物 `kb_index.json`、`field_dictionary.json`。两者不进 wiki 正文，发布约定与 wiki 相同。
+仓库级目录：`tools/kb_index/` 放 Agent 索引生成器、字段字典源数据与维护者元数据（`search_terms.json`、`spec_meta.json`、`field_dictionary.csv`），以及页面检查工具和它们的单元测试（`tests/`）；`index/` 放生成产物 `kb_index.json`、`field_dictionary.json`。两者不进 wiki 正文，发布约定与 wiki 相同。
 
 ## 命名
 
@@ -93,4 +93,4 @@
 - **评审状态**：全库内容是未经技术文档评审的草案快照：每页顶部有草案状态提示（首页是 callout），索引条目的 `status` 为 `draft`。与软件实际行为不一致时以软件实际行为为准；引用时按草案口径表述，不要当作已评审的结论。
 - **状态区分**：明确区分「产品现状」「草案要求」「待定」；`> Status: placeholder` 的页面只使用已有信息，不补写结论；`> Status: cross-reference` 的页面指向主参数页。字段字典的 `approval` 状态：`pending`（样本出现，待确认）、`pending_review`（废弃候选待逐项定论）、`banned_draft`（草案禁入）、`approved`、`rejected`；只有 `approved` 可作为批准写入依据，不要把 `pending` 表述为已批准。
 - **冲突处理**：跨页冲突时引用双方并指出差异；找不到依据时说明本快照的缺口，不编造。
-- **索引维护**：新增或修改索引覆盖的页面后，运行 `python tools/kb_index/build_index.py` 重建；提交前运行 `--check` 校验产物与页面一致。中文检索词在 `tools/kb_index/search_terms.json` 维护，规范状态与范围在 `tools/kb_index/spec_meta.json` 维护。新增或修改字段字典后，运行 `python tools/kb_index/build_field_dictionary.py` 重建 `index/field_dictionary.json`，提交前运行 `--check`。内部链接、锚点和本地图片用 `python tools/kb_index/check_links.py` 校验；页面草案状态提示用 `python tools/kb_index/draft_notice.py` 同步，提交前运行 `--check`。CI 在 `.github/workflows/wiki-checks.yml` 中运行索引、字段字典、链接和草案状态提示检查，并定时检查上游漂移。
+- **索引维护**：新增或修改索引覆盖的页面后，运行 `python tools/kb_index/build_index.py` 重建；提交前运行 `--check` 校验产物与页面一致。中文检索词在 `tools/kb_index/search_terms.json` 维护，规范状态与范围在 `tools/kb_index/spec_meta.json` 维护。新增或修改字段字典后，运行 `python tools/kb_index/build_field_dictionary.py` 重建 `index/field_dictionary.json`，提交前运行 `--check`。内部链接、锚点和本地图片用 `python tools/kb_index/check_links.py` 校验；页面草案状态提示用 `python tools/kb_index/draft_notice.py` 同步，提交前运行 `--check`。改动 `tools/kb_index/` 下的工具后，运行 `python -m unittest discover -s tools/kb_index/tests`。CI 在 `.github/workflows/wiki-checks.yml` 中运行索引、字段字典、链接、草案状态提示检查和工具单元测试，并定时检查上游漂移。

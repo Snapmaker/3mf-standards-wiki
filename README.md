@@ -53,6 +53,7 @@ python tools/kb_index/build_index.py --check
 python tools/kb_index/build_field_dictionary.py --check
 python tools/kb_index/check_links.py
 python tools/kb_index/draft_notice.py --check
+python -m unittest discover -s tools/kb_index/tests
 ```
 
 CI 会在 push / PR 时运行同样的检查，并每周检查上游 wiki 漂移。
