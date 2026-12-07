@@ -1,5 +1,20 @@
 {
   "field_dictionary": "index/field_dictionary.json",
+  "draft_notice": {
+    "alert": "[!IMPORTANT]",
+    "en": [
+      "**Documentation status: Draft. Not yet reviewed by technical writers.**",
+      "Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence."
+    ],
+    "spec": [
+      "**规范状态：草案，尚未经过技术文档评审。**",
+      "适用软件：Snapmaker Orca 2.4.x。与软件实际行为不一致时，以软件实际行为为准。"
+    ],
+    "zh": [
+      "**文档状态：草案，尚未经过技术文档评审。**",
+      "适用软件：Snapmaker Orca 2.4.x。与软件实际行为不一致时，以软件实际行为为准。"
+    ]
+  },
   "known_gaps": [
     "584 键逐项字典已提供（index/field_dictionary.json）；批准写入与适用版本待维护者确认",
     "索引覆盖 11 篇格式规范、12 个代表设置键、全部设置主题页与主要软件文档页；533 个设置键未逐页索引，按路径直接查",

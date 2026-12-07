@@ -38,6 +38,7 @@
 - 锚点用 kebab-case 指向真实标题（标题里的编号和空格都算）：`[x](3mf_version_management.md#3-五层版本标识)`
 - 独立页面（专题、规范正文、总览页）标题下第二行放面包屑：`← [Wiki 首页](../home.md)`（层级更深时相应加 `../`）
 - 设置键页面（`wiki/settings/`）用 `> Location: Tab → 分组 → UI 区块` 行替代面包屑
+- **草案状态提示**：全库未经技术文档评审，所有 wiki 页面在标题区块带一个草案状态 alert（`[!IMPORTANT]` 独占一行，标题加粗在第二行，正文在第三行）：规范页标题 `规范状态：…`、其他中文页 `文档状态：…`、`wiki/settings/` 英文页 `Documentation status: …`；键页放在 Location 标注块与 `---` 之间，其余页面放在面包屑下，首页用自己的 callout。文案在 `tools/kb_index/spec_meta.json` 的 `draft_notice` 维护，用 `python tools/kb_index/draft_notice.py` 同步到页面，不手写也不手删。某专题评审通过后，先改 `spec_meta.json` 里该专题的 `status`，再运行一次，提示自动移除
 - **孤儿页规则**：新页面必须被 `wiki/home.md`（或其他页面）链接，否则不许合入——没有入口的页面等于不存在
 
 ## 图片
@@ -67,7 +68,7 @@
 - 证据链（样本清单、逐项对账、代码行号）不放 wiki 正文，留在内部工作记录
 - **不暴露实现细节**：`wiki/settings/` 键页与总览页、`wiki/general_settings/` `wiki/cli/` `wiki/developer_reference/` 支撑页不写源文件名/类名/原始类型名（`coXxx`）/仓库路径，指称软件时用"软件 / 当前软件版本 / Snapmaker Orca"；规范正文（`specification/`）引用源码仍按下文"源码引用"规则执行
 - 涉及未定论的结论，标注"待定"，不要写成已定论
-- **例外**：`wiki/settings/` 目录页面正文**全英文**（含占位页模板与总览页），标注行用英文（`> Status:` / `> Visibility:` / `> G-code embedded name:` / `> Also in this section:`）
+- **例外**：`wiki/settings/` 目录页面正文**全英文**（含占位页模板与总览页），标注行用英文（`> Status:` / `> Visibility:` / `> G-code embedded name:` / `> Also in this section:` / `> Documentation status:`）
 
 ## 源码引用
 
@@ -89,6 +90,7 @@
   - `index/kb_index.json` 覆盖 11 篇规范、12 个代表键、21 个设置主题页与 34 个软件文档页（校准 / Print Prepare / General Settings / CLI / 用户配置 / 指南），不是全量索引；533 个设置键未逐页索引，未命中时按上述路径直接查文件。
   - 写入白名单 / 字段字典 → `index/field_dictionary.json`；先看 `stats` 与 `whitelist_candidate_keys`，再按 `key` 查逐项记录（`type`、`alias_of`、`default_status`、`approval`、`page`）。`page` 为 `null` 不代表键缺失或待补：键页只覆盖用户可改参数，内部标识 / 预设元数据 / 派生状态 / 实验特性键由字典与规范条款覆盖；用户可改但未建页的键按补页清单排期。
 - **引用格式**：给出「提交号 · 相对路径 · 原文标题或条款号」；规范条款用锚点定位，键页引用键名与标题；字段字典引用键名、`category` 与 `approval` 状态。
+- **评审状态**：全库内容是未经技术文档评审的草案快照：每页顶部有草案状态提示（首页是 callout），索引条目的 `status` 为 `draft`。与软件实际行为不一致时以软件实际行为为准；引用时按草案口径表述，不要当作已评审的结论。
 - **状态区分**：明确区分「产品现状」「草案要求」「待定」；`> Status: placeholder` 的页面只使用已有信息，不补写结论；`> Status: cross-reference` 的页面指向主参数页。字段字典的 `approval` 状态：`pending`（样本出现，待确认）、`pending_review`（废弃候选待逐项定论）、`banned_draft`（草案禁入）、`approved`、`rejected`；只有 `approved` 可作为批准写入依据，不要把 `pending` 表述为已批准。
 - **冲突处理**：跨页冲突时引用双方并指出差异；找不到依据时说明本快照的缺口，不编造。
-- **索引维护**：新增或修改索引覆盖的页面后，运行 `python tools/kb_index/build_index.py` 重建；提交前运行 `--check` 校验产物与页面一致。中文检索词在 `tools/kb_index/search_terms.json` 维护，规范状态与范围在 `tools/kb_index/spec_meta.json` 维护。新增或修改字段字典后，运行 `python tools/kb_index/build_field_dictionary.py` 重建 `index/field_dictionary.json`，提交前运行 `--check`。内部链接、锚点和本地图片用 `python tools/kb_index/check_links.py` 校验；CI 在 `.github/workflows/wiki-checks.yml` 中运行索引、字段字典和链接检查，并定时检查上游漂移。
+- **索引维护**：新增或修改索引覆盖的页面后，运行 `python tools/kb_index/build_index.py` 重建；提交前运行 `--check` 校验产物与页面一致。中文检索词在 `tools/kb_index/search_terms.json` 维护，规范状态与范围在 `tools/kb_index/spec_meta.json` 维护。新增或修改字段字典后，运行 `python tools/kb_index/build_field_dictionary.py` 重建 `index/field_dictionary.json`，提交前运行 `--check`。内部链接、锚点和本地图片用 `python tools/kb_index/check_links.py` 校验；页面草案状态提示用 `python tools/kb_index/draft_notice.py` 同步，提交前运行 `--check`。CI 在 `.github/workflows/wiki-checks.yml` 中运行索引、字段字典、链接和草案状态提示检查，并定时检查上游漂移。
