@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 Tree supports grow branches from the build plate and merge them into trunks, instead of printing a forest of vertical columns. They use less material and usually leave smaller marks, but the tree shape is controlled by its own set of keys. This page explains how those keys work together. Each key has its own page.
 
 ## Contents

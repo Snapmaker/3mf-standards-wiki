@@ -4,6 +4,10 @@
 > Visibility(preliminary, pending review): Shown only on Snapmaker U1 machines
 > Also in this section: `filament_tower_interface_pre_extrusion_dist`, `filament_tower_interface_pre_extrusion_length`, `filament_tower_ironing_area`, `filament_minimal_purge_on_wipe_tower` (each documented on its own page).
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Develop`.  

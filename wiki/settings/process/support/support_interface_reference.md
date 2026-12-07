@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 A support is not printed the same way all the way up. Its body is a sparse scaffold, while the last few layers that meet the model form a dense **interface** that carries the supported surface. This page explains how the interface keys work as one system: layer counts, Z gaps, pattern and spacing, filament assignment, the tree-only contact-area filter and support ironing. Each key still has its own page.
 
 ## Contents

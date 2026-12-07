@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 Brim and skirt both print extra lines around the first layer, but they do different jobs. A brim is attached to the model and fights warping; a skirt is detached and primes the nozzle. This page explains how the Brim and Skirt groups interact, when to use which, and how the brim-ear variants fit in. Each key still has its own page.
 
 ## Contents

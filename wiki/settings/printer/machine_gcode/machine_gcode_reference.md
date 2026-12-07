@@ -2,6 +2,10 @@
 
 ← [Printer settings overview](../printer_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 The Machine G-code settings on the Printer tab are user-editable snippets that Snapmaker Orca inserts into the generated G-code. Some run once, some run at every layer, and some run only when a specific event happens. A mistake here runs on real hardware, so keep scripts short, restore any state you change, and test on a small print first.
 
 ## Contents

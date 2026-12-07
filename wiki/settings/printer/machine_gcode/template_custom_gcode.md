@@ -2,6 +2,10 @@
 
 > Location: Printer → Machine G-code → Template Custom G-code → Template Custom G-code
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Advanced`.  

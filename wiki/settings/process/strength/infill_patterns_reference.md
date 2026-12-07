@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 `sparse_infill_pattern` chooses the geometry of the sparse infill inside a part. The key page holds the authoritative `[Options]` list and the default; this page groups those patterns and explains how the pattern interacts with density, multiline, direction, symmetry, rotation and anchoring. Every setting still has its own key page.
 
 ## Contents

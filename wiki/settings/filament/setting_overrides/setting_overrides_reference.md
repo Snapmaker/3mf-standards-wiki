@@ -2,6 +2,10 @@
 
 ← [Filament settings overview](../filament_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 The **Setting Overrides** page in Filament settings lets an individual filament replace some of the printer's retraction values. Every field on the page has a checkbox in front of it, and the checkbox decides whether the filament stores its own value or follows the printer. This page explains that mechanism and groups the 18 retraction keys that exist in Snapmaker Orca; each key still has its own page with the full description, default and range.
 
 ## Contents

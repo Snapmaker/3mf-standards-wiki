@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 The Precision group holds the tolerances and corrections that decide how faithfully Snapmaker Orca reproduces the model. Some keys shape the sliced geometry, one changes how the path is written into G-code, and the rest correct systematic size errors. They are all accuracy-versus-cost switches: a more faithful result costs slicing time, G-code size, or a calibration print. Each key keeps its own page with the exact type, default, range and CLI example.
 
 ## Contents

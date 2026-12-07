@@ -2,6 +2,10 @@
 
 ← [Filament settings overview](../filament_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 The exhaust fan — also called the air-filtration fan — pulls air out of the printer enclosure to remove fumes and particles while a print runs. In Snapmaker Orca it is configured per filament and kept separate from part cooling: it does not cool the freshly deposited plastic and does not react to layer time, overhangs or fan ramps. This page explains how the exhaust settings work together. Each key still has its own page.
 
 ## Contents

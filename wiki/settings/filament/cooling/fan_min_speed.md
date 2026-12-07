@@ -3,6 +3,10 @@
 > Location: Filament → Cooling → Part cooling fan → Material Part Cooling Fan
 > Also in this section: `fan_cooling_layer_time`, `fan_max_speed`, `slow_down_layer_time` (each documented on its own page).
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Simple`.  

@@ -2,6 +2,10 @@
 
 ← [Filament settings overview](../filament_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 Every extrusion move gets its material amount from a chain of multipliers. Flow ratio corrects how much material the filament actually delivers, pressure advance corrects when that material arrives, and maximum volumetric speed caps how fast it can be delivered. This page explains the chain, what each key scales, and the order to tune them. Each key still has its own page.
 
 ## Contents

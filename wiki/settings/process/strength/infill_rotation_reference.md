@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 The infill rotation template is a compact text language for setting the infill angle layer by layer. It drives two keys: [`sparse_infill_rotate_template`](sparse_infill_rotate_template.md) for sparse infill and [`solid_infill_rotate_template`](solid_infill_rotate_template.md) for solid infill. The key pages hold the metadata and the per-key notes; this page explains the shared syntax.
 
 ## Contents

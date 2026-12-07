@@ -3,6 +3,10 @@
 > Location: Filament → Filament → Basic information → Multimaterial Wipe Tower Parameters
 > Also in this section: `filament_tower_interface_pre_extrusion_dist`, `filament_tower_interface_pre_extrusion_length`, `filament_tower_interface_print_temp`, `filament_minimal_purge_on_wipe_tower` (each documented on its own page).
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Develop`.  

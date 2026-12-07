@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 Support structure is the scaffold that holds up overhangs. The first decision is whether to use normal supports or tree supports; the rest of the keys then control where support is generated, how dense it is, how it touches the model and how easily it comes off. This page covers the shared structure keys. Interface layers and tree-specific branches have their own pages.
 
 ## Contents

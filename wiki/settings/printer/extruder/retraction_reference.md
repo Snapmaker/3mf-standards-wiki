@@ -2,6 +2,10 @@
 
 ← [Printer settings overview](../printer_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 Retraction is not a single value but a short sequence of moves that runs whenever the nozzle stops extruding: pull filament back, optionally wipe, optionally lift, travel, then push filament forward again. The printer-side keys on **Printer → Extruder N** define that sequence, and **Filament → Setting Overrides** can replace any of them for one material. This page explains how the group works as a system; each key still has its own page with its full description, default and range.
 
 ## Contents

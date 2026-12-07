@@ -4,6 +4,10 @@
 > Also in this section: `layer_height` (each documented on its own page).
 > G-code embedded name: `first_layer_height` (the gcode comment section writes the old name while the value comes from this key; the placeholders `first_layer_height` and `initial_layer_print_height` coexist).
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Simple`.  

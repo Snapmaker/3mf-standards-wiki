@@ -3,6 +3,10 @@
 > Location: Printer → Extruder N → Retraction when switching material → Long retraction when cut (beta)
 > Visibility: experimental; not yet shown in the UI.
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Develop`.  

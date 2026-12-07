@@ -3,6 +3,10 @@
 > Location: Filament → Filament → Basic information → Diameter
 > Visibility (preliminary, pending review): Shown only on non-pellet (filament) machines
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Simple`.  

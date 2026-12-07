@@ -4,6 +4,10 @@
 > Also in this section: `nozzle_temperature` (each documented on its own page).
 > G-code embedded name: `first_layer_temperature` (the gcode comment section writes the old name while the value comes from this key; both old and new names exist as custom g-code placeholders).
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Simple`.  

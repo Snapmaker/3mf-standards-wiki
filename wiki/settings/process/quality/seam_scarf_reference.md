@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 A seam is the point where a perimeter loop starts and ends. This page explains how seam position, the scarf-joint family and the seam-related wipe settings work together. The shared scarf-joint background — how the overlap is built, its advantages and limitations — is on [seam_slope_type.md](seam_slope_type.md#scarf-joint-seam).
 
 ## Contents

@@ -2,6 +2,10 @@
 
 ← [Filament settings overview](../filament_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 Filament temperature is not one number. Snapmaker Orca stores a first-layer nozzle temperature, a steady-state nozzle temperature, a recommended nozzle range, one bed temperature pair per plate type, and optional chamber and idle temperatures. This page explains what each group controls and how the settings interact. The values shipped with the U1 presets are listed on [nozzle_temperature](nozzle_temperature.md#temperature-reference-u1-presets); this page explains the system rather than repeating that table.
 
 ## Contents

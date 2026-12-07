@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 In a multi-material print the nozzle rarely switches cleanly from one filament to another: the old material stays in the melt zone, and the new filament has to push it out before the model can continue. The material printed for that purpose is the flush, also called purge or prime. This page explains where the flush volume comes from, where it goes, and how the flushing settings interact. Each key has its own page.
 
 ## Contents

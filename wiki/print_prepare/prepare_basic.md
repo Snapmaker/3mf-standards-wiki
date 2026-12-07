@@ -2,6 +2,10 @@
 
 ← [Wiki 首页](../home.md)
 
+> [!IMPORTANT]
+> **文档状态：草案，尚未经过技术文档评审。**
+> 适用软件：Snapmaker Orca 2.4.x。与软件实际行为不一致时，以软件实际行为为准。
+
 Prepare 页顶部工具栏负责把模型和打印板放进项目，并提供测量工具。日常最常用的是 `Add Objects`、`Add Plate` 和 `Measure`。
 
 ## 目录

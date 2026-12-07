@@ -2,6 +2,10 @@
 
 ← [Wiki 首页](../home.md)
 
+> [!IMPORTANT]
+> **文档状态：草案，尚未经过技术文档评审。**
+> 适用软件：Snapmaker Orca 2.4.x。与软件实际行为不一致时，以软件实际行为为准。
+
 Prepare 工具栏里有三个在模型表面“画”的笔刷工具：`Support Painting` 决定哪里生成支撑，`Seam painting` 决定接缝落在哪里，`Paint-on fuzzy skin` 决定哪里做毛面。它们共用一套笔刷和视图操作，但画上去的数据和对应的切片设置不同。
 
 ## 目录

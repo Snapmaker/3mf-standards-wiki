@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 The overhang speed group slows down perimeter extrusion where the wall has little or no material underneath. It is controlled by [`enable_overhang_speed`](enable_overhang_speed.md) and five speed anchors at 10%, 25%, 50%, 75% and 100% overhang. This page explains how the anchors, the bridge speeds and the curled-perimeter slowdown interact; every key has its own page with values, ranges and defaults.
 
 ## Contents

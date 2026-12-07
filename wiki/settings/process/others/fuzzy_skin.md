@@ -3,6 +3,10 @@
 > Location: Process → Others → Fuzzy Skin → Fuzzy skin generator mode
 > Also in this section: `fuzzy_skin_mode` (each documented on its own page).
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Simple`.  

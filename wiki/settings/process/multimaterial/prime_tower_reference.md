@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 The prime tower is a sacrificial structure printed beside the model in multi-material prints. After each tool change the nozzle purges the previous material and rebuilds pressure with the new one before returning to the model; the tower catches that purge so it does not end up on the part. This page explains how the Prime tower settings work together. Each key has its own page.
 
 ## Contents

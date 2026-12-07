@@ -2,6 +2,10 @@
 
 ← [Printer settings overview](../printer_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 The **Motion ability** page of a printer preset describes the motion envelope of the machine: how fast each axis may move, how hard it may accelerate, and how sharply it may take a corner without losing steps, grinding the extruder or shaking the frame. Process settings decide what a particular print asks for; the Motion ability values are the ceiling that those requests cannot exceed.
 
 The envelope belongs to the hardware, not to a model or a filament, so it is stored in the printer preset. Every print made with that printer inherits it, while the same process and filament presets stay reusable on other printers.

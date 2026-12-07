@@ -2,6 +2,10 @@
 
 ← [Wiki 首页](../home.md)
 
+> [!IMPORTANT]
+> **文档状态：草案，尚未经过技术文档评审。**
+> 适用软件：Snapmaker Orca 2.4.x。与软件实际行为不一致时，以软件实际行为为准。
+
 选中对象后，Prepare 页工具栏提供 Move、Rotate、Scale 和 Lay on Face 四个基本操作。它们只改变对象在项目中的摆放，不修改原始模型文件。
 
 ## 目录

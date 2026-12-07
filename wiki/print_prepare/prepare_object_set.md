@@ -2,6 +2,10 @@
 
 ← [Wiki 首页](../home.md)
 
+> [!IMPORTANT]
+> **文档状态：草案，尚未经过技术文档评审。**
+> 适用软件：Snapmaker Orca 2.4.x。与软件实际行为不一致时，以软件实际行为为准。
+
 一个模型在项目里可能以三种形态出现：**对象（object）**、**零件（part）**和**实例（instance）**。理解它们的区别，才能正确使用 Add/Remove Instances、Split to Objects 和 Split to Parts。
 
 ## 目录

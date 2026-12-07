@@ -3,6 +3,10 @@
 > Location: Process → Quality → Wall generator → Wall distribution count
 > Also in this section: `wall_transition_angle`, `wall_transition_filter_deviation`, `wall_transition_length`, `initial_layer_min_bead_width`, `min_bead_width`, `min_feature_size`, `min_length_factor` (each documented on its own page).
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Advanced`.  

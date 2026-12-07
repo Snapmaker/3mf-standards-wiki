@@ -2,6 +2,10 @@
 
 ← [Filament settings overview](../filament_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 Cooling is configured per filament. The settings form a chain: keep the part fan off for the first layers, ramp it up, set its speed from the estimated layer time, and optionally slow the print down so that small layers get enough cooling time. This page explains how the parts of that chain fit together. Each key still has its own page.
 
 ## Contents

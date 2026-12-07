@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 The wall generator decides how perimeters follow the model outline and how their extrusion width is chosen. This page compares the two generators and explains how the Arachne tuning keys interact. Each key has its own page for values, ranges and defaults.
 
 ## Contents

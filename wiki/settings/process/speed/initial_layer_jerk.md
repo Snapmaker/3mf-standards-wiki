@@ -3,6 +3,10 @@
 > Location: Process → Speed → Jerk(XY) → Initial layer
 > Also in this section: `graphic_effect_plate_temp_initial_layer` (each documented on its own page).
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Advanced`.  

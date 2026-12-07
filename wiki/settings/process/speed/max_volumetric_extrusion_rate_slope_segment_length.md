@@ -3,6 +3,10 @@
 > Location: Process → Speed → Advanced → Speed Advanced - Extrusion Rate Smoothing
 > Also in this section: `max_volumetric_extrusion_rate_slope` (each documented on its own page).
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Advanced`.  

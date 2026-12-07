@@ -3,6 +3,10 @@
 > Location: Filament → Filament → Basic information → Color
 > Visibility: not shown in the Filament tab; edit it through the color swatch of the filament list in the Prepare view (see below).
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Advanced`.  

@@ -2,6 +2,10 @@
 
 ← [Process settings overview](../process_overview.md)
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 Line width is not one value. Snapmaker Orca starts from a global width, then lets each extrusion role override it. The slicer converts the chosen width and layer height into extruded volume, so changing a width also changes flow, cooling and strength. This page explains the fallback chain and how the per-feature keys interact. Each key still has its own page.
 
 ## Contents

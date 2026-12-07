@@ -1,7 +1,11 @@
 # Process settings overview
 
 > Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-12-02).
-> One document per key; ✅ = content complete, 🚧 = placeholder to be completed, 🔗 = cross-reference.
+> One document per key; ✅ = content complete (not yet reviewed by technical writers), 🚧 = placeholder to be completed, 🔗 = cross-reference.
+
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
 
 ## Quality (`quality/`)
 

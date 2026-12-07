@@ -3,6 +3,10 @@
 > Location: Filament → Filament → Flow ratio and Pressure Advance → Pellet flow coefficient
 > Visibility: Shown only when the printer preset has Pellet Modded Printer enabled.
 
+> [!IMPORTANT]
+> **Documentation status: Draft. Not yet reviewed by technical writers.**
+> Applies to Snapmaker Orca 2.4.x. If this page disagrees with the software, the software's actual behavior takes precedence.
+
 ---
 
 [Mode](../../../general_settings/option_mode.md): `Simple`.  
