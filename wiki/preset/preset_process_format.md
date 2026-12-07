@@ -2,6 +2,8 @@
 
 ← [Wiki 首页](../home.md)
 
+> 规范状态：草案（未经技术文档评审）· 适用软件：Snapmaker Orca 2.4.x
+
 相关：[耗材预设](preset_filament_format.md) · [工艺预设](preset_process_format.md) · [打印机预设](preset_machine_format.md)
 
 > 规范性用语：**应 / 不应**表示要求，**宜 / 不宜**表示推荐，**可**表示允许。
