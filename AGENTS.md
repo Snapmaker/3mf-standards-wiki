@@ -40,7 +40,7 @@
 - 锚点用 kebab-case 指向真实标题（标题里的编号和空格都算）：`[x](3mf_version_management.md#3-五层版本标识)`
 - 独立页面（专题、规范正文、总览页）标题下第二行放面包屑：`← [Wiki 首页](../home.md)`（层级更深时相应加 `../`）
 - 设置键页面（`wiki/settings/`）用 `> Location: Tab → 分组 → UI 区块` 行替代面包屑
-- **草案状态提示**：全库未经技术文档评审，所有 wiki 页面在标题区块带一个草案状态 alert（`[!IMPORTANT]` 独占一行，标题加粗在第二行，正文在第三行）：规范页标题 `规范状态：…`、其他中文页 `文档状态：…`、`wiki/settings/` 英文页 `Documentation status: …`；键页放在 Location 标注块与 `---` 之间，其余页面放在面包屑下，首页用自己的 callout。文案在 `tools/kb_index/spec_meta.json` 的 `draft_notice` 维护，用 `python tools/kb_index/draft_notice.py` 同步到页面，不手写也不手删。某专题评审通过后，先改 `spec_meta.json` 里该专题的 `status`，再运行一次，提示自动移除
+- **草案状态提示**：全库未经技术文档评审，所有 wiki 页面在标题区块带一个草案状态 alert（`[!IMPORTANT]` 独占一行，标题加粗在第二行，正文在第三行）：规范页标题 `规范状态：…`、其他中文页 `文档状态：…`、`wiki/settings/` 英文页 `Documentation status: …`；键页放在 Location 标注块与 `---` 之间，其余页面放在面包屑下，首页用自己的 callout。文案在 `tools/kb_index/spec_meta.json` 的 `draft_notice` 维护，用 `python tools/kb_index/draft_notice.py` 同步到页面，不手写也不手删。规范页和软件文档页的某个专题评审通过后，先改 `spec_meta.json` 里该专题的 `status`，再运行一次，提示自动移除；设置参数页目前没有登记评审状态，摘除方式待定
 - **孤儿页规则**：新页面必须被 `wiki/home.md`（或其他页面）链接，否则不许合入——没有入口的页面等于不存在
 
 ## 图片
