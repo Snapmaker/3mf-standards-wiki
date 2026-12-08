@@ -3,8 +3,8 @@
 
 The checker is intentionally dependency-free and only reads Markdown:
 
-  * Markdown files under ``wiki/`` plus repository ``README.md`` and
-    ``AGENTS.md`` are scanned.
+  * Markdown files under ``wiki/`` plus the repository ``README.md``,
+    ``AGENTS.md`` and ``CONTRIBUTING.md`` are scanned.
   * External URLs are ignored.
   * A relative link to a local ``.md`` file must resolve to an existing file,
     and its ``#anchor`` must match a heading slug in that file.
@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WIKI = ROOT / 'wiki'
-EXTRA_FILES = [ROOT / 'README.md', ROOT / 'AGENTS.md']
+EXTRA_FILES = [ROOT / 'README.md', ROOT / 'AGENTS.md', ROOT / 'CONTRIBUTING.md']
 
 HEADING_RE = re.compile(r'^(#{1,6})\s+(.+?)\s*#*\s*$')
 LINK_RE = re.compile(r'(!?)\[([^\]]*)\]\(([^)]+)\)')
