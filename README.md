@@ -18,7 +18,7 @@ Snapmaker Orca 的文件格式规范与设置参数文档：讲清楚 3mf 文件
 ## 人读 / Agent 读
 
 - **人读**：从 [Wiki 首页](wiki/home.md) 进入，按各专题的阅读顺序查阅。
-- **Agent 读**：把仓库根目录作为只读知识库，先读 `README.md`、`AGENTS.md`、`wiki/home.md`，再按 [AGENTS.md 的 Agent 读取协议](AGENTS.md#agent-读取协议)检索。检索索引见 [index/kb_index.json](index/kb_index.json)，覆盖 11 篇格式规范、12 个代表设置键、21 个设置主题页与 34 个软件文档页（校准 / Print Prepare / General Settings / CLI / 用户配置 / 指南），含中文检索词、G-code 嵌入名与条款定位；533 个设置键未逐页索引，按键名路径直接查。索引随快照分发，不写入时间戳或提交号；重建与校验：`python tools/kb_index/build_index.py`、`python tools/kb_index/build_index.py --check`。
+- **Agent 读**：把仓库根目录作为只读知识库，先读 `README.md`、`AGENTS.md`、`wiki/home.md`，再按 [AGENTS.md 的 Agent 读取协议](AGENTS.md#agent-读取协议)检索。检索索引见 [index/kb_index.json](index/kb_index.json)，覆盖 11 篇格式规范、12 个代表设置键、22 个设置主题页与 34 个软件文档页（校准 / Print Prepare / General Settings / CLI / 用户配置 / 指南），含中文检索词、G-code 嵌入名与条款定位；541 个设置键未逐页索引，按键名路径直接查。索引随快照分发，不写入时间戳或提交号；重建与校验：`python tools/kb_index/build_index.py`、`python tools/kb_index/build_index.py --check`。
 - **字段字典**：[index/field_dictionary.json](index/field_dictionary.json) 逐项记录 `project_settings.config` 的 586 项白名单候选（584 项 `approved` + 2 项 `pending`）、231 项六类禁入（79/64/54/10/17/7）与别名 / schema 字段（当前快照；统计以字典 `stats` 为准，正文旧文档计数仅作历史）。`approval` 为 `pending` / `pending_review` / `banned_draft` 的键只表示样本出现或草案分类，**不代表已批准写入**；只有 `approved` 项可作为批准依据。源数据 [tools/kb_index/field_dictionary.csv](tools/kb_index/field_dictionary.csv)；重建与校验：`python tools/kb_index/build_field_dictionary.py`、`python tools/kb_index/build_field_dictionary.py --check`。
 
 ## 仓库结构

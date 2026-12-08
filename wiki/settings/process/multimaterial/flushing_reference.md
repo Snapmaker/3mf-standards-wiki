@@ -33,7 +33,7 @@ How much material that takes depends on the pair. A dark-to-light or translucent
 Snapmaker Orca uses one of two sources, depending on the printer setup:
 
 - **A fixed prime volume** — [`prime_volume`](prime_volume.md) is the amount, in mm³, printed on the tower after each tool change (default 45 mm³). It is used when the tower is not driven by the flushing-volume table.
-- **The per-pair flushing table** — every "from filament → to filament" pair has its own volume. The table is used when the printer is configured as [single extruder multi-material](../../printer/multimaterial/single_extruder_multi_material.md) and [Purge in prime tower](../../printer/multimaterial/purge_in_prime_tower.md) is enabled; on such a printer Prime volume is hidden and the tower purges the table values instead.
+- **The per-pair flushing table** ([`flush_volumes_matrix`](flush_volumes_matrix.md)) — every "from filament → to filament" pair has its own volume. The table is used when the printer is configured as [single extruder multi-material](../../printer/multimaterial/single_extruder_multi_material.md) and [Purge in prime tower](../../printer/multimaterial/purge_in_prime_tower.md) is enabled; on such a printer Prime volume is hidden and the tower purges the table values instead.
 
 [`purge_in_prime_tower`](../../printer/multimaterial/purge_in_prime_tower.md) is the switch that lets the tower receive the flush. With it off, the tower is primed with the fixed volume rather than the table; the per-filament minimum below still applies as a floor.
 
@@ -43,10 +43,10 @@ Even when most of the flush is redirected into the model, a small amount always 
 
 The per-pair table is not a process preset; it is edited in the **Flushing volumes** dialog, opened from the filament panel on the Prepare page when the plate uses more than one filament. The table is saved with the project, so each project can keep its own values.
 
-- The **advanced** view is a from-to matrix: the cell in row *from* and column *to* is the volume used for that switch. Diagonal cells are fixed at 0.
-- The **simple** view asks for an unload volume and a load volume per filament and fills the matrix with their sum.
-- **Auto-Calc** estimates each cell from the two filament colours, so a high-contrast pair gets more volume than a similar pair. The estimate adds a minimum derived from the nozzle volume and is capped at 800 mm³; cells outside the suggested range are highlighted.
-- The **Multiplier** field (0–3) scales every value in the table; the numbers shown in the table already include the multiplier.
+- The dialog shows a from-to matrix ([`flush_volumes_matrix`](flush_volumes_matrix.md)): the cell in row *from* and column *to* is the volume used for that switch. Diagonal cells are fixed at 0.
+- Snapmaker Orca 2.4.x offers only this matrix. The page with one unload volume and one load volume per filament ([`flush_volumes_vector`](flush_volumes_vector.md)) cannot be opened in this version; its values are only used to fill new rows and columns.
+- **Re-calculate** estimates each cell from the two filament colours, so a high-contrast pair gets more volume than a similar pair. The estimate adds a minimum derived from the nozzle volume and is capped at 800 mm³; cells outside the suggested range are highlighted.
+- The **Multiplier** field ([`flush_multiplier`](flush_multiplier.md), 0–3) scales every value in the table; the numbers shown in the table already include the multiplier.
 - Auto-calculation can be repeated automatically when the colour or the filament changes; both behaviours can be turned off in Snapmaker Orca → Preferences.
 
 ## Flushing into the model

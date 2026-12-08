@@ -1,6 +1,6 @@
 # Process settings overview
 
-> Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-12-02).
+> Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-12-07).
 > One document per key; ✅ = content complete (not yet reviewed by technical writers), 🚧 = placeholder to be completed, 🔗 = cross-reference.
 
 > [!IMPORTANT]
@@ -113,6 +113,8 @@
 - ✅ [`bottom_shell_thickness`](strength/bottom_shell_thickness.md) (Top/bottom shells)
 - ✅ [`bottom_color_penetration_layers`](strength/bottom_color_penetration_layers.md) (Top/bottom shells)
 - ✅ [`top_bottom_infill_wall_overlap`](strength/top_bottom_infill_wall_overlap.md) (Top/bottom shells)
+- ✅ [`top_surface_density`](strength/top_surface_density.md) (Top/bottom shells; not in the Process tab, set per object or part in the Objects view)
+- ✅ [`bottom_surface_density`](strength/bottom_surface_density.md) (Top/bottom shells; not in the Process tab, set per object or part in the Objects view)
 - ✅ [`sparse_infill_density`](strength/sparse_infill_density.md) (Infill)
 - ✅ [`fill_multiline`](strength/fill_multiline.md) (Infill)
 - ✅ [`sparse_infill_pattern`](strength/sparse_infill_pattern.md) (Infill)
@@ -293,6 +295,9 @@
 - ✅ [`flush_into_infill`](multimaterial/flush_into_infill.md) (Flush options)
 - ✅ [`flush_into_objects`](multimaterial/flush_into_objects.md) (Flush options)
 - ✅ [`flush_into_support`](multimaterial/flush_into_support.md) (Flush options)
+- ✅ [`flush_volumes_matrix`](multimaterial/flush_volumes_matrix.md) (Flushing volumes dialog)
+- ✅ [`flush_multiplier`](multimaterial/flush_multiplier.md) (Flushing volumes dialog)
+- ✅ [`flush_volumes_vector`](multimaterial/flush_volumes_vector.md) (Flushing volumes dialog; not shown in the UI)
 - ✅ [`interlocking_beam`](multimaterial/interlocking_beam.md) (Advanced)
 - ✅ [`interface_shells`](multimaterial/interface_shells.md) (Advanced)
 - ✅ [`mmu_segmented_region_max_width`](multimaterial/mmu_segmented_region_max_width.md) (Advanced)
@@ -363,4 +368,4 @@
 
 > The Frequent page aggregates frequently used parameters; its keys all come from the main pages above (`layer_height`, `sparse_infill_density`, `wall_loops`, `enable_support`) and are not documented twice.
 
-315 keys total: 303 copied / 12 placeholders / 0 cross-references.
+323 keys total, plus 3 cross-references to pages under Others.

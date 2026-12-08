@@ -84,8 +84,8 @@
       "2.4.0": 8
     },
     "pages": {
-      "whitelist_with_page": 507,
-      "whitelist_without_page": 79
+      "whitelist_with_page": 515,
+      "whitelist_without_page": 71
     }
   },
   "whitelist_candidate_keys": [
@@ -1492,7 +1492,7 @@
         "全部"
       ],
       "approval": "approved",
-      "page": null,
+      "page": "wiki/settings/process/strength/bottom_surface_density.md",
       "approval_note": "2026-11-27 白名单整体批准：允许写入",
       "note": "；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）"
     },
@@ -4539,7 +4539,7 @@
         "2.4.0"
       ],
       "approval": "approved",
-      "page": null,
+      "page": "wiki/settings/filament/multimaterial/filament_grouping_mode.md",
       "approval_note": "2026-11-27 白名单整体批准：允许写入",
       "note": "2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all；B2 深化：版本矩阵校准确认 2.4.0（tag 精确集合互验通过）"
     },
@@ -5399,7 +5399,7 @@
         "2.4.0"
       ],
       "approval": "approved",
-      "page": null,
+      "page": "wiki/settings/filament/multimaterial/filament_volume_type.md",
       "approval_note": "2026-11-27 白名单整体批准：允许写入",
       "note": "2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all；B2 深化：版本矩阵校准确认 2.4.0（tag 精确集合互验通过）"
     },
@@ -5741,7 +5741,7 @@
         "全部"
       ],
       "approval": "approved",
-      "page": null,
+      "page": "wiki/settings/process/multimaterial/flush_multiplier.md",
       "approval_note": "2026-11-27 白名单整体批准：允许写入",
       "note": "；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）"
     },
@@ -5762,7 +5762,7 @@
         "全部"
       ],
       "approval": "approved",
-      "page": null,
+      "page": "wiki/settings/process/multimaterial/flush_volumes_matrix.md",
       "approval_note": "2026-11-27 白名单整体批准：允许写入",
       "note": "；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）"
     },
@@ -5783,7 +5783,7 @@
         "全部"
       ],
       "approval": "approved",
-      "page": null,
+      "page": "wiki/settings/process/multimaterial/flush_volumes_vector.md",
       "approval_note": "2026-11-27 白名单整体批准：允许写入",
       "note": "；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）"
     },
@@ -10000,7 +10000,7 @@
         "2.4.0"
       ],
       "approval": "approved",
-      "page": null,
+      "page": "wiki/settings/printer/basic_information/nozzle_volume_type.md",
       "approval_note": "2026-11-27 白名单整体批准：允许写入",
       "note": "2026-11-27 Q10 链路定论：flow-variant 批次（feature_high_flow_merge 分支 96ba7938df 首发，2026-08-18；经 release_2_3_7 → PR #807 squash 回流进入 main）；tag 实证 2.3.6 不含、v2.4.0 含；squash 断链：首发提交不在主线祖先链上，考古需 --all；B2 深化：版本矩阵校准确认 2.4.0（tag 精确集合互验通过）"
     },
@@ -15620,7 +15620,7 @@
         "全部"
       ],
       "approval": "approved",
-      "page": null,
+      "page": "wiki/settings/process/strength/top_surface_density.md",
       "approval_note": "2026-11-27 白名单整体批准：允许写入",
       "note": "；B2 深化：版本矩阵校准（存在于全部版本，2.3.6≡v2.3.5 零增量、v2.4.0 仅增 8 键）"
     },

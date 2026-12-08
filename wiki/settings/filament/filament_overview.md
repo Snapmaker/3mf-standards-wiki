@@ -1,6 +1,6 @@
 # Filament settings overview
 
-> Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-12-02).
+> Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-12-07).
 > One document per key; ✅ = content complete (not yet reviewed by technical writers), 🚧 = placeholder to be completed, 🔗 = cross-reference.
 
 > [!IMPORTANT]
@@ -118,6 +118,8 @@
 
 ## Multimaterial (`multimaterial/`)
 
+> Topic pages: [Flow type reference](multimaterial/flow_type_reference.md)
+
 - ✅ [`filament_minimal_purge_on_wipe_tower`](multimaterial/filament_minimal_purge_on_wipe_tower.md) (Wipe tower parameters)
 - ✅ [`filament_loading_speed_start`](multimaterial/filament_loading_speed_start.md) (Tool change parameters with single extruder MM printers)
 - ✅ [`filament_loading_speed`](multimaterial/filament_loading_speed.md) (Tool change parameters with single extruder MM printers)
@@ -133,6 +135,8 @@
 - ✅ [`filament_multitool_ramming`](multimaterial/filament_multitool_ramming.md) (Tool change parameters with multi extruder MM printers)
 - ✅ [`filament_multitool_ramming_volume`](multimaterial/filament_multitool_ramming_volume.md) (Tool change parameters with multi extruder MM printers)
 - ✅ [`filament_multitool_ramming_flow`](multimaterial/filament_multitool_ramming_flow.md) (Tool change parameters with multi extruder MM printers)
+- ✅ [`filament_volume_type`](multimaterial/filament_volume_type.md) (Custom Filament Grouping dialog)
+- ✅ [`filament_grouping_mode`](multimaterial/filament_grouping_mode.md) (not shown in the UI)
 
 ## Dependencies (`dependencies/`)
 
@@ -145,4 +149,4 @@
 
 - ✅ [`filament_notes`](notes/filament_notes.md) (Notes)
 
-111 keys total: 102 copied / 9 placeholders / 0 cross-references.
+113 keys total.

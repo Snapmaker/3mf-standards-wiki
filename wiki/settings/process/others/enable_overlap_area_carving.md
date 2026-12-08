@@ -19,5 +19,3 @@ When enabled, overlaps between multi-extruder parts are carved with the new algo
 ## Notes
 
 Toggles the carving algorithm for overlap regions between multi-extruder parts. When enabled, the new algorithm applies: on each layer, **the part with the smaller cross-section area** owns the overlap, so details of small parts inside large parts are preserved. Located in the Special mode group after [`slicing_mode`](slicing_mode.md).
-
-<!-- TODO: illustrations of old vs new algorithm, impact on assembly tolerances -->

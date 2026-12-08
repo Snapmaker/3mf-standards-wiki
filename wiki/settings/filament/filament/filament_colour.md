@@ -29,5 +29,3 @@ Changes take effect per project and per slot: the color belongs to the slot in t
 - The values are saved with the project in the 3MF file and written per slot to the G-code as a comment: `; filament_colour = #F4E2C1;#00C1AE;...`
 - Difference from [`default_filament_colour`](default_filament_colour.md): the latter is the preset's default color (Basic information section); this key is the color actually in effect per slot in the current project, initialized from the preset value when loading.
 - Multi-color and gradient display is a software feature: `filament_colour` is the slot's physical color, while the dual-color/gradient display colors are configured separately.
-
-<!-- TODO: AMS slot syncing, color-library matching rules -->

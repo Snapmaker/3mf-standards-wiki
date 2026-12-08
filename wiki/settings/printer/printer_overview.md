@@ -1,6 +1,6 @@
 # Printer settings overview
 
-> Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-12-02).
+> Page structure follows the actual software UI (structure verified 2026-10-28; entry counts checked 2026-12-07).
 > One document per key; ✅ = content complete (not yet reviewed by technical writers), 🚧 = placeholder to be completed.
 
 > [!IMPORTANT]
@@ -41,6 +41,7 @@
 - ✅ [`auxiliary_fan`](basic_information/auxiliary_fan.md) (Accessory)
 - ✅ [`support_chamber_temp_control`](basic_information/support_chamber_temp_control.md) (Accessory)
 - ✅ [`support_air_filtration`](basic_information/support_air_filtration.md) (Accessory)
+- ✅ [`nozzle_volume_type`](basic_information/nozzle_volume_type.md) (Nozzle panel: Flow; not in the Printer tab)
 
 ## Machine G-code (`machine_gcode/`)
 
@@ -135,4 +136,4 @@
 
 - ✅ [`printer_notes`](notes/printer_notes.md) (Notes)
 
-104 keys total: 96 copied / 8 placeholders.
+105 keys total.
