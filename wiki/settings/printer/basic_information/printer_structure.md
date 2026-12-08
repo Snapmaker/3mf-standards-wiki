@@ -11,7 +11,7 @@
 [Mode](../../../general_settings/option_mode.md): `Develop`.  
 [Variable](../../../developer_reference/built_in_placeholders_variables.md): `printer_structure`.  
 [Type](../../../general_settings/option_type.md#choice): `Choice`.  
-[Default](../../../general_settings/option_type.md#default-value): `psUndefine`.  
+[Default](../../../general_settings/option_type.md#default-value): `undefine`.  
 [Options](../../../general_settings/option_type.md#choice): `undefine, corexy, i3, hbot, delta`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--printer-structure=undefine`.  
 

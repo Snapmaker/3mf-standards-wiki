@@ -11,7 +11,7 @@
 [Mode](../../../general_settings/option_mode.md): `Advanced`.  
 [Variable](../../../developer_reference/built_in_placeholders_variables.md): `slicing_mode`.  
 [Type](../../../general_settings/option_type.md#choice): `Choice`.  
-[Default](../../../general_settings/option_type.md#default-value): `SlicingMode::Regular`.  
+[Default](../../../general_settings/option_type.md#default-value): `regular`.  
 [Options](../../../general_settings/option_type.md#choice): `regular, even_odd, close_holes`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--slicing-mode=regular`.  
 

@@ -12,7 +12,7 @@
 [Mode](../../../general_settings/option_mode.md): `Simple`.  
 [Variable](../../../developer_reference/built_in_placeholders_variables.md): `top_surface_pattern`.  
 [Type](../../../general_settings/option_type.md#choice): `Choice`.  
-[Default](../../../general_settings/option_type.md#default-value): `ipMonotonicLine`.  
+[Default](../../../general_settings/option_type.md#default-value): `monotonicline`.  
 [Options](../../../general_settings/option_type.md#choice): `monotonic, monotonicline, rectilinear, alignedrectilinear, concentric, hilbertcurve, archimedeanchords, octagramspiral`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--top-surface-pattern=monotonic`.  
 

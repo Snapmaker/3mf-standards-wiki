@@ -11,7 +11,7 @@
 [Mode](../../../general_settings/option_mode.md): `Advanced`.  
 [Variable](../../../developer_reference/built_in_placeholders_variables.md): `z_hop_types[extruder_idx]`.  
 [Type](../../../general_settings/option_type.md#list-types): `Choice list`.  
-[Default](../../../general_settings/option_type.md#default-value): `ZHopType::zhtSlope`.  
+[Default](../../../general_settings/option_type.md#default-value): `Slope Lift`.  
 [Options](../../../general_settings/option_type.md#choice): `Auto Lift, Normal Lift, Slope Lift, Spiral Lift`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--z-hop-types="Auto Lift"`.  
 

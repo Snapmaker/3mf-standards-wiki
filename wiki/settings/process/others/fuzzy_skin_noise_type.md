@@ -11,7 +11,7 @@
 [Mode](../../../general_settings/option_mode.md): `Simple`.  
 [Variable](../../../developer_reference/built_in_placeholders_variables.md): `fuzzy_skin_noise_type`.  
 [Type](../../../general_settings/option_type.md#choice): `Choice`.  
-[Default](../../../general_settings/option_type.md#default-value): `NoiseType::Classic`.  
+[Default](../../../general_settings/option_type.md#default-value): `classic`.  
 [Options](../../../general_settings/option_type.md#choice): `classic, perlin, billow, ridgedmulti, voronoi`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--fuzzy-skin-noise-type=classic`.  
 

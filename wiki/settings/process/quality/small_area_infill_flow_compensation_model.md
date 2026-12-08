@@ -12,7 +12,7 @@
 [Mode](../../../general_settings/option_mode.md): `Advanced`.  
 [Variable](../../../developer_reference/built_in_placeholders_variables.md): `small_area_infill_flow_compensation_model`.  
 [Type](../../../general_settings/option_type.md): Text list.  
-[Default](../../../general_settings/option_type.md#default-value): `0,0", "\n0.2,0.4444", "\n0.4,0.6145", "\n0.6,0.7059", "\n0.8,0.7619", "\n1.5,0.8571", "\n2,0.8889", "\n3,0.9231", "\n5,0.9520", "\n10,1`.  
+[Default](../../../general_settings/option_type.md#default-value): `["0,0", "\n0.2,0.4444", "\n0.4,0.6145", "\n0.6,0.7059", "\n0.8,0.7619", "\n1.5,0.8571", "\n2,0.8889", "\n3,0.9231", "\n5,0.9520", "\n10,1"]`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--small-area-infill-flow-compensation-model=1`.  
 
 Enables adaptive flow control for small infill areas.

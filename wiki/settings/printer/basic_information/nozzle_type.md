@@ -11,7 +11,7 @@
 [Mode](../../../general_settings/option_mode.md): `Advanced`.  
 [Variable](../../../developer_reference/built_in_placeholders_variables.md): `nozzle_type[extruder_idx]`.  
 [Type](../../../general_settings/option_type.md#list-types): `Choice list`.  
-[Default](../../../general_settings/option_type.md#default-value): `ntUndefine`.  
+[Default](../../../general_settings/option_type.md#default-value): `undefine`.  
 [Options](../../../general_settings/option_type.md#choice): `undefine, hardened_steel, stainless_steel, brass`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--nozzle-type=undefine`.  
 

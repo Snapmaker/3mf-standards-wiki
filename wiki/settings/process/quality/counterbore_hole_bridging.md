@@ -11,7 +11,7 @@
 [Mode](../../../general_settings/option_mode.md): `Advanced`.  
 [Variable](../../../developer_reference/built_in_placeholders_variables.md): `counterbore_hole_bridging`.  
 [Type](../../../general_settings/option_type.md#choice): `Choice`.  
-[Default](../../../general_settings/option_type.md#default-value): `chbNone`.  
+[Default](../../../general_settings/option_type.md#default-value): `none`.  
 [Options](../../../general_settings/option_type.md#choice): `none, partiallybridge, sacrificiallayer`.  
 [CLI Example](../../../cli/cli_mode.md#setting-overrides): `--counterbore-hole-bridging=none`.  
 
