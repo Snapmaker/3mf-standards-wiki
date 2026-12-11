@@ -444,7 +444,7 @@ CLI 语境下 `project_settings.config` 是唯一来源（内嵌预设不参与�
 
 各文件 `object_id` 的含义不相同（真实对象编号 vs 对象顺序号），读取时以各文件自身的格式头为准。
 
-`custom_gcode_per_layer.xml` 补充约定（2026-12-01 按源码核实）：`plate_info@id` 与 `plate_N` 系列同一**原盘号域**（1 起）；写入端无策略门控——携带配置的保存与嵌入 G-code 的导出形态**均会写出**该文件（`.gcode.3mf` 同样携带，见 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 7.3）；旧版兼容——`type` 属性缺失（PrusaSlicer 2.2.0 及更早格式）时读取端按 `gcode` 回退推断（`M600` 换色 / `M601` 暂停 / `tool_change` 换工具 / 其他自定义），`extra` 同步回填（暂停取 `color`、自定义取 `gcode`）。
+`custom_gcode_per_layer.xml` 补充约定：`plate_info@id` 与 `plate_N` 系列同一**原盘号域**（1 起）；写入端无策略门控——携带配置的保存与嵌入 G-code 的导出形态**均会写出**该文件（`.gcode.3mf` 同样携带，见 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 7.3）；旧版兼容——`type` 属性缺失（PrusaSlicer 2.2.0 及更早格式）时读取端按 `gcode` 回退推断（`M600` 换色 / `M601` 暂停 / `tool_change` 换工具 / 其他自定义），`extra` 同步回填（暂停取 `color`、自定义取 `gcode`）。
 
 ### 6.6 盘缩略图族与嵌入资源
 
@@ -645,7 +645,7 @@ CLI 语境下 `project_settings.config` 是唯一来源（内嵌预设不参与�
 
 **字典状态**：`sample_observed` 只表示样本中出现，不等于批准写入。**586 项白名单候选**：584 项已于 2026-11-27 由维护者整体批准（`approval=approved`；适用版本经 tag 矩阵校准：576 键"全部"——存在于所有已知版本（2.3.6≡v2.3.5 零增量互验），8 键 `2.4.0`（flow-variant 批次 tag 精确集合）），2 项 `pending`（`compatible_machine_expression_group` / `compatible_process_expression_group`——预设同步载体，结构上可写入但 7 样本未观测，B7 3.7a 裁决转白名单候选待批准）——**冻结为 v1 基线前须先通过"带用户预设工程重开"回归**（见下文准入条款；冻结后走增量准入流程）；**禁入 231 项全部定论 `rejected`**（2026-12-02 B7 按类确认：SLA 79 / CLI 64 / 运行时 54 / GUI 10 / 预设内部 17 / 凭据 7），无 `banned_draft` 遗留。只有 `approved` 项可作为写入白名单依据。
 
-**白名单初始集合**：554 项"源码定义且样本落盘" + 30 项"落盘但未静态定义" + 2 项"已静态定义但样本未观测"（`compatible_machine_expression_group` / `compatible_process_expression_group`——预设同步载体，B7 3.7a 裁决转白名单候选、`pending`），分三组（2026-11-27 与 2026-12-02 定论，勿混）：**18 项 filament_ 前缀覆盖键**（如 `filament_retraction_length` ↔ `retraction_length`——由 PrintConfigDef 构造期克隆循环以 `filament_` 前缀派生自同名源键，Nullable 类型、nil 回退源键值；非序列化层别名表）+ **12 项 machine_max 轴限键**（`machine_max_{acceleration,jerk,speed}_{x,y,z,e}`——def 由 AxisDefault 循环生成（键名运行时拼接）、C++ 成员经类宏声明；非别名，落盘名 = 定义名。静态默认为兜底，实际落盘值由 machine 预设提供且可与静态默认不同——双层结构，2026-11-27 B4 深化修订）+ **2 项预设同步载体**（`compatible_*_expression_group`——源码 def 注释明言写入 project_file，`full_fff_config` 非空时注入，与 `inherits_group` 同一机制）。`project_schema_version` 原计入未静态定义组，2026-11-27 经源码核实更正——其 ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检）。
+**白名单初始集合**：554 项"源码定义且样本落盘" + 30 项"落盘但未静态定义" + 2 项"已静态定义但样本未观测"（`compatible_machine_expression_group` / `compatible_process_expression_group`——预设同步载体，B7 3.7a 裁决转白名单候选、`pending`），分三组（2026-11-27 与 2026-12-02 定论，勿混）：**18 项 filament_ 前缀覆盖键**（如 `filament_retraction_length` ↔ `retraction_length`——由 PrintConfigDef 构造期克隆循环以 `filament_` 前缀派生自同名源键，Nullable 类型、nil 回退源键值；非序列化层别名表）+ **12 项 machine_max 轴限键**（`machine_max_{acceleration,jerk,speed}_{x,y,z,e}`——def 由 AxisDefault 循环生成（键名运行时拼接）、C++ 成员经类宏声明；非别名，落盘名 = 定义名。静态默认为兜底，实际落盘值由 machine 预设提供且可与静态默认不同——双层结构，2026-11-27 B4 深化修订）+ **2 项预设同步载体**（`compatible_*_expression_group`——源码 def 注释明言写入 project_file，`full_fff_config` 非空时注入，与 `inherits_group` 同一机制）。`project_schema_version` 原计入未静态定义组，2026-11-27 更正——其 ConfigDef 位于 PrintConfig.cpp（键名经注册表变量传入，字面量提取漏检）。
 
 **覆盖与别名机制现状**（2026-11-27 与切片团队定论）：无统一机制，四套并存——`ConfigOptionDef::aliases` 正统加载期别名（全库仅 1 处）、filament_ 前缀克隆循环（18 键专用）、handle_legacy 键名迁移链、flow-variant 值分段列表。新增 retract 覆盖参数需手工同步约 5 处（克隆循环 + 键集列表 + 预设白名单 + UI 两份列表），无编译期一致性保障。新增真别名**宜**走 `def->aliases`（唯一有加载期反查支持的机制）；迁移链与分段列表为独立的"改名 / 分段"机制，与本 30 键登记互斥。
 
