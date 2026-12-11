@@ -77,7 +77,7 @@
 - **生产者**——生成工程 `.3mf` 的软件（Snapmaker Orca 的直接保存、通用导出与自动备份三种路径，见附录 B）；
 - **消费者**——回读工程 `.3mf` 的软件（Snapmaker Orca 后续版本、按 3MF Core 读取几何的第三方工具）。
 
-本规范不规定：切片算法与参数语义（见[设置参数文档](../../settings/printer/printer_overview.md)）、`.gcode.3mf` 执行产物（由 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 规定）、PrusaSlicer 管线专有配置文件（`Slic3r_PE.config` 等——历史读入旁路、不承诺配置保真，见 7.3）、`plate_N.json` 的坐标语义（本版未冻结，见 6.5）。
+本规范不规定：切片算法与参数语义（见[设置参数文档](../../settings/printer/printer_overview.md)）、`.gcode.3mf` 执行产物（由 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 规定）、PrusaSlicer 管线专有配置文件（`Slic3r_PE.config` 等——历史读入旁路、不承诺配置保真，见 7.3）、`plate_N.json` 的坐标语义（本版未冻结，见 6.5；现状讲解见 [plate_N.json：首层信息摘要](plate_n_json.md)）。
 
 ## 2 规范性引用文件
 
@@ -146,9 +146,9 @@ xxx.3mf                                    ← ZIP 归档（OPC 包，启用 ZIP
 └── Metadata/                              ← 配置层（必选）
     ├── project_settings.config            ← 全量配置快照，JSON（必选）
     ├── model_settings.config              ← 对象/零件/盘索引，XML（必选）
-    ├── slice_info.config                  ← 切片结果统计摘要（header 恒写；plate 段按已切片门控，空壳 = 未切片快照）
+    ├── slice_info.config                  ← 切片结果统计摘要（header 恒写；保存工程时不写盘段，空壳属合法状态，与是否切过片无关）
     ├── plate_N.png 等缩略图族              ← 按盘出现
-    ├── plate_N.json                       ← 首层信息摘要（盘被有效切片后写出，见 6.5）
+    ├── plate_N.json                       ← 首层信息摘要（该盘切过片才写出，切片后保存工程同样携带，见 6.5）
     ├── *_settings_N.config                ← 内嵌预设（条件出现）
     └── 条件性工程数据文件                   ← 见 6.5
 ```
@@ -331,7 +331,7 @@ config
 | `curr_bed_type` / `print_sequence` / `first_layer_print_sequence` / `other_layers_print_sequence` / `other_layers_print_sequence_nums` / `spiral_mode` | 条件 | 盘级打印选项 | **盘级覆盖才写**（2026-11-27 与切片团队定论，三档语义之 b 档）：用户对该盘**显式选了非"跟随全局"值**时 setter 写入 `m_config`、选"跟随全局"时 erase——key 的存在本身就是"覆盖"语义，缺 key = 跟随全局（属值语义而非泄漏）。`spiral_mode` 不是"检测到花瓶模式才写"：盘级覆盖 Enable 写 true / Disable 写 false / Same as Global 时 erase，**只要做过盘级覆盖、之后每次保存都带这个 key（哪怕值是 false）** |
 | `gcode_file` | 条件 | 盘 G-code 的包内路径 | **导出形态 + 切片状态才写**（三档语义之 c 档，归入 6.7 的切片形态）：`SaveStrategy::WithGcode` 策略位开着即写（未切片 / 不在导出范围内的盘写出空值），值非空须同时满足切片有效且盘号在导出选择内；保存工程和通用导出不带此键 |
 | `thumbnail_file` / `thumbnail_no_light_file` / `top_file` / `pick_file` | 条件 | 盘级资源路径 | 对应缩略图文件存在才写，按实际存在性读取 |
-| `pattern_bbox_file` | 条件 | 盘级图案包围盒文件引用 | **导出形态 + 切片状态才写**（c 档）：切片有效 + `cali_bboxes_data.is_valid()`（首层打印包围盒，切片后生成）+ 盘号在导出选择内；值映射为 `Metadata/plate_N_pattern.config` 引用；普通工程保存永不出现——只存在于切片文件 / 校准类导出 |
+| `pattern_bbox_file` | 条件 | 盘级首层信息文件引用 | **导出形态 + 切片状态才写**（c 档）：切片有效 + 该盘持有有效首层数据（切片成功后生成）+ 盘号在导出选择内；值为 `Metadata/plate_N.json`（N = 盘号）。保存工程与通用导出不带此键（这两条路径在切片后同样写出 `plate_N.json`，只是没有引用）——引用只出现在嵌 G-code 的形态。文件与引用的写出条件不同步，详见 [plate_N.json：首层信息摘要](plate_n_json.md) |
 
 盘节内的 `<model_instance>`（非 SkipModel 导出且盘非空时逐实例写出，三键恒写）登记该盘包含的实例：`object_id`（对象编号，与 5.2 一一对应）、`instance_id`（对象内实例序号）、`identify_id`（不透明实例标识，写侧取实例运行时对象 ID，**不应**按数组下标解释，与 `slice_info.config` 的标识域不同）。`<assemble>` 节标签恒写，内含 `<assemble_item>` 逐实例条件写出（属性 `object_id` / `instance_id` / `transform` / `offset`）——实例已初始化装配态且数值 sane（矩阵与偏移双检查，损坏数据静默跳过、等价于未初始化，下次加载自愈）。`transform` 为 12 数，与 `3dmodel.model` 的 transform 属性同布局（4×3 行主序，第 4 行为平移）；`offset` 为 3 数爆炸偏移。语义：装配视图（产品内上线的 Assembly View 功能）记录零件在装配体中的原始位姿，与打印摆盘变换解耦。产出方差异：CLI 切片导出恒为空节（空节是常态，解析器应容忍）；GUI 导入模型后保存则每实例带 item——**不应**以 CLI 产物的空节反推功能未用。
 
@@ -440,7 +440,7 @@ CLI 语境下 `project_settings.config` 是唯一来源（内嵌预设不参与�
 | `brim_ear_points.txt` | 文本 | 使用鼠耳裙边时。首行 `brim_points_format_version=0`；每对象一行 `object_id=N\|x y z radius ...`（对象顺序号） |
 | `custom_gcode_per_layer.xml` | XML | 存在逐层事件（换色 / 暂停 / 换工具 / 模板 / 自定义）时写出，整包一份（任一盘有事件即写）。结构：根 `<custom_gcodes_per_layer>`，每盘一个 `<plate>`，内含 `<plate_info id="原盘号"/>`、若干 `<layer>` 与收尾 `<mode value="…"/>`。`<layer>` 属性：`top_z`（打印 Z 高度，mm）、`type`（0 换色 / 1 暂停 / 2 换工具 / 3 模板 / 4 自定义）、`extruder`、`color`、`extra`、`gcode`（写侧按类型解析：暂停 → `machine_pause_gcode` 配置值；模板 → `template_custom_gcode`；换工具 → 固定串 `tool_change`；其余 → `extra` 值）。`<mode value>` 为**整盘模式**：`SingleExtruder` / `MultiAsSingle` / `MultiExtruder` |
 | `cut_information.xml` | XML | 执行过切割操作时；切割 ID、校验值、连接件数与体积索引 |
-| `plate_N.json` | JSON | 盘被有效切片后随盘写出（盘号从 1 起，与软件版本无关——并非 2.4.0 新增）。首层信息摘要：总/对象级首层包围盒与面积（含 brim 与 wipe tower）、床型、喷嘴直径、首挤出器、耗材 id/颜色、`is_seq_print`，自带 `version:2`（恒 2）。与 `slice_info.config`（用量/时间摘要）、plate 节（布局簿记，经 `pattern_bbox_file` 属性引用本文件）职责互补——本文件是三者中唯一携带首层几何的，供打印机端首层检测/校准。与 `slice_info.config` 重叠的字段（耗材 id/颜色、喷嘴、对象名）属非规范化冗余：统计类以 `slice_info.config` 为权威，本文件同名字段仅服务几何消费者、不得当作权威源（2026-11-27 与切片团队定论）。字段约定同 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 6.6 |
+| `plate_N.json` | JSON | 该盘持有首层数据时随盘写出（首层数据在切片成功后生成，或从带 `pattern_bbox_file` 引用的文件回读）；写出与保存形态无关——切片后保存的工程同样携带，只是盘节没有引用。盘号从 1 起，与软件版本无关——并非 2.4.0 新增。首层信息摘要：总/对象级首层包围盒与面积（含 brim 与 wipe tower）、床型、喷嘴直径、首挤出器、耗材 id/颜色、`is_seq_print`，自带 `version:2`（恒 2）。与 `slice_info.config`（用量/时间摘要）、plate 节（布局簿记，经 `pattern_bbox_file` 属性引用本文件）职责互补——本文件是三者中唯一携带首层几何的，供打印机端首层检测/校准。与 `slice_info.config` 重叠的字段（耗材 id/颜色、喷嘴、对象名）属非规范化冗余：统计类以 `slice_info.config` 为权威，本文件同名字段仅服务几何消费者、不得当作权威源（2026-11-27 与切片团队定论）。字段约定同 [gcode.3mf 规范](../gcode.3mf/gcode_3mf_standard.md) 6.6，逐字段讲解见 [plate_N.json：首层信息摘要](plate_n_json.md) |
 
 各文件 `object_id` 的含义不相同（真实对象编号 vs 对象顺序号），读取时以各文件自身的格式头为准。
 
@@ -636,7 +636,7 @@ CLI 语境下 `project_settings.config` 是唯一来源（内嵌预设不参与�
 - `model_settings.config`：对象 130 个、零件 515 个、盘 42 个；`assemble_item` 0 次；
 - 对象层覆盖键 32 种（`wall_loops`×47）、零件层 17 种（`extruder`×396）——三层覆盖实证见 6.2；
 - `project_settings.config`：584 键（554 定义且落盘 + 30 落盘无静态定义），同版本样本间差异仅 2 个偶发痕迹字段；
-- `slice_info.config`：仅 HTTP 风格 header，无实质内容（未切片保存的合法状态——空壳 = 未切片快照，见 6.5 / Q16 定论）；
+- `slice_info.config`：仅 HTTP 风格 header，无实质内容（保存工程时不写盘段，空壳属合法状态，与是否切过片无关，见 6.5）；
 - 条件性文件覆盖：`custom_gcode_per_layer.xml`×2、`layer_heights_profile.txt`×1、`brim_ear_points.txt`×1、`Auxiliaries/` 用户图片×2、`plate_N.json`（2.4.0 样本）。
 
 ## 附录 D（规范性）字段字典与写入白名单

@@ -72,7 +72,7 @@
 - **生产者**——生成 `.gcode.3mf` 的切片软件（Snapmaker Orca，面向 Snapmaker 机型，基准机型 Snapmaker U1）；
 - **消费者**——读取或执行 `.gcode.3mf` 的打印机固件、上位机、嵌入式设备、APP 及第三方工具。
 
-本规范不规定：G-code 指令集与方言（由机型预设决定；G-code 文件自身的布局、行语法、标记体系与统计块见 [G-code 文件规范](gcode_standard.md)）、网格几何与坐标变换（属工程 `.3mf` 文件，本规范不涉及）、`plate_N.json` 的坐标语义（本版未冻结，见 6.6）。
+本规范不规定：G-code 指令集与方言（由机型预设决定；G-code 文件自身的布局、行语法、标记体系与统计块见 [G-code 文件规范](gcode_standard.md)）、网格几何与坐标变换（属工程 `.3mf` 文件，本规范不涉及）、`plate_N.json` 的坐标语义（本版未冻结，见 6.6；现状讲解见 [plate_N.json：首层信息摘要](../3mf/plate_n_json.md)）。
 
 ## 2 规范性引用文件
 
@@ -122,7 +122,7 @@ xxx.gcode.3mf                              ← ZIP 归档（OPC 包，启用 ZIP
     ├── _rels/model_settings.config.rels   ← G-code 关系声明（有 G-code 时必选）
     ├── slice_info.config                  ← 切片结果摘要（必选）
     ├── plate_N.gcode / .gcode.md5         ← 执行数据与校验（每可打印盘一份）
-    ├── plate_N.json                       ← 首层信息（每可打印盘一份）
+    ├── plate_N.json                       ← 首层信息（切片成功且持有首层数据的盘各一份，按 `pattern_bbox_file` 取用）
     ├── plate_N.png 等缩略图族              ← 可选
     ├── project_settings.config            ← 全量配置快照（必选）
     ├── process_settings_N.config          ← 内嵌工艺预设（条件出现）
@@ -245,7 +245,7 @@ XML，必选。根节点 `<config>`，每盘一个 `<plate>` 节，字段以 `<m
 | `filament_maps` | 耗材映射 | **不应作为真实物理喷头 / 料槽映射使用**（当前导出固定写全 1，见附录 C.3） |
 | `gcode_file` | 本盘 G-code 的包内路径 | ★ 核心指针；未切片的盘可为空 |
 | `thumbnail_file` / `thumbnail_no_light_file` / `top_file` / `pick_file` | 各预览资源路径 | 可选，按实际存在性读取 |
-| `pattern_bbox_file` | 指向 `plate_N.json` | 增强功能用（6.6） |
+| `pattern_bbox_file` | 指向 `Metadata/plate_N.json`（N = 盘号） | 首层信息的引用；可打印性不依赖它，增强功能用（6.6） |
 
 可打印性判定：`<plate>` 节的出现**不构成**可打印证明；可打印盘须同时满足 `gcode_file` 非空、ZIP 条目实际存在（含 `.md5`）、校验通过（8.3）。
 
@@ -301,7 +301,7 @@ XML，必选。根 `<config>`，含一个 `<header>` 与每个**切片有效**�
 | `<filament>@used_m` / `used_g` | 逐耗材用量（米 / 克） | 固定两位小数 |
 | `<warning>@level` | 0 提示 / 1 警告 / 2 错误 | `msg` 是枚举串，不是本地化文案；`level=2` 时消费者宜阻止启动 |
 
-`<header>` 键固定为 `X-SM-Client-*` 写法（`Type` 固定 `slicer`，`Version` 写完整版本串）。header 恒写、属纯调试标记（写入侧注释自述 "save slice header for debug"，本地无解析方）；工程 `.3mf` 未切片保存时本文件仅剩此 header（空壳 = 未切片快照，属合法状态，见工程规范 6.5）。
+`<header>` 键固定为 `X-SM-Client-*` 写法（`Type` 固定 `slicer`，`Version` 写完整版本串）。header 恒写、属纯调试标记（写入侧注释自述 "save slice header for debug"，本地无解析方）；工程 `.3mf` 保存时本文件仅剩此 header——盘段只在嵌 G-code 的形态写出，与是否切过片无关（空壳属合法状态，见工程规范 6.5）。
 
 ### 6.5 G-code 部件与完整性校验
 
@@ -326,7 +326,7 @@ XML，必选。根 `<config>`，含一个 `<header>` 与每个**切片有效**�
 
 ### 6.6 首层信息：`Metadata/plate_N.json`
 
-JSON（单行），每可打印盘一份。记录整盘与逐对象首层包围盒、床型、首层挤出机等，供打印机端首层定位、图案标定与图形化提示：
+JSON（单行），每个切片成功且持有首层数据的盘一份。记录整盘与逐对象首层包围盒、床型、首层挤出机等，供打印机端首层定位、图案标定与图形化提示：
 
 ```json
 {
@@ -350,7 +350,10 @@ JSON（单行），每可打印盘一份。记录整盘与逐对象首层包围�
 
 - `bbox_all` 为 `[minX, minY, maxX, maxY]`；`bbox_objects` 逐对象同构。
 - `id` 与 `slice_info.config` 的 `identify_id` 属**不同标识域**，不应混用。
+- `first_extruder` 不应用来推断 G-code 的起始工具：多工具带擦拭塔时，它是首个预挤出的挤出机，与起始工具可能不同（见配套页 4.1）。
 - `filament_colors` 等字段可为空，展示侧应容忍。
+- 以盘节的 `pattern_bbox_file`（6.2）定位本文件：包内可能存在未被引用的 `plate_N.json`，本文件的存在**不构成**可打印证明（可打印性见 6.2 与 8.3）。
+- 写出条件与逐字段讲解见 [plate_N.json：首层信息摘要](../3mf/plate_n_json.md)：该文件在切片后保存的工程 `.3mf` 中同样出现（见工程规范 6.5），不为 `.gcode.3mf` 所独有。
 - 坐标与 `version` 的现状已按源码定位：`bbox_*` 为含 brim 与 wipe tower 的首层 XY 包围盒；`version` 恒写 2（v1→v2 的升级发生在 fork 之前的历史版本，本仓库不可追溯），无写入 2 以外的代码路径。本版仍未将其冻结为规范性接口——用于增强功能（首层检测等）前，须由生产者与消费端另行冻结。
 
 ### 6.7 盘级缩略图族

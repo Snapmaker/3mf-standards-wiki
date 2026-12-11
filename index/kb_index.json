@@ -11,7 +11,7 @@
   "field_dictionary": "index/field_dictionary.json",
   "known_gaps": [
     "584 键逐项字典已提供（index/field_dictionary.json）；批准写入与适用版本待维护者确认",
-    "索引覆盖 11 篇格式规范、12 个代表设置键、全部设置主题页与主要软件文档页；541 个设置键未逐页索引，按路径直接查",
+    "索引覆盖 12 篇格式规范、12 个代表设置键、全部设置主题页与主要软件文档页；541 个设置键未逐页索引，按路径直接查",
     "Releases 目录尚未建立；Developer Reference 目前只有内置占位符变量页",
     "全库内容未经技术文档评审，均为草案快照：页面描述可能与软件实际行为不一致，以软件实际行为为准；设置键条目的 status（complete / placeholder / cross_reference）只表示页面完成度，不代表已评审"
   ],
@@ -3761,6 +3761,99 @@
           "level": 2,
           "title": "7 易混淆要点速查",
           "anchor": "7-易混淆要点速查"
+        },
+        {
+          "level": 2,
+          "title": "附录（资料性）深入阅读",
+          "anchor": "附录资料性深入阅读"
+        }
+      ]
+    },
+    {
+      "id": "spec.3mf.plate_n_json",
+      "kind": "specification",
+      "path": "wiki/specification/3mf/plate_n_json.md",
+      "lang": "zh",
+      "title": "plate_N.json：首层信息摘要",
+      "family": "3mf",
+      "version": "1.0",
+      "status": "draft",
+      "scope": "plate_N.json 首层信息摘要：出现条件与保存形态、字段含义、读取行为、与 slice_info 的分工",
+      "outline": [
+        {
+          "level": 2,
+          "title": "目录",
+          "anchor": "目录"
+        },
+        {
+          "level": 2,
+          "title": "前言",
+          "anchor": "前言"
+        },
+        {
+          "level": 2,
+          "title": "引言",
+          "anchor": "引言"
+        },
+        {
+          "level": 2,
+          "title": "1 范围",
+          "anchor": "1-范围"
+        },
+        {
+          "level": 2,
+          "title": "2 术语和定义",
+          "anchor": "2-术语和定义"
+        },
+        {
+          "level": 2,
+          "title": "3 文件的作用",
+          "anchor": "3-文件的作用"
+        },
+        {
+          "level": 3,
+          "title": "3.1 是什么：首层几何摘要",
+          "anchor": "31-是什么首层几何摘要"
+        },
+        {
+          "level": 3,
+          "title": "3.2 何时写出：写入条件与保存形态",
+          "anchor": "32-何时写出写入条件与保存形态"
+        },
+        {
+          "level": 3,
+          "title": "3.3 怎么读取：引用定位与回读行为",
+          "anchor": "33-怎么读取引用定位与回读行为"
+        },
+        {
+          "level": 2,
+          "title": "4 字段详解",
+          "anchor": "4-字段详解"
+        },
+        {
+          "level": 3,
+          "title": "4.1 顶层字段",
+          "anchor": "41-顶层字段"
+        },
+        {
+          "level": 3,
+          "title": "4.2 对象条目 bbox_objects",
+          "anchor": "42-对象条目-bbox_objects"
+        },
+        {
+          "level": 3,
+          "title": "4.3 取值形态与解析约定",
+          "anchor": "43-取值形态与解析约定"
+        },
+        {
+          "level": 2,
+          "title": "5 与相邻文件的分工",
+          "anchor": "5-与相邻文件的分工"
+        },
+        {
+          "level": 2,
+          "title": "6 易混淆要点速查",
+          "anchor": "6-易混淆要点速查"
         },
         {
           "level": 2,

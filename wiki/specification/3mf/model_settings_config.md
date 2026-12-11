@@ -184,7 +184,7 @@
 | 类 | 含义 | 各层包含的键 |
 |---|---|---|
 | **恒写键** | 每次保存必落盘 | part：`id` / `subtype` / `matrix` / `mesh_stat`；plate：`plater_id` / `plater_name` / `locked` / `filament_map_mode` / `filament_maps`；instance：`object_id` / `instance_id` / `identify_id` |
-| **条件键** | 满足条件才写 | 各层 `name`（非空才写）；part 来源 6 键（有来源文件才整组写）、`merged_group_id`（存在合并组时才写）；plate 的缩略图等资源键（文件存在才写） |
+| **条件键** | 满足条件才写 | 各层 `name`（非空才写）；part 来源 6 键（有来源文件才整组写）、`merged_group_id`（存在合并组时才写）；plate 的缩略图等资源键（文件存在才写）、`pattern_bbox_file`（指向 `plate_N.json`，仅嵌 G-code 的形态出现，见 [plate_N.json：首层信息摘要](plate_n_json.md)） |
 | **差异键** | 修改后才保存 | object / part 的参数覆盖键——机制见第 6 章 |
 
 两点常见误解：
@@ -224,4 +224,5 @@ project_settings.config     全局默认（约 580 键，全量）
 
 ## 附录（资料性）深入阅读
 
+- 首层信息文件：[plate_N.json：首层信息摘要](plate_n_json.md)（盘节 `pattern_bbox_file` 所指的文件：何时写出、字段含义、与 slice_info 的分工）
 - 规范级定义：[3mf 工程文件规范](3mf_standard.md) [§5.2 对象、组件与实例](3mf_standard.md#52-对象组件与实例)、[§6.1 对象与盘索引](3mf_standard.md#61-对象与盘索引metadatamodel_settingsconfig)

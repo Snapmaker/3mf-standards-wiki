@@ -3,7 +3,7 @@
 
 The index is a small, deterministic JSON file derived from Markdown only:
 
-  * the 11 format-specification pages (3MF / gcode.3mf / preset),
+  * the 12 format-specification pages (3MF / gcode.3mf / preset),
   * 12 representative setting key pages,
   * every setting topic page (`*_reference.md`), and
   * the software documentation pages listed under `page_families`

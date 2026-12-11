@@ -50,7 +50,7 @@
 
 本文适用于需要读取 / 生成工程 `.3mf`、或评估格式变更兼容性的读者。
 
-本文不涉及：包结构与各文件的业务字段（见 [project_settings.config：全局打印设置](project_settings_config.md)、[model_settings.config：对象与打印板信息](model_settings_config.md)）、完整字段字典（见 [3mf 工程文件规范](3mf_standard.md) 附录 D）。
+本文不涉及：包结构与各文件的业务字段（见 [project_settings.config：全局打印设置](project_settings_config.md)、[model_settings.config：对象与打印板信息](model_settings_config.md)、[plate_N.json：首层信息摘要](plate_n_json.md)）、完整字段字典（见 [3mf 工程文件规范](3mf_standard.md) 附录 D）。
 
 ## 2 术语和定义
 
@@ -84,13 +84,13 @@
 | `3D/3dmodel.model` | `Snapmaker_Orca:3mfVersion`（格式版本）+ `Application`（生成器版本） |
 | `Metadata/project_settings.config` | `version`（软件版本）+ `project_schema_version`（schema 版本） |
 | `Metadata/*_settings_N.config` | JSON `version`（预设 Semver） |
-| `Metadata/plate_N.json` | `version: 2` |
+| `Metadata/plate_N.json` | `version`（当前 2），见 [plate_N.json：首层信息摘要](plate_n_json.md) |
 | `Metadata/layer_heights_profile.txt` | 首行 `layer_heights_profile_format_version=2` |
 | `Metadata/brim_ear_points.txt` | 首行 `brim_points_format_version=0` |
 | `Metadata/slice_info.config` | 调试头 `X-SM-Client-Version`（AA.BB.CC.DD，仅诊断） |
 | `Metadata/model_settings.config` | 无版本字段（对象 / 零件 / 盘均无） |
 
-`plate_N.json` 的 `version:2` 与 `layer_heights_profile` 的 v2 按首行 / 字段版本分支解析；无版本头的旧文件按 legacy 规则解释。
+`plate_N.json` 的 `version:2` 与 `layer_heights_profile` 的 v2 是子格式版本头（`plate_N.json` 的读取端现状只回读 `version`、不据此分支）；无版本头的旧文件按 legacy 规则解释。
 
 ## 5 写入端约定
 
@@ -181,4 +181,4 @@
 ## 附录（资料性）深入阅读
 
 - 规范级定义：[3mf 工程文件规范](3mf_standard.md) [§7 版本与兼容](3mf_standard.md#7-版本与兼容)、[§7.3 读取端行为](3mf_standard.md#73-读取端行为)、[§7.4 兼容性矩阵](3mf_standard.md#74-兼容性矩阵)。
-- 文件字段说明：[project_settings.config：全局打印设置](project_settings_config.md)、[model_settings.config：对象与打印板信息](model_settings_config.md)。
+- 文件字段说明：[project_settings.config：全局打印设置](project_settings_config.md)、[model_settings.config：对象与打印板信息](model_settings_config.md)、[plate_N.json：首层信息摘要](plate_n_json.md)。
